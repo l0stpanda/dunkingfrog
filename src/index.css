@@ -1,0 +1,54 @@
+@import "tailwindcss" source("../src");
+@plugin "@tailwindcss/typography";
+
+/* Design tokens: change these to restyle the whole site.
+   Each --color-* becomes utilities such as bg-accent and text-accent. */
+
+/* Dark mode (default) */
+@theme {
+  --color-page: #141614;
+  --color-ink: #e7e5e4;
+  --color-muted: #a8a29e;
+  --color-line: #2e322e;
+  --color-accent: #4ade80;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* Light mode */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-page: #ffffff;
+  --color-ink: #1c1917;
+  --color-muted: #57534e;
+  --color-line: #e7e5e4;
+  --color-accent: #15803d;
+}
+
+/* Post text uses the same colors */
+.prose {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-lead: var(--color-muted);
+  --tw-prose-links: var(--color-accent);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-counters: var(--color-muted);
+  --tw-prose-bullets: var(--color-muted);
+  --tw-prose-hr: var(--color-line);
+  --tw-prose-quotes: var(--color-ink);
+  --tw-prose-quote-borders: var(--color-line);
+  --tw-prose-captions: var(--color-muted);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-pre-code: var(--color-ink);
+  --tw-prose-pre-bg: var(--color-line);
+  --tw-prose-th-borders: var(--color-line);
+  --tw-prose-td-borders: var(--color-line);
+}
+
+/* Don't print literal backticks around inline code */
+.prose code::before,
+.prose code::after {
+  content: none;
+}
