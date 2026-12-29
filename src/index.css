@@ -1,12 +1,17 @@
 @import "tailwindcss" source("../src");
+@import "@fontsource-variable/outfit";
 @import "./projects/nba-standings/pool.css";
 @plugin "@tailwindcss/typography";
+
+/* short:* utilities apply on low screens, such as a phone held sideways */
+@custom-variant short (@media (max-height: 500px));
 
 /* Design tokens: change these to restyle the whole site.
    Each --color-* becomes utilities such as bg-accent and text-accent. */
 
 /* Dark mode (default) */
 @theme {
+  --font-display: "Outfit Variable", sans-serif; /* landing page titles */
   --color-page: #141614;
   --color-ink: #e7e5e4;
   --color-muted: #a8a29e;
@@ -79,4 +84,39 @@
   overflow-x: auto;
   overflow-y: hidden;
   padding-block: 0.4em; /* keeps tall symbols from being clipped */
+}
+
+/* Landing page: scrolling stops on one slide at a time */
+:root:has(.landing) {
+  scroll-snap-type: y mandatory;
+}
+
+/* Landing page fades. --p is the scroll position in slides (useSlideScroll.ts)
+   and --i the slide's number. Photos fade in over the one before; text fades
+   out before the next text fades in. */
+.slide-photo {
+  opacity: clamp(0, var(--p, 0) - var(--i) + 1, 1);
+  will-change: opacity;
+}
+
+.slide-text {
+  opacity: clamp(
+    0,
+    min(1 - 2 * (var(--p, 0) - var(--i)), 1 + 2 * (var(--p, 0) - var(--i))),
+    1
+  );
+  will-change: opacity;
+}
+
+/* Landing page titles: letters are cut-outs showing the photo behind them.
+   The tint keeps them readable against the frosted panel. */
+.landing-title {
+  --tint: rgb(255 255 255 / 0.3);
+  background: linear-gradient(var(--tint), var(--tint)), var(--photo) center / cover;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme="light"] .landing-title {
+  --tint: rgb(0 0 0 / 0.45);
 }

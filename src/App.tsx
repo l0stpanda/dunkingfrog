@@ -1,4 +1,5 @@
-import { Route, Routes } from 'react-router'
+import { useEffect } from 'react'
+import { Route, Routes, useLocation } from 'react-router'
 import Layout from './components/Layout.tsx'
 import About from './pages/About.tsx'
 import { projects } from './projects/index.ts'
@@ -10,10 +11,17 @@ import ProjectPage from './pages/ProjectPage.tsx'
 import Section from './pages/Section.tsx'
 
 export default function App() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
   return (
     <Routes>
+      {/* The landing page has its own menu, so it sits outside Layout. */}
+      <Route index element={<Home />} />
       <Route element={<Layout />}>
-        <Route index element={<Home />} />
         <Route path="posts" element={<Posts />} />
         <Route path="about" element={<About />} />
         {projects
