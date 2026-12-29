@@ -1,21 +1,22 @@
-import Markdown from 'react-markdown'
+import { lazy, Suspense } from 'react'
 import { Link, useParams } from 'react-router'
-import remarkGfm from 'remark-gfm'
 import PostMeta from '../components/PostMeta.tsx'
 import { formatDate, getPost, posts, type Post } from '../lib/posts.ts'
 import { sections, site } from '../site.ts'
 import NotFound from './NotFound.tsx'
 
+const PostBody = lazy(() => import('../components/PostBody.tsx'))
+
 interface NeighborProps {
   post: Post
-  label: string
+  label?: string
   className?: string
 }
 
 function Neighbor({ post, label, className = '' }: NeighborProps) {
   return (
     <Link to={`/${post.section}/${post.slug}`} className={`group ${className}`}>
-      <span className="block text-sm text-muted">{label}</span>
+      {label && <span className="block text-sm text-muted">{label}</span>}
       <span className="font-medium group-hover:text-accent">{post.title}</span>
     </Link>
   )
@@ -40,7 +41,9 @@ export default function PostPage() {
           <PostMeta post={post} />
           <h1 className="mt-2 text-4xl font-bold lg:text-5xl">{post.title}</h1>
           <div className="prose mt-8 max-w-none lg:prose-lg">
-            <Markdown remarkPlugins={[remarkGfm]}>{post.body}</Markdown>
+            <Suspense fallback={<p>Loading…</p>}>
+              <PostBody>{post.body}</PostBody>
+            </Suspense>
           </div>
         </article>
 
@@ -56,7 +59,7 @@ export default function PostPage() {
           <ul className="mt-4 space-y-4">
             {recent.map((p) => (
               <li key={`${p.section}/${p.slug}`}>
-                <Neighbor post={p} label={formatDate(p.date)} />
+                <Neighbor post={p} label={p.date && formatDate(p.date)} />
               </li>
             ))}
           </ul>

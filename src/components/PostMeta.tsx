@@ -7,8 +7,12 @@ export default function PostMeta({ post }: { post: Post }) {
 
   return (
     <p className="text-sm text-muted">
-      <time dateTime={post.date}>{formatDate(post.date)}</time>
-      {' · '}
+      {post.date && (
+        <>
+          <time dateTime={post.date}>{formatDate(post.date)}</time>
+          {' · '}
+        </>
+      )}
       <Link to={`/${post.section}`} className="text-accent hover:underline">
         {section?.title ?? post.section}
       </Link>

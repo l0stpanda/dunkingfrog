@@ -1,4 +1,5 @@
 @import "tailwindcss" source("../src");
+@import "./projects/nba-standings/pool.css";
 @plugin "@tailwindcss/typography";
 
 /* Design tokens: change these to restyle the whole site.
@@ -51,4 +52,31 @@
 .prose code::before,
 .prose code::after {
   content: none;
+}
+
+/* Obsidian features */
+.prose mark {
+  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  color: inherit;
+}
+
+.prose .callout {
+  margin-block: 1.5em;
+  border-left: 3px solid var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  padding: 1em 1.25em;
+}
+
+.prose .callout > * {
+  margin-block: 0.5em;
+}
+
+.prose .callout-title {
+  font-weight: 700;
+}
+
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.4em; /* keeps tall symbols from being clipped */
 }

@@ -25,3 +25,7 @@ pip install -r python/requirements.txt
 Put large or private source data in `python/my-project/data/raw/`. Git ignores that folder,
 so it stays on your computer and needs its own backup.
 Everything in `public/` is visible to anyone.
+
+`behind-the-plate` and `offensive-archetypes` hold the notebooks and export scripts for those
+projects. The notebooks expect files from https://github.com/l0stpanda/sports-analytics-portfolio.
+The pitch model itself (31 MB) is in `behind-the-plate/data/raw/`, so Git ignores it.

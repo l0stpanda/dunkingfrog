@@ -17,21 +17,28 @@ npm run typecheck  # check types only (build does this too)
 
 ## Add a post
 
-Create a Markdown file in the matching folder under `src/content/`. The filename becomes the URL:
-`src/content/stories/my-story.md` appears at `/stories/my-story`.
+Paste a Markdown file (straight from Obsidian is fine) into a folder under `src/content/`:
+`analytics`, `sports-writing`, `stories` or `general`. The file name becomes the title and the
+URL: `src/content/stories/My Story.md` appears at `/stories/my-story`.
+
+To set more, put this at the very top of the file. Every line is optional:
 
 ```
 ---
-title: "My story"
+title: "A different title"
 date: 2026-12-26
-summary: Optional line shown in lists.
+summary: One line shown in lists.
 ---
-
-Write here.
 ```
 
-`title` and `date` are required. Put quotes around a title that contains a colon.
-Images go in `public/` and are linked as `![Alt text](/image.png)`.
+Posts sort by date, newest first. Posts without a date go last, so add one to most posts.
+Put quotes around a title that contains a colon.
+
+- Images: put the files in `public/images/`. `![[chart.png]]` and `![](chart.png)` both find them.
+- `==highlights==`, callouts, math, task lists, tables and footnotes work.
+- `[[links]]` to other notes show as plain text.
+- `%%comments%%` are hidden on the page but still in the file, so delete anything private
+  before you commit.
 
 ## Change things
 
@@ -55,23 +62,12 @@ The site itself does not need Python.
 Import the GitHub repo in Vercel and deploy. It detects Vite, so the default settings work.
 `vercel.json` sends every page URL to the app, so refreshing `/stories` works.
 
-## Supabase (only if a project needs it)
+## Projects
 
-Posts are Markdown files and need no database. When a project does need one:
+Interactive projects are listed in `src/projects/index.ts` and appear on the Analytics page.
+Each has a folder in `src/projects/`, except Doom Score, a separate app in `doom-score/`.
+To add one, create `src/projects/my-project/Page.tsx` and add it to that list.
 
-1. Run `npm install @supabase/supabase-js`.
-2. Copy `.env.example` to `.env.local` and fill in the URL and publishable key from Supabase.
-3. Add the same two variables in Vercel, then redeploy. Vite reads them at build time.
-4. Create `src/lib/supabase.ts`:
+## Supabase
 
-```ts
-import { createClient } from '@supabase/supabase-js'
-
-export const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL,
-  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-)
-```
-
-Turn on Row Level Security for every table: the publishable key is public, so those rules
-are what protect your data. Never put a secret or `service_role` key in this app.
+Only the NBA standings pool needs it. Setup steps are in `supabase/README.md`.

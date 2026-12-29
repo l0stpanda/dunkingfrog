@@ -1,9 +1,10 @@
 import { parse } from 'yaml'
+import { slugify, stripComments } from './obsidian.ts'
 
-// The "---" block at the top of each Markdown file.
+// The optional "---" block at the top of a Markdown file (Obsidian's properties).
 interface PostMeta {
   title: string
-  date: string // YYYY-MM-DD
+  date?: string // YYYY-MM-DD
   summary?: string
 }
 
@@ -21,35 +22,50 @@ const files = import.meta.glob<string>('../content/*/*.md', {
   eager: true,
 })
 
-function parseMeta(path: string, yaml: string): PostMeta {
-  const meta: Record<string, unknown> = parse(yaml) ?? {}
-  const { title, date, summary } = meta
-  if (!title || typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    throw new Error(`${path} needs a title and a date written as YYYY-MM-DD`)
+function parseMeta(path: string, yaml: string, fallbackTitle: string): PostMeta {
+  let meta: Record<string, unknown>
+  try {
+    meta = parse(yaml) ?? {}
+  } catch (error) {
+    throw new Error(`${path}: could not read the block at the top`, { cause: error })
   }
+  const { title, summary } = meta
+  const date = meta.date ? /^\d{4}-\d{2}-\d{2}/.exec(String(meta.date))?.[0] : undefined
+  if (meta.date && !date) throw new Error(`${path}: write the date as YYYY-MM-DD`)
   // String() because YAML reads a title such as 1984 as a number.
-  return { title: String(title), date, summary: summary ? String(summary) : undefined }
+  return {
+    title: title ? String(title) : fallbackTitle,
+    date,
+    summary: summary ? String(summary) : undefined,
+  }
 }
 
 function parsePost(path: string, raw: string): Post {
   const [section = '', filename = ''] = path.split('/').slice(-2)
-  const match = raw.match(/^\uFEFF?---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)([\s\S]*)$/)
-  if (!match) throw new Error(`${path} needs a "---" block at the top with a title and date`)
+  const name = filename.replace(/\.md$/, '')
+  const [block = '', yaml = ''] =
+    raw.match(/^\uFEFF?---[ \t]*\r?\n(?:([\s\S]*?)\r?\n)?---[ \t]*(?:\r?\n|$)/) ?? []
+  const meta = parseMeta(path, yaml, name)
 
-  const [, yaml = '', body = ''] = match
+  // Notes often repeat their title as a first heading: show it once.
+  let body = raw.slice(block.length)
+  const [heading = '', headingText] = body.match(/^\s*# +(.+?)[ \t]*(?:\r?\n|$)/) ?? []
+  if (headingText === meta.title) body = body.slice(heading.length)
+  body = stripComments(body)
+
   return {
-    ...parseMeta(path, yaml),
+    ...meta,
     section,
-    slug: filename.replace(/\.md$/, ''),
+    slug: slugify(name),
     body,
     minutes: Math.max(1, Math.round(body.trim().split(/\s+/).length / 200)),
   }
 }
 
-// Newest first.
+// Newest first. Posts without a date go last.
 export const posts: Post[] = Object.entries(files)
   .map(([path, raw]) => parsePost(path, raw))
-  .sort((a, b) => b.date.localeCompare(a.date))
+  .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
 
 export const getPosts = (section: string) => posts.filter((p) => p.section === section)
 
