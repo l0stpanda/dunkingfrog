@@ -1,0 +1,187 @@
+/* The design system. Every page and project takes its fonts, colors, corners and
+   spacing from here. See it all on one page at /design; the rules are in DESIGN.md. */
+@import "@fontsource-variable/quicksand";
+@import "@fontsource-variable/source-sans-3";
+@import "@fontsource-variable/montserrat";
+
+@theme {
+  /* Three typefaces */
+  --font-title: "Quicksand Variable", ui-rounded, sans-serif; /* titles and headings */
+  --font-sans: "Source Sans 3 Variable", system-ui, sans-serif; /* everything else */
+  --font-ghost: "Montserrat Variable", sans-serif; /* faded background words only */
+  --font-mono: var(--font-sans); /* stats and labels in projects */
+
+  /* One letter spacing for all uppercase text */
+  --tracking-title: 0.12em;
+
+  /* Sharp corners everywhere */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+
+  /* Color names. Their values come from the tones below. */
+  --color-page: #000; /* background */
+  --color-ink: #000; /* text */
+  --color-muted: #000; /* quieter text */
+  --color-line: #000; /* borders */
+  --color-accent: #000; /* links, second heading word */
+  --color-button: #000;
+  --color-on-button: #000; /* text on a button */
+}
+
+/* Four tones, lightest to darkest. Put tone-1 to tone-4 with bg-page and
+   text-ink on a container, and everything inside it takes that tone's colors.
+   tone-2 is the default. */
+:root {
+  color-scheme: dark;
+}
+
+/* Pale Jade */
+.tone-1 {
+  --color-page: #a5a17b;
+  --color-ink: #272004;
+  --color-muted: #3a3310;
+  --color-line: #7d7956;
+  --color-accent: #3a3310;
+  --color-button: #272004;
+  --color-on-button: #ffffff;
+}
+
+/* Mossy Green */
+:root,
+.tone-2 {
+  --color-page: #4f603c;
+  --color-ink: #ffffff;
+  --color-muted: #dfe8d2;
+  --color-line: #788a62;
+  --color-accent: #dbe3b1;
+  --color-button: #a5a17b;
+  --color-on-button: #272004;
+}
+
+/* Forest Canopy */
+.tone-3 {
+  --color-page: #30402a;
+  --color-ink: #ffffff;
+  --color-muted: #d0dac2;
+  --color-line: #5b6e4c;
+  --color-accent: #c7d1a0;
+  --color-button: #a5a17b;
+  --color-on-button: #272004;
+}
+
+/* Embered Earth */
+.tone-4 {
+  --color-page: #272004;
+  --color-ink: #ffffff;
+  --color-muted: #d3cfb4;
+  --color-line: #5c5936;
+  --color-accent: #bcb893;
+  --color-button: #a5a17b;
+  --color-on-button: #272004;
+}
+
+/* Light mode: the same order, in lighter greens */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="light"] .tone-1 {
+  --color-page: #eef0e2;
+  --color-ink: #1f2a17;
+  --color-muted: #4d5a40;
+  --color-line: #c3cbb0;
+  --color-accent: #4f6039;
+  --color-button: #435432;
+  --color-on-button: #ffffff;
+}
+
+:root[data-theme="light"],
+:root[data-theme="light"] .tone-2 {
+  --color-page: #d3dabf;
+  --color-ink: #1f2a17;
+  --color-muted: #434f37;
+  --color-line: #a9b592;
+  --color-accent: #48592f;
+  --color-button: #435432;
+  --color-on-button: #ffffff;
+}
+
+:root[data-theme="light"] .tone-3 {
+  --color-page: #a6b38b;
+  --color-ink: #1f2a17;
+  --color-muted: #2f3b25;
+  --color-line: #82916a;
+  --color-accent: #35452a;
+  --color-button: #30402a;
+  --color-on-button: #ffffff;
+}
+
+:root[data-theme="light"] .tone-4 {
+  --color-page: #5c6e47;
+  --color-ink: #ffffff;
+  --color-muted: #e9f0de;
+  --color-line: #869870;
+  --color-accent: #e6edbf;
+  --color-button: #eef0e2;
+  --color-on-button: #1f2a17;
+}
+
+@layer base {
+  body {
+    font-size: 1.0625rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-title);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+/* Text styles */
+@utility type-hero {
+  @apply font-title text-2xl font-bold tracking-title uppercase sm:text-3xl xl:text-4xl;
+}
+
+@utility type-heading {
+  @apply font-title text-lg font-bold tracking-title uppercase lg:text-2xl;
+}
+
+@utility type-subheading {
+  @apply font-title text-2xl font-bold lg:text-3xl;
+}
+
+@utility type-label {
+  @apply text-xs font-semibold tracking-title uppercase;
+}
+
+@utility type-ghost {
+  @apply pointer-events-none font-ghost leading-none font-extrabold whitespace-nowrap lowercase select-none;
+}
+
+/* The button. Works on <button> and <Link>. */
+@utility btn {
+  @apply inline-block cursor-pointer bg-button px-6 py-2.5 text-sm font-semibold text-on-button hover:brightness-110;
+}
+
+/* Space around everything below a page's hero photo */
+@utility page {
+  @apply px-4 py-12 sm:px-8 lg:py-16 xl:px-12;
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+  }
+}

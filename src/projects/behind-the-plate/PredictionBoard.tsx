@@ -25,7 +25,7 @@ function ModelError({ onRetry }: { onRetry: () => void }) {
       <button
         type="button"
         onClick={onRetry}
-        className="min-h-11 rounded-full border border-accent/40 bg-accent/10 px-6 py-3 font-mono text-xs uppercase tracking-wide text-accent transition-colors hover:bg-accent/20"
+        className="min-h-11 border border-accent/40 bg-accent/10 px-6 py-3 font-mono text-xs uppercase tracking-wide text-accent transition-colors hover:bg-accent/20"
       >
         Retry
       </button>
@@ -52,7 +52,7 @@ export default function PredictionBoard({
           <span className="font-mono text-xs uppercase tracking-wide text-accent">
             Model&apos;s Call
           </span>
-          <span className="hidden rounded-full border border-line px-2 py-0.5 font-mono text-xs uppercase tracking-wide text-muted sm:inline">
+          <span className="hidden border border-line px-2 py-0.5 font-mono text-xs uppercase tracking-wide text-muted sm:inline">
             next pitch · xgb v1
           </span>
         </div>
@@ -98,10 +98,7 @@ export default function PredictionBoard({
                   {PITCH_NAMES[predictions[0].type]}
                 </div>
               </div>
-              <div
-                className="shrink-0 font-bold text-4xl leading-none"
-                style={{ color: PITCH_COLORS[predictions[0].type] }}
-              >
+              <div className="shrink-0 font-bold text-4xl leading-none text-ink">
                 {(predictions[0].prob * 100).toFixed(1)}
                 <span className="text-xl">%</span>
               </div>
@@ -140,7 +137,7 @@ export default function PredictionBoard({
                     {i + 1}
                   </span>
                   <span
-                    className="inline-flex w-9 shrink-0 items-center justify-center rounded font-mono text-xs font-medium text-black"
+                    className="inline-flex w-9 shrink-0 items-center justify-center font-mono text-xs font-medium text-black"
                     style={{ backgroundColor: PITCH_COLORS[row.type] }}
                   >
                     {row.type}
@@ -148,9 +145,9 @@ export default function PredictionBoard({
                   <span className="hidden w-28 shrink-0 truncate font-mono text-xs uppercase text-muted sm:block">
                     {PITCH_NAMES[row.type]}
                   </span>
-                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-line/30">
+                  <div className="h-2 flex-1 overflow-hidden bg-line/30">
                     <div
-                      className="h-full rounded-full transition-all duration-500"
+                      className="h-full transition-all duration-500"
                       style={{ width: `${width}%`, backgroundColor: PITCH_COLORS[row.type] }}
                     />
                   </div>

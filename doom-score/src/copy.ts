@@ -32,7 +32,7 @@ export const copy = {
   table: { team: 'Team', league: 'League', score: 'Outlook score', band: 'Band', quadrant: 'Quadrant', standing: 'Record vs league' },
   loading: 'Loading…',
   sumLabel: (score: number) => `Together these give a score of ${score}`,
-  theme: { toLight: 'Light theme', toDark: 'Dark theme' },
+  theme: { dark: 'Dark mode' },
   map: {
     label: 'Map of regions coloured by the average outlook of their teams',
     tooFew: 'Too few teams',

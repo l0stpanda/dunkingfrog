@@ -106,7 +106,7 @@ function RunnerDiamond({
         fontSize="9"
         fontWeight="700"
         fill={occupied ? "#0B0B0D" : "var(--color-muted)"}
-        fontFamily="monospace"
+        fontFamily="var(--font-sans)"
       >
         {label}
       </text>
@@ -154,7 +154,7 @@ function MatchupCard({
         >
           {role}
         </span>
-        <span style={{ color: roleColor }}>{roleName}</span>
+        <span className="text-ink">{roleName}</span>
       </div>
       <div className="mt-1 truncate font-bold text-2xl uppercase leading-none tracking-wide text-ink sm:text-3xl">
         {side.name}
@@ -172,9 +172,9 @@ function MatchupCard({
                 className="inline-block size-2 shrink-0 rounded-full"
                 style={{ backgroundColor: PITCH_COLORS[p.type] }}
               />
-              <div className="h-1 flex-1 overflow-hidden rounded-full bg-line/30">
+              <div className="h-1 flex-1 overflow-hidden bg-line/30">
                 <div
-                  className="h-full rounded-full"
+                  className="h-full"
                   style={{ width: `${Math.min(100, p.pct)}%`, backgroundColor: PITCH_COLORS[p.type] }}
                 />
               </div>

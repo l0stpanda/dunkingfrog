@@ -60,11 +60,11 @@ export default function PlayerCard({ player }: { player: PlayerArchetype }) {
               </h2>
               <div className="mt-1 flex flex-wrap items-center gap-2">
                 {teamName && (
-                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-xs uppercase tracking-wide text-white/70">
+                  <span className="bg-white/10 px-2.5 py-0.5 font-mono text-xs uppercase tracking-wide text-white/70">
                     {teamName}
                   </span>
                 )}
-                <span className="rounded-full bg-white px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wide text-black">
+                <span className="bg-white px-2.5 py-0.5 font-mono text-xs font-semibold uppercase tracking-wide text-black">
                   {player.archetype}
                 </span>
               </div>

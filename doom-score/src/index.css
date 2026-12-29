@@ -28,8 +28,8 @@
   --map-context-line: #2e333b;
   --map-outline: rgba(20, 23, 28, 0.75);
   --map-dim: rgba(20, 23, 28, 0.6);
-  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --text: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Quicksand Variable', ui-rounded, sans-serif;
+  --text: 'Source Sans 3 Variable', system-ui, sans-serif;
   font-family: var(--text);
   font-size: 16px;
   line-height: 1.5;
@@ -88,7 +88,7 @@ a { color: inherit; }
 /* search */
 .search { position: relative; }
 .search input {
-  font: inherit; font-size: 13px; width: 220px; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 4px;
+  font: inherit; font-size: 13px; width: 220px; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 0;
   background: var(--ground); color: var(--ink);
 }
 .search-list {
@@ -99,7 +99,7 @@ a { color: inherit; }
 .search-list li[aria-selected='true'] { background: var(--neutral); }
 
 .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 24px; }
-.chip { font-size: 13px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 999px; }
+.chip { font-size: 13px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 0; }
 .chip[aria-pressed='true'] { border-color: var(--ink); font-weight: 600; }
 
 /* charts */
@@ -138,7 +138,7 @@ circle.hovered { stroke: var(--ink); stroke-width: 1; }
 .tp-head { display: flex; gap: 12px; align-items: center; }
 .tp-head h2 { margin: 0; }
 .tp-head p { margin: 0; font-size: 13px; }
-.tag { margin-left: 8px; font-size: 12px; border: 1px solid var(--rule); padding: 0 6px; border-radius: 999px; }
+.tag { margin-left: 8px; font-size: 12px; border: 1px solid var(--rule); padding: 0 6px; border-radius: 0; }
 .tag.demo { border-color: var(--band-doomed); }
 .tp-score { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; }
 .quadrant { font-weight: 600; }
@@ -167,10 +167,10 @@ circle.hovered { stroke: var(--ink); stroke-width: 1; }
 .pillar-help-trigger { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; padding: 2px 0;
   background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: help; }
 .pillar-help-trigger:hover { text-decoration: underline dotted; text-underline-offset: 3px; }
-.pillar-help-trigger:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.pillar-help-trigger:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 0; }
 .pillar-help-icon { color: var(--muted-ink); font-size: 11px; flex-shrink: 0; }
 .pillar-help-tip { position: absolute; z-index: 20; left: calc(100% + 8px); top: 0; width: min(300px, calc(100vw - 48px));
-  display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 8px;
+  display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 0;
   background: var(--ground); color: var(--ink); box-shadow: 0 6px 24px #0005; font-size: 13px; line-height: 1.45;
   font-weight: 400; white-space: normal; }
 .pillar-help-note { color: var(--muted-ink); font-size: 12px; }
@@ -179,7 +179,7 @@ circle.hovered { stroke: var(--ink); stroke-width: 1; }
 
 /* 3-season outlook range */
 .range { position: relative; height: 28px; margin-top: 4px; }
-.range-bar { position: absolute; top: 4px; height: 8px; border-radius: 4px; background: var(--fifty); }
+.range-bar { position: absolute; top: 4px; height: 8px; border-radius: 0; background: var(--fifty); }
 .range-point { position: absolute; top: 0; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--ink); }
 .range::before { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--rule); }
 .range { margin-bottom: 24px; }
@@ -200,12 +200,25 @@ circle.hovered { stroke: var(--ink); stroke-width: 1; }
 .region.hot { stroke: var(--ink); stroke-width: 2; }
 .map-legend { font-size: 12px; margin-top: 8px; width: 240px; }
 .map-legend .ends { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 3px; }
-.map-legend .ramp { display: block; height: 10px; border-radius: 2px; }
+.map-legend .ramp { display: block; height: 10px; border-radius: 0; }
 .map-legend .sw { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--muted-ink); }
-.map-legend .grey { width: 14px; height: 10px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--rule); }
+.map-legend .grey { width: 14px; height: 10px; border-radius: 0; box-shadow: inset 0 0 0 1px var(--rule); }
 .tip-marks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; max-width: 200px; }
 .team-link, .search-list li { gap: 8px; }
-.theme-toggle { white-space: nowrap; margin-left: auto; }
+/* The same switch as the main site: the block sits on the sun or the moon. */
+.theme-toggle {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; place-items: center; flex: none;
+  width: 64px; height: 32px; margin-left: auto; border: 1px solid var(--rule);
+}
+.theme-toggle::before {
+  content: ''; position: absolute; inset: 0 50% 0 0; background: var(--ink); transition: transform 0.2s;
+}
+.theme-toggle[aria-checked='true']::before { transform: translateX(100%); }
+.theme-toggle svg {
+  position: relative; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;
+}
+.theme-toggle[aria-checked='true'] svg:last-child, .theme-toggle[aria-checked='false'] svg:first-child { color: var(--ground); }
+@media (prefers-reduced-motion: reduce) { .theme-toggle::before { transition: none; } }
 
 /* ---- the arena: header toggle, storylines row, stage, marks, card ---- */
 :root { --header-h: 57px; --row-h: 45px; }
@@ -213,8 +226,8 @@ circle.hovered { stroke: var(--ink); stroke-width: 1; }
 .site-header .search input { width: 180px; }
 .site-header .filter-bar { margin: 0; gap: 6px; }
 .site-header .chip { font-size: 12px; padding: 2px 8px; }
-.view-toggle { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; flex: none; }
-.view-toggle button { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: 0.02em; padding: 3px 20px; }
+.view-toggle { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 0; overflow: hidden; flex: none; }
+.view-toggle button { font-family: var(--display); font-weight: 700; font-size: 15px; padding: 4px 14px; }
 .view-toggle button[aria-pressed='true'] { background: var(--ink); color: var(--ground); }
 .storylines {
   position: sticky; top: var(--header-h); z-index: 9; display: flex; gap: 8px; align-items: center; height: var(--row-h); box-sizing: border-box; flex-wrap: nowrap;
@@ -280,13 +293,13 @@ main.home[data-view='map'] { --row-h: 0px; } /* the storyline row is Chart mode 
 .region:focus-visible { stroke: var(--ink); stroke-width: 3; }
 .map-crumb {
   position: absolute; top: 12px; left: 16px; z-index: 5; display: flex; gap: 8px; align-items: center; font-size: 13px;
-  padding: 4px 10px; border-radius: 6px; background: color-mix(in srgb, var(--ground) 80%, transparent);
+  padding: 4px 10px; border-radius: 0; background: color-mix(in srgb, var(--ground) 80%, transparent);
 }
 .map-crumb .crumb-back { padding: 0; font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .map-row-label { position: absolute; left: 16px; font-size: 12px; color: var(--muted-ink); pointer-events: none; }
 .stage-caption {
   position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 5; margin: 0; max-width: min(80%, 640px);
-  padding: 4px 12px; border-radius: 6px; font-size: 14px; font-weight: 600; text-align: center; pointer-events: none;
+  padding: 4px 12px; border-radius: 0; font-size: 14px; font-weight: 600; text-align: center; pointer-events: none;
   background: color-mix(in srgb, var(--ground) 85%, transparent);
 }
 .storylines .chip { white-space: nowrap; flex: none; }
@@ -295,7 +308,7 @@ main.home[data-view='map'] { --row-h: 0px; } /* the storyline row is Chart mode 
 /* our own arrow (the browser's sits on the rounded border): a chevron drawn inside the right padding */
 .region-select select {
   appearance: none; -webkit-appearance: none; font: inherit; color: var(--ink); background: var(--ground);
-  border: 1px solid var(--rule); border-radius: 999px; padding: 3px 30px 3px 12px; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 0; padding: 3px 30px 3px 12px; cursor: pointer;
 }
 .region-select::after {
   content: ''; position: absolute; right: 13px; top: 50%; width: 6px; height: 6px; pointer-events: none;
@@ -303,7 +316,7 @@ main.home[data-view='map'] { --row-h: 0px; } /* the storyline row is Chart mode 
 }
 .region-select.active select { border-color: var(--ink); font-weight: 600; }
 .hint {
-  position: fixed; z-index: 50; transform: translate(-50%, 10px); max-width: 240px; padding: 6px 10px; border-radius: 6px;
+  position: fixed; z-index: 50; transform: translate(-50%, 10px); max-width: 240px; padding: 6px 10px; border-radius: 0;
   background: var(--ink); color: var(--ground); font-size: 13px; font-weight: 600; pointer-events: none;
   box-shadow: 0 4px 16px rgb(0 0 0 / 0.35); animation: hint-in 150ms ease-out;
 }
@@ -324,11 +337,11 @@ main.home[data-view='map'] { --row-h: 0px; } /* the storyline row is Chart mode 
 .region { stroke: var(--map-outline); stroke-width: 0.8; cursor: pointer; transition: fill 300ms ease-out; }
 .region.hot { stroke: var(--ink); stroke-width: 2; }
 .map-legend { position: absolute; right: 20px; bottom: 16px; font-size: 12px; width: 220px; padding: 8px 10px;
-  background: color-mix(in srgb, var(--ground) 80%, transparent); border-radius: 6px; }
+  background: color-mix(in srgb, var(--ground) 80%, transparent); border-radius: 0; }
 .map-legend .ends { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 3px; }
-.map-legend .ramp { display: block; height: 10px; border-radius: 2px; }
+.map-legend .ramp { display: block; height: 10px; border-radius: 0; }
 .map-legend .sw { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--muted-ink); }
-.map-legend .grey { width: 14px; height: 10px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--rule); }
+.map-legend .grey { width: 14px; height: 10px; border-radius: 0; box-shadow: inset 0 0 0 1px var(--rule); }
 
 .marks { position: absolute; inset: 0; pointer-events: none; }
 .mark-btn {
@@ -341,7 +354,7 @@ main.home[data-view='map'] { --row-h: 0px; } /* the storyline row is Chart mode 
 .mark-btn .ink-ring { position: absolute; inset: -4px; border: 2px solid var(--ink); border-radius: 50%; pointer-events: none; }
 .mark-btn .direct {
   position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 13px; font-weight: 600;
-  color: var(--ink); pointer-events: none; padding: 2px 7px; border-radius: 4px;
+  color: var(--ink); pointer-events: none; padding: 2px 7px; border-radius: 0;
   background: color-mix(in srgb, var(--ground) 82%, transparent); /* slightly see-through, so the name reads over other logos */
 }
 .mark-btn .direct em { font-style: normal; font-weight: 400; color: var(--muted-ink); }
@@ -349,7 +362,7 @@ main.home[data-view='map'] { --row-h: 0px; } /* the storyline row is Chart mode 
 .mark-btn .direct.left { right: calc(100% + 6px); }
 /* in a bottom row the neighbours sit either side, so the name goes above, after the row label */
 .mark-btn .direct.above { left: 0; top: auto; bottom: calc(100% + 6px); transform: none; }
-.mark-tip { transform: translate(16px, -50%); z-index: 6; padding: 6px 10px; border-radius: 8px; font-size: 12px; line-height: 1.35;
+.mark-tip { transform: translate(16px, -50%); z-index: 6; padding: 6px 10px; border-radius: 0; font-size: 12px; line-height: 1.35;
   box-shadow: 0 4px 14px rgb(0 0 0 / 0.35); }
 .mark-tip .tip-name { display: block; font-size: 13px; font-weight: 600; margin-bottom: 2px; }
 .mark-tip dl { display: grid; grid-template-columns: auto auto; gap: 0 12px; margin: 0; }
@@ -385,13 +398,13 @@ main.home[data-view='map'] { --row-h: 0px; } /* the storyline row is Chart mode 
 .dock-step { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .dock-step-btns { display: flex; gap: 4px; }
 .dock-step-order { font-size: 11px; color: var(--muted-ink); white-space: nowrap; }
-.dock-step button, .dock-nav .close { width: 32px; height: 32px; font-size: 20px; line-height: 1; border-radius: 50%; }
+.dock-step button, .dock-nav .close { width: 32px; height: 32px; font-size: 20px; line-height: 1; border-radius: 0; }
 .dock-step button:hover, .dock-nav .close:hover { background: var(--neutral); }
-.dock-full { padding: 8px 14px; border-radius: 999px; background: var(--ink); color: var(--ground); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.dock-full { padding: 8px 14px; border-radius: 0; background: var(--ink); color: var(--ground); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .dock-toggle { display: none; }
 @media (max-width: 1100px) {
   .stage { min-height: 0; }
-  .dock { flex-direction: column; gap: 12px; padding: 14px 16px max(12px, env(safe-area-inset-bottom)); border-radius: 16px 16px 0 0; }
+  .dock { flex-direction: column; gap: 12px; padding: 14px 16px max(12px, env(safe-area-inset-bottom)); border-radius: 0; }
   .dock-body { display: block; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; scrollbar-gutter: stable; }
   .dock-body:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
   .dock-who { align-items: flex-start; padding-right: 38px; }
@@ -438,7 +451,7 @@ main.home[data-view='map'] { --row-h: 0px; } /* the storyline row is Chart mode 
 .team-page[data-n='2'], .team-page[data-n='3'] { max-width: 1200px; }
 .tp-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
 .tp-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 24px; padding: 16px;
-  border: 1px solid var(--rule); border-radius: 12px; }
+  border: 1px solid var(--rule); border-radius: 0; }
 .tp-suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .tp-suggest .chip { display: inline-flex; align-items: center; gap: 6px; }
 .tp-cols { display: grid; gap: 0 32px; grid-template-columns: repeat(var(--team-count), minmax(0, 1fr)); grid-template-rows: repeat(8, auto); }
@@ -447,7 +460,7 @@ main.home[data-view='map'] { --row-h: 0px; } /* the storyline row is Chart mode 
 .tp-col .tp-head { position: relative; padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
 .team-page[data-n='1'] .tp-head h1 { font-size: 48px; }
 .tp-name { font: inherit; padding: 0; text-align: left; }
-.tp-remove { position: absolute; top: 0; right: 0; width: 32px; height: 32px; font-size: 20px; border-radius: 50%; color: var(--muted-ink); }
+.tp-remove { position: absolute; top: 0; right: 0; width: 32px; height: 32px; font-size: 20px; border-radius: 0; color: var(--muted-ink); }
 .tp-remove:hover { background: var(--neutral); color: var(--ink); }
 .tp-sec { padding: 20px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
 .tp-sec:empty, .tp-sec:last-child { border-bottom: 0; }
@@ -483,7 +496,7 @@ main.home[data-view='map'] { --row-h: 0px; } /* the storyline row is Chart mode 
 .magnification-note { padding: 8px 10px; border-left: 2px solid var(--muted-ink); font-size: 12px; color: var(--muted-ink); }
 .contribution-units { font-size: 12px; margin: 12px 0 0; line-height: 1.45; }
 .smaller-effects { margin-top: 16px; }
-.smaller-effects-detail { margin-top: 14px; padding: 16px; border: 1px solid var(--neutral); border-radius: 8px; }
+.smaller-effects-detail { margin-top: 14px; padding: 16px; border: 1px solid var(--neutral); border-radius: 0; }
 .smaller-effects-detail h3 { margin: 0 0 10px; font-size: 17px; }
 .detail-scale { font-size: 12px; line-height: 1.45; }
 /* Preserve readable chart widths instead of compressing two or three team columns. */

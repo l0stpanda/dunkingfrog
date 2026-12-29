@@ -1,4 +1,6 @@
-import { useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
+import Heading from '../components/Heading.tsx'
+import Hero from '../components/Hero.tsx'
 import PostList from '../components/PostList.tsx'
 import ProjectList from '../components/ProjectList.tsx'
 import { getPosts } from '../lib/posts.ts'
@@ -10,19 +12,36 @@ export default function Section() {
   const section = sections.find((s) => s.slug === slug)
   if (!section) return <NotFound />
 
+  const posts = getPosts(section.slug)
+  const [latest] = posts
+  const isAnalytics = section.slug === 'analytics'
+
   return (
     <>
       <title>{`${section.title} | ${site.name}`}</title>
-      <h1 className="text-3xl font-bold">{section.title}</h1>
-      <p className="mt-2 mb-8 text-muted">{section.description}</p>
-      {section.slug === 'analytics' && (
-        <section className="mb-6">
-          <h2 className="mb-6 text-2xl font-bold">Projects</h2>
+      <Hero
+        photo={section.photo}
+        title={section.title}
+        ghost={section.title.split(' ').at(-1) ?? ''}
+      >
+        <p>{section.description}</p>
+        {latest && !isAnalytics && (
+          <Link to={`/${latest.section}/${latest.slug}`} className="btn">
+            Read the latest
+          </Link>
+        )}
+      </Hero>
+      {isAnalytics ? (
+        <section className="page tone-2 bg-page pb-0 text-ink lg:pb-0">
+          <Heading first="Projects" second="to explore" ghost="projects" side="right" />
           <ProjectList />
-          <h2 className="mt-12 text-2xl font-bold">Posts</h2>
+        </section>
+      ) : (
+        <section className="page tone-2 bg-page text-ink">
+          <Heading first="Posts" second={`in ${section.title}`} ghost="posts" className="mb-12" />
+          <PostList posts={posts} />
         </section>
       )}
-      <PostList posts={getPosts(section.slug)} />
     </>
   )
 }

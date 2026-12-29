@@ -455,7 +455,7 @@ export default function PitchSimulator({
                 <button
                   type="button"
                   onClick={() => resetAtBat()}
-                  className="min-h-11 rounded-full bg-accent px-6 py-3 font-mono text-xs font-medium uppercase tracking-wide text-page transition-colors hover:bg-accent/80"
+                  className="min-h-11 bg-accent px-6 py-3 font-mono text-xs font-medium uppercase tracking-wide text-page transition-colors hover:bg-accent/80"
                 >
                   New at-bat
                 </button>
@@ -475,7 +475,7 @@ export default function PitchSimulator({
                   className="flex items-center gap-1.5 rounded-md border border-line bg-line/30 px-2 py-1 font-mono text-xs text-ink"
                 >
                   <span
-                    className="inline-flex size-4 items-center justify-center rounded text-xs font-bold text-black"
+                    className="inline-flex size-4 items-center justify-center text-xs font-bold text-black"
                     style={{ backgroundColor: PITCH_COLORS[event.pitch] }}
                   >
                     {event.pitch}
@@ -546,7 +546,7 @@ export default function PitchSimulator({
             <button
               type="button"
               onClick={resetGame}
-              className="min-h-11 rounded-full border border-line bg-line/30 px-6 py-3 font-mono text-xs uppercase tracking-wide text-muted transition-colors hover:border-muted hover:text-ink"
+              className="min-h-11 border border-line bg-line/30 px-6 py-3 font-mono text-xs uppercase tracking-wide text-muted transition-colors hover:border-muted hover:text-ink"
             >
               Reset
             </button>
@@ -554,7 +554,7 @@ export default function PitchSimulator({
               type="button"
               onClick={autoRunning ? stopAuto : startAuto}
               disabled={!model || !pitcher || !batter || (!!state.result && !autoRunning)}
-              className="min-h-11 rounded-full border border-line bg-line/30 px-6 py-3 font-mono text-xs uppercase tracking-wide text-muted transition-colors hover:bg-line/60 disabled:cursor-not-allowed disabled:opacity-40"
+              className="min-h-11 border border-line bg-line/30 px-6 py-3 font-mono text-xs uppercase tracking-wide text-muted transition-colors hover:bg-line/60 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {autoRunning ? "Stop auto" : "Auto at-bat"}
             </button>
@@ -624,7 +624,7 @@ export default function PitchSimulator({
                 type="button"
                 disabled={!!state.result || autoRunning}
                 onClick={() => setSelectedOutcome(selectedOutcome === outcome ? null : outcome)}
-                className={`rounded-full border px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+                className={`border px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                   selectedOutcome === outcome
                     ? "border-accent bg-accent/15 text-accent"
                     : "border-line bg-line/30 text-muted hover:border-muted hover:text-ink"

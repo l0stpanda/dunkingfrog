@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router'
 import Layout from './components/Layout.tsx'
 import About from './pages/About.tsx'
 import { projects } from './projects/index.ts'
+import Design from './pages/Design.tsx'
 import Home from './pages/Home.tsx'
 import NotFound from './pages/NotFound.tsx'
 import Post from './pages/Post.tsx'
@@ -19,11 +20,11 @@ export default function App() {
 
   return (
     <Routes>
-      {/* The landing page has its own menu, so it sits outside Layout. */}
-      <Route index element={<Home />} />
       <Route element={<Layout />}>
+        <Route index element={<Home />} />
         <Route path="posts" element={<Posts />} />
         <Route path="about" element={<About />} />
+        <Route path="design" element={<Design />} />
         {projects
           .filter((project) => project.page)
           .map((project) => (

@@ -96,7 +96,7 @@ export default function PlayerSearch({ players }: { players: PlayerArchetype[] }
           aria-controls="player-suggestions"
           aria-expanded={showSuggestions}
           aria-activedescendant={activeSuggestion ? `player-option-${activeSuggestion.player_id}` : undefined}
-          className="w-full rounded-full border border-line bg-line/30 px-5 py-3 text-sm text-ink placeholder:text-muted outline-none transition-colors focus:border-accent focus:bg-line/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-accent focus-visible:outline-offset-4"
+          className="w-full border border-line bg-line/30 px-5 py-3 text-sm text-ink placeholder:text-muted outline-none transition-colors focus:border-accent focus:bg-line/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dashed focus-visible:outline-accent focus-visible:outline-offset-4"
         />
         {showSuggestions && (
           <div

@@ -7,8 +7,8 @@
   --color-pinGreen: #5ce65c;
   --color-pool-leather: #3d2412;
   --color-pool-orange: #e8642f;
-  --font-dle: "Oswald", sans-serif;
-  --font-sign: "Caveat", cursive;
+  --font-dle: var(--font-title);
+  --font-sign: var(--font-title);
 }
 
 /* Paper is always light, so "ink" stays dark here in both site themes. */

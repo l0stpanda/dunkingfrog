@@ -12,11 +12,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/outfit": "^6.0.0",
-    "@fontsource/barlow-condensed": "^6.0.1",
-    "@fontsource/caveat": "^6.0.1",
-    "@fontsource/inter": "^6.0.1",
-    "@fontsource/oswald": "^6.0.1",
+    "@fontsource-variable/montserrat": "^6.0.1",
+    "@fontsource-variable/quicksand": "^6.0.1",
+    "@fontsource-variable/source-sans-3": "^6.0.1",
     "@supabase/supabase-js": "^2.121.0",
     "d3-dsv": "^3.0.2",
     "d3-geo": "^3.1.2",

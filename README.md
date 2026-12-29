@@ -45,9 +45,11 @@ Put quotes around a title that contains a colon.
 | What | Where |
 | --- | --- |
 | Site name, tagline, sections | `src/site.ts` |
-| Colors (dark and light) | `src/index.css` |
-| Header, menu, footer | `src/components/Layout.tsx` |
-| Landing page | `src/pages/Home.tsx`; its photos and titles are the `cover` lines in `src/site.ts`, with the files in `public/landing/` |
+| Fonts, colors, corners, buttons | `src/design.css` (rules in `DESIGN.md`, live at `/design`) |
+| Header and menu, footer | `menu` in `src/site.ts`, `src/components/Footer.tsx` |
+| Photo at the top of each page | `src/components/Hero.tsx`; project photos are set in `src/projects/index.ts` |
+| Landing page | `src/pages/Home.tsx` |
+| Section photos | the `photo` lines in `src/site.ts`, with the files in `public/landing/` |
 | Other pages | `src/pages/` |
 
 To add a section, add it to `src/site.ts` and create a folder with the same slug in `src/content/`.
