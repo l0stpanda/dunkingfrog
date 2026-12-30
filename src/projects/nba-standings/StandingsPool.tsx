@@ -1,9 +1,5 @@
 // The NBA standings prediction pool.
-// Visual language: punk rock show flyer / DIY zine. The dark `wall-bg` is the
-// wall; every panel is a sheet of paper pinned to it. Cream paper,
-// black ink, basketball-leather orange + electric red marker accents, marker
-// scrawl for annotations. Deliberately imperfect geometry, ruthlessly
-// readable data.
+// Uses the site design system (src/design.css): tones, fonts and square corners.
 //
 // Structure:
 //   <StandingsPool>   — loads the pool (poolData.ts), owns state
@@ -20,6 +16,8 @@ import {
   scoreConference,
   type PredictionPicks,
 } from "./nbaStandingsPicks.ts";
+import Heading from "../../components/Heading.tsx";
+import "./pool.css";
 import { TEAMS_BY_ID, chalkOrder, type NbaTeam } from "./nbaTeams.ts";
 import type { NbaStandingRow } from "./espn.ts";
 import { checkPasscode, loadPool, savePicks, type PoolData, type PoolParticipant } from "./poolData.ts";
@@ -154,66 +152,31 @@ function scoredHistoricalRows(season: HistoricalSeason) {
 // Small shared pieces
 // ---------------------------------------------------------------------------
 
-/** Inline SVG basketball — used as the page marker and loading spinner. */
+/** Inline SVG basketball — the loading spinner. */
 function BasketballIcon({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <circle cx="16" cy="16" r="14.5" fill="#E8642F" stroke="#3D2412" strokeWidth="1.8" />
-      <path
-        d="M16 1.5v29M1.5 16h29M5.2 6.2c6 5.4 6 14.2 0 19.6M26.8 6.2c-6 5.4-6 14.2 0 19.6"
-        fill="none"
-        stroke="#3D2412"
-        strokeWidth="1.6"
-      />
+    <svg viewBox="0 0 32 32" className={className} aria-hidden fill="none" stroke="currentColor" strokeWidth="1.8">
+      <circle cx="16" cy="16" r="14.5" />
+      <path d="M16 1.5v29M1.5 16h29M5.2 6.2c6 5.4 6 14.2 0 19.6M26.8 6.2c-6 5.4-6 14.2 0 19.6" />
     </svg>
-  );
-}/**
- * One headline word/phrase as a single scissor-cut scrap. The cut lives on
- * the inner span (clip-path would amputate the wrapper's drop shadow), the
- * tilt lives on the outer wrapper so hover transforms could compose there
- * later. Words are the cut unit — not letters — per the pool's design.
- */
-function CutWord({
-  word,
-  tone,
-  tilt,
-  cut,
-}: {
-  word: string;
-  tone: "cream" | "orange" | "ink";
-  tilt: string;
-  cut: string;
-}) {
-  const tones = {
-    cream: "bg-cream text-ink",
-    orange: "bg-pool-orange text-black",
-    ink: "bg-ink text-cream",
-  } as const;
-  return (
-    <span className={`scrap cutout-b ${tilt}`}>
-      <span
-        className={`block px-5 pb-4 pt-5 font-dle text-4xl font-semibold uppercase leading-none tracking-tight sm:px-7 sm:pb-5 sm:pt-6 sm:text-6xl ${
-          cut
-        } ${tones[tone]}`}
-      >
-        {word}
-      </span>
-    </span>
   );
 }
 
-/** Team logo chip, using the matching canonical-abbreviation asset from public/images/NBA. */
-function TeamChip({ team, size = "md" }: { team: NbaTeam; size?: "sm" | "md" }) {
-  const box = size === "sm" ? "size-6" : "size-8";
+// The site's panel look: one tone darker than the page, square, thin border.
+const PANEL = "tone-3 border border-line bg-page text-ink";
+const PANEL_HEAD = "flex flex-wrap items-center justify-between gap-3 border-b border-line bg-ink/5 px-5 py-4";
+// A pick that was exactly right.
+const EXACT = "border-accent bg-accent text-page";
+
+/** Team logo on a pale ringed circle, like the Doom Score teams, so dark logos show on any background. */
+function TeamChip({ team }: { team: NbaTeam }) {
   return (
-    <span
-      className={`inline-flex ${box} shrink-0 items-center justify-center`}
-    >
+    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-line bg-[#f2f0ec] p-[3px]">
       <img
         src={`/projects/nba-standings/logos/${team.id}.png`}
         alt={`${team.city} ${team.name} logo`}
-        width={size === "sm" ? 24 : 32}
-        height={size === "sm" ? 24 : 32}
+        width={24}
+        height={24}
         className="size-full object-contain"
       />
     </span>
@@ -226,55 +189,27 @@ function TeamChip({ team, size = "md" }: { team: NbaTeam; size?: "sm" | "md" }) 
  */
 function LiveStandingsList({ rows, champion, standingsLabel }: { rows: NbaStandingRow[]; champion?: string; standingsLabel?: string }) {
   return (
-    <div className="space-y-2">
-      <div className="scrap cutout-b mb-2">
-        <span className="scrap-cut-b block bg-ink px-3.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.25em] text-cream">
-          {standingsLabel ?? "Live standings"}
-        </span>
-      </div>
-      <ol className="space-y-1 border border-ink/60 bg-black/5 p-1 px-1.5">
+    <div className={PANEL}>
+      <h3 className={`${PANEL_HEAD} text-lg font-bold`}>{standingsLabel ?? "Live standings"}</h3>
+      <ol className="space-y-1 p-2">
         {rows.map((row, index) => {
           const team = TEAMS_BY_ID.get(row.teamId);
           if (!team) return null;
           return (
-            <li
-              key={row.teamId}
-              className="cut-row-b flex items-center gap-2 border border-transparent px-2.5 py-1.5 transition-colors hover:bg-ink/[0.06]"
-            >
-              <span className="w-5 shrink-0 text-center font-mono text-[10px] text-ink/45 tabular-nums">
-                {index + 1}
-              </span>
-              <TeamChip team={team} size="sm" />
-              <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-ink/80">
+            <li key={row.teamId} className="flex items-center gap-2 px-2 py-1">
+              <span className="w-5 shrink-0 text-center text-xs text-muted tabular-nums">{index + 1}</span>
+              <TeamChip team={team} />
+              <span className="min-w-0 flex-1 truncate text-sm font-semibold">
                 {team.name}
                 {team.id === champion && <span aria-label="champion" title="Champion"> 👑</span>}
               </span>
-              {(row.wins !== 0 || row.losses !== 0) && <span className="shrink-0 font-mono text-[9px] tabular-nums text-ink/50">
+              {(row.wins !== 0 || row.losses !== 0) && <span className="shrink-0 text-xs text-muted tabular-nums">
                 {row.wins}-{row.losses}
               </span>}
             </li>
           );
         })}
       </ol>
-    </div>
-  );
-}
-
-/** Paper-scrap plaque at the top of each conference column. */
-function ConferencePlaque({ conference }: { conference: Conference }) {
-  return (
-    <div
-      className="scrap cutout -rotate-[0.6deg]"
-    >
-      <span
-        className={`block px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.28em] ${
-          conference === "West"
-            ? "scrap-cut bg-pool-orange text-black"
-            : "scrap-cut-b bg-cream text-ink"
-        }`}
-      >
-        {conference}ern Conference
-      </span>
     </div>
   );
 }
@@ -348,16 +283,16 @@ function ParticipantBoard({
     // this tile" — which is exactly the tile a drop here would swap with.
     const isDropTarget =
       dropSlot?.board === name && dropSlot.conf === conf && dropSlot.index === index;
-    // Accuracy vs the live standings: exact = green, within 1 spot = gold.
+    // Accuracy vs the live standings: exact = filled in, within 1 spot = tinted.
     // Dormant until the season tips off — preseason 0-0 “standings” would
-    // paint every board green for nothing.
+    // fill in every board for nothing.
     const rankDiff = liveRank === undefined ? null : Math.abs(liveRank - rank);
     const accuracyClass = !seasonStarted
       ? null
       : rankDiff === 0
-        ? "border-pinGreen/80 bg-pinGreen/15"
+        ? EXACT
         : rankDiff === 1
-          ? "border-pinGold/80 bg-pinGold/20"
+          ? "border-accent bg-accent/20"
           : null;
     // Keep exact predictions clean; show the actual placement for near misses
     // and larger misses so a within-one prediction can be compared directly.
@@ -383,39 +318,29 @@ function ParticipantBoard({
           // Dropping ON a tile takes that tile's slot — swap-in place.
           onDrop(name, conf, index, "tile");
         }}
-        className={`group flex items-center gap-2 border px-2.5 py-1.5 transition-all ${
-          index % 2 ? "skew-y-[0.5deg]" : "skew-y-[-0.5deg]"
-        } ${
+        className={`group flex items-center gap-2 border px-2.5 py-1.5 transition-colors ${
           isDragging
-            ? "z-10 rotate-[1.2deg] border-pool-orange bg-pool-orange/30 opacity-60 shadow-[3px_4px_0_rgba(0,0,0,0.3)]"
+            ? "border-accent bg-accent/30 opacity-60"
             : isDropTarget
-              ? "-rotate-[0.8deg] border-pool-orange bg-pool-orange/25 shadow-[0_0_0_3px_rgba(232,100,47,0.3)]"
+              ? "border-accent bg-accent/25 outline-2 outline-accent"
               : (accuracyClass ??
-                  (canDrag
-                    ? "cursor-grab border-ink/60 bg-white/40 shadow-[2px_2px_0_rgba(42,38,32,0.28)] hover:-rotate-[0.6deg] hover:bg-white/70 active:cursor-grabbing active:rotate-[0.7deg]"
-                    : "border-ink/40 bg-white/20"))
+                (canDrag
+                  ? "cursor-grab border-line bg-ink/5 hover:bg-ink/10 active:cursor-grabbing"
+                  : "border-line bg-ink/5"))
         }`}
       >
-        <span className="w-5 shrink-0 text-center font-mono text-[10px] text-ink/45 tabular-nums">
-          {rank}
-        </span>
-        <TeamChip team={team} size="sm" />
-        <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-ink/90">
+        <span className="w-5 shrink-0 text-center text-xs tabular-nums opacity-80">{rank}</span>
+        <TeamChip team={team} />
+        <span className="min-w-0 flex-1 truncate text-sm font-semibold">
           {team.name}{team.id === predictedChampion && <span aria-label="predicted champion" title="Predicted champion"> 👑</span>}
         </span>
         {showLive && (
-          <span
-            className="shrink-0 font-mono text-[9px] uppercase tracking-wider text-ink/45"
-            title="Live standing"
-          >
+          <span className="shrink-0 text-xs opacity-80" title="Live standing">
             #{liveRank}
           </span>
         )}
         {canDrag && (
-          <span
-            aria-hidden
-            className="shrink-0 font-mono text-xs leading-none text-ink/25 group-hover:text-ink/55"
-          >
+          <span aria-hidden className="shrink-0 text-xs leading-none opacity-60 group-hover:opacity-100">
             ⠿
           </span>
         )}
@@ -426,47 +351,31 @@ function ParticipantBoard({
   const columns: Conference[] = ["West", "East"];
 
   return (
-    <section className="cut-shadow relative">
-      <span aria-hidden className="cut-shadow-piece" />
-      <div
-        className={`paper-sheet cut-b overflow-hidden ${
-          isActive ? "ring-2 ring-pool-orange" : ""
-        }`}
-      >
-      <header className="flex items-center justify-between gap-3 border-b-2 border-ink/60 bg-[#e2d5b2] px-5 py-4">
-        <div className="flex min-w-0 items-center gap-4">
-          <NameScrap name={name} rank={rank ?? 0} big />
-
-        </div>
-        <div className="flex shrink-0 items-center gap-2.5">
-          {showEditButton && <button
+    <section className={`${PANEL} ${isActive ? "outline-2 outline-accent" : ""}`}>
+      <header className={PANEL_HEAD}>
+        <h2 className="flex min-w-0 items-baseline gap-3 text-2xl font-bold">
+          <span className="truncate">{name}</span>
+          {rank !== undefined && <span className="text-lg text-ink">#{rank}</span>}
+        </h2>
+        {showEditButton && (
+          <button
             type="button"
             onClick={() => onEditClick(name)}
             disabled={locked}
             aria-label={locked ? "Standings locked; editing unavailable" : undefined}
             title={locked ? "Standings are locked" : undefined}
-            className={locked ? "scrap cursor-not-allowed opacity-55" : "scrap transition-transform hover:-translate-y-px"}
+            className="btn disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <span
-              className={`block px-3.5 py-2 font-mono text-[10px] uppercase tracking-widest ${
-                locked
-                  ? "scrap-cut bg-ink/15 text-ink/50"
-                  : isActive && isUnlocked
-                    ? "scrap-cut-b bg-[#DCE9D4] text-pinTeal"
-                    : "scrap-cut bg-pool-orange text-black"
-              }`}
-            >
-              {locked ? "Locked" : isActive && isUnlocked ? "editing" : isUnlocked ? "edit" : "Unlock edit"}
-            </span>
-          </button>}
-        </div>
+            {locked ? "Locked" : isActive && isUnlocked ? "Editing" : isUnlocked ? "Edit" : "Unlock edit"}
+          </button>
+        )}
       </header>
-        <div className="grid gap-4 p-4 sm:grid-cols-2">
+      <div className="grid gap-6 p-4 sm:grid-cols-2">
         {columns.map((conf) => {
           const isTarget = dropSlot?.board === name && dropSlot.conf === conf;
           return (
             <div key={conf} className="space-y-2.5">
-              <ConferencePlaque conference={conf} />
+              <h3 className="type-label text-ink">{conf}ern Conference</h3>
               <ol
                 onDragOver={(e) => {
                   if (!canDrag) return;
@@ -480,8 +389,8 @@ function ParticipantBoard({
                   // Landed between tiles: classic insertion at that gap.
                   onDrop(name, conf, insertionIndexFor(e.clientY, conf), "gap");
                 }}
-                className={`space-y-1.5 px-1.5 py-1 transition-colors ${
-                  isTarget ? "bg-pool-orange/15 outline-2 outline-dashed outline-pool-orange/60" : ""
+                className={`space-y-1.5 transition-colors ${
+                  isTarget ? "outline-2 outline-offset-4 outline-dashed outline-accent" : ""
                 }`}
               >
                 {picks[conf].map((teamId, index) => renderTeam(teamId, index, conf))}
@@ -489,42 +398,8 @@ function ParticipantBoard({
             </div>
           );
         })}
-        </div>
       </div>
     </section>
-  );
-}
-
-/**
- * A participant name as a scissor-cut scrap, colored by leaderboard rank:
- * 1 = pinRed, 2 = orange, 3 = ink, everyone else = soft warm paper. Shared by
- * the leaderboard rows and the board popup header so both read identically.
- */
-function NameScrap({
-  name,
-  rank,
-  big,
-}: {
-  name: string;
-  rank: number;
-  big?: boolean;
-}) {
-  const style =
-    rank === 1
-      ? "scrap-cut bg-pinRed text-cream"
-      : rank === 2
-        ? "scrap-cut-d bg-pool-orange text-black"
-        : rank === 3
-          ? "scrap-cut-e bg-ink text-cream"
-          : `${rank % 2 ? "scrap-cut" : "scrap-cut-b"} bg-[#F4EDDA] text-ink`;
-  return (
-    <span
-      className={`block w-fit max-w-full truncate font-bold ${
-        big ? "px-4 py-1 text-2xl uppercase tracking-wide" : "px-4 py-1 text-sm"
-      } ${style}`}
-    >
-      {name}
-    </span>
   );
 }
 
@@ -553,94 +428,49 @@ function Leaderboard({
   const ranked = [...rows].sort((a, b) => b.points - a.points);
 
   return (
-    <div className="paper-sheet cut-lg overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink/60 bg-[#e2d5b2] px-5 py-3.5 sm:px-6">
-        <div className="flex items-center gap-2">
-          <span className="scrap cutout-b">
-            <span className="scrap-cut-b block bg-ink px-4 py-1.5 font-sign text-xl font-bold uppercase tracking-[0.08em] text-cream">
-              Leaderboard
-            </span>
-          </span>
-          {seasonLabel && <span className="scrap cutout-b rotate-[0.6deg]"><span className="scrap-cut block bg-pool-orange px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-black">{seasonLabel}</span></span>}
-        </div>
-        <span className="scrap cutout-b">
-          <span className="scrap-cut block bg-cream px-3 py-1 font-mono text-[9px] uppercase tracking-widest text-ink/55">
-            {interactive ? "click a row to view/edit picks" : "archived pool scores"}
-          </span>
+    <div className={PANEL}>
+      <div className={PANEL_HEAD}>
+        <h3 className="flex flex-wrap items-baseline gap-x-3 text-xl font-bold">
+          Leaderboard
+          {seasonLabel && <span className="text-ink">{seasonLabel}</span>}
+        </h3>
+        <span className="text-sm text-muted">
+          {interactive ? "Click a row to view/edit picks" : "Archived pool scores"}
         </span>
       </div>
-      <ol className="lb-rows">
-          {ranked.map((row, i) => (
-            <li key={row.name}>
-              <button
-                type="button"
-                onClick={interactive ? () => onOpen(row.name, i + 1) : undefined}
-                aria-label={interactive ? `View ${row.name}'s predictions` : `${row.name}'s archived score`}
-                className={`group flex w-full items-center gap-3 px-5 py-3.5 text-left transition-colors sm:px-6 ${
-                  interactive ? "hover:bg-ink/[0.07]" : "cursor-default"
+      <ol className="divide-y divide-line">
+        {ranked.map((row, i) => (
+          <li key={row.name}>
+            <button
+              type="button"
+              onClick={interactive ? () => onOpen(row.name, i + 1) : undefined}
+              aria-label={interactive ? `View ${row.name}'s predictions` : `${row.name}'s archived score`}
+              className={`group flex w-full items-center gap-4 px-5 py-3.5 text-left transition-colors sm:px-6 ${
+                interactive ? "cursor-pointer hover:bg-ink/10" : "cursor-default"
+              }`}
+            >
+              <span className="w-6 shrink-0 font-title text-xl font-bold text-ink tabular-nums">
+                {i + 1}
+              </span>
+              <span className="min-w-0 flex-1 truncate font-semibold">{row.name}</span>
+              <span
+                className={`w-16 shrink-0 py-1 text-center font-title text-lg font-bold tabular-nums ${
+                  i === 0 && row.points > 0 ? "bg-button text-on-button" : ""
                 }`}
               >
-                <span className={i >= 3 ? "cutout-outline shrink-0" : "shrink-0"}>
-                  <span
-                    className={`block px-2.5 py-1 text-center font-sign text-xl font-bold ${
-                        i === 0
-                          ? "scrap-cut bg-pinRed text-cream"
-                          : i === 1
-                            ? "scrap-cut-d bg-pool-orange text-black"
-                            : i === 2
-                              ? "scrap-cut-e bg-ink text-cream"
-                              : `${i % 2 ? "scrap-cut-b" : "scrap-cut-c"} bg-[#F4EDDA] text-ink/60`
-                      }`}
-                  >
-                    {i + 1}
-                  </span>
-                </span>
-                <span className="cutout-outline min-w-0 flex-1">
-                  <span
-                    className={`block w-fit max-w-full truncate bg-[#F4EDDA] px-4 py-1 text-sm font-bold text-ink ${
-                      i % 2 ? "scrap-cut" : "scrap-cut-b"
-                    }`}
-                  >
-                    {row.name}
-                  </span>
-                </span>
-                <span
-                  className={`shrink-0 w-20 px-2 py-1.5 text-center font-mono text-base font-bold tabular-nums ${
-                      i === 0 && row.points !== null && row.points > 0
-                        ? "scrap-cut bg-pool-orange text-black"
-                        :                      i === 1 && row.points !== null && row.points > 0
-                          ? "scrap-cut-d bg-pinRed/85 text-cream"
-                          :                      i === 2 && row.points !== null && row.points > 0
-                            ? "scrap-cut-e bg-ink text-cream"
-                            : `${i % 2 ? "scrap-cut-c" : "scrap-cut-b"} bg-[#F4EDDA] text-ink`
-                    }`}
-                >
-                    {row.points}
-                    {showMax && row.max !== undefined && (
-                      <span
-                        className={`ml-0.5 font-mono text-[10px] ${
-                          i === 0 && row.points !== null && row.points > 0
-                            ? "text-black/55"
-                            :                      i === 2 && row.points !== null && row.points > 0
-                              ? "text-cream/55"
-                              : "text-ink/45"
-                        }`}
-                      >
-                        /{row.max}
-                      </span>
-                    )}
-                </span>
-                <span
-                  aria-hidden
-                  className="shrink-0 font-mono text-sm text-ink/35 transition-all group-hover:translate-x-0.5 group-hover:text-pinRed"
-                >
-                  →
-                </span>
-              </button>
-            </li>
-          ))}
-        </ol>
-      </div>
+                {row.points}
+                {showMax && row.max !== undefined && (
+                  <span className="ml-0.5 text-xs opacity-70">/{row.max}</span>
+                )}
+              </span>
+              <span aria-hidden className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5">
+                →
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -650,21 +480,6 @@ function Leaderboard({
 
 const AWARD_LABELS = ["MVP", "ROY", "MIP", "DPOY", "6MOY", "CPOY", "COY", "FMVP"] as const;
 type AwardLabel = (typeof AWARD_LABELS)[number];
-
-// Varied rotations keep each award scrap visibly hand-placed without making
-// the two-column grid look unstable. The edge itself matches team rows: a
-// quiet ink border rather than a large drop shadow.
-const AWARD_TILTS = [
-  "-rotate-[0.85deg]",
-  "rotate-[0.62deg]",
-  "-rotate-[0.48deg]",
-  "rotate-[0.95deg]",
-  "-rotate-[0.72deg]",
-  "rotate-[0.38deg]",
-  "-rotate-[1deg]",
-  "rotate-[0.78deg]",
-  "-rotate-[0.32deg]",
-] as const;
 
 function PredictionExtrasCard({
   extras,
@@ -697,12 +512,10 @@ function PredictionExtrasCard({
     } else onChange({ ...extras, awards: { ...extras.awards, [key]: value || undefined } });
   };
   return (
-    <section className="mt-4 paper-sheet cut-b p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="scrap cutout-b"><span className="scrap-cut block bg-ink px-3.5 py-1.5 font-sign text-xl font-bold uppercase tracking-wide text-cream">Awards + title</span></span>
-      </div>
-      <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
-        {[...AWARD_LABELS, "Champion"].map((label, index) => {
+    <section className={`${PANEL} mt-4`}>
+      <h3 className={`${PANEL_HEAD} text-lg font-bold`}>Awards + title</h3>
+      <div className="grid gap-2.5 p-4 sm:grid-cols-2">
+        {[...AWARD_LABELS, "Champion"].map((label) => {
           const awardKey = label as AwardLabel;
           const value = label === "Champion" ? extras.champion ?? "" : extras.awards[awardKey] ?? "";
           const actualValue = label === "Champion"
@@ -710,14 +523,14 @@ function PredictionExtrasCard({
             : actualAwards?.awards[awardKey];
           const correct = Boolean(actualValue && value && value === actualValue);
           return (
-            <label key={label} className={`${AWARD_TILTS[index]} flex min-w-0 items-center justify-between gap-3 border px-3 py-2 font-mono text-[10px] ${correct ? "border-pinGreen/80 bg-pinGreen/15" : "border-ink/60 bg-cream"}`}>
-              <span className="shrink-0 font-bold uppercase text-ink/55">{label}</span>
+            <label key={label} className={`flex min-w-0 items-center justify-between gap-3 border px-3 py-2 text-sm ${correct ? EXACT : "border-line bg-ink/5"}`}>
+              <span className="shrink-0 font-semibold opacity-80">{label}</span>
               {editable ? (
                 <span className="flex min-w-0 flex-1 flex-col items-end">
-                  <input value={value} onChange={(event) => update(label, event.target.value)} maxLength={label === "Champion" ? 3 : undefined} placeholder={label === "Champion" ? "DEN" : "Your pick"} className={`min-w-0 w-full border-b bg-transparent px-1 text-right uppercase text-ink outline-none ${label === "Champion" && championError ? "border-pinRed text-pinRed" : "border-ink/30 focus:border-pool-orange"}`} />
-                  {label === "Champion" && championError && <span role="alert" className="mt-1 max-w-full text-right font-mono text-[9px] leading-tight text-pinRed">{championError}</span>}
+                  <input value={value} onChange={(event) => update(label, event.target.value)} maxLength={label === "Champion" ? 3 : undefined} placeholder={label === "Champion" ? "DEN" : "Your pick"} className={`w-full min-w-0 border-b bg-transparent px-1 text-right placeholder:opacity-70 ${label === "Champion" ? "uppercase" : ""} ${label === "Champion" && championError ? "border-dashed border-current" : "border-line focus:border-accent"}`} />
+                  {label === "Champion" && championError && <span role="alert" className="mt-1 max-w-full text-right text-xs leading-tight font-semibold">{championError}</span>}
                 </span>
-              ) : <span className="block min-w-0 flex-1 whitespace-normal break-words pl-1 pr-2 text-right leading-tight text-ink">{value || "—"}{correct && " 👑"}</span>}
+              ) : <span className="min-w-0 flex-1 text-right leading-tight break-words">{value || "—"}{correct && " 👑"}</span>}
             </label>
           );
         })}
@@ -728,15 +541,20 @@ function PredictionExtrasCard({
 
 function ActualAwardsCard({ awards }: { awards: PredictionExtras }) {
   return (
-    <section className="mt-4 paper-sheet cut-d p-5">
-      <span className="scrap cutout-b"><span className="scrap-cut block bg-pool-orange px-3.5 py-1.5 font-sign text-xl font-bold uppercase tracking-wide text-black">Actual awards</span></span>
-      <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
-        {[...AWARD_LABELS, "Champion"].map((label, index) => {
+    <section className={PANEL}>
+      <h3 className={`${PANEL_HEAD} text-lg font-bold`}>Actual awards</h3>
+      <dl className="p-4">
+        {[...AWARD_LABELS, "Champion"].map((label) => {
           const key = label as AwardLabel;
           const value = label === "Champion" ? awards.champion : awards.awards[key];
-          return <div key={label} className={`${AWARD_TILTS[index]} flex min-w-0 items-center justify-between gap-3 border border-ink/60 bg-cream px-3 py-2 font-mono text-[10px]`}><span className="shrink-0 font-bold uppercase text-ink/55">{label}</span><span className="min-w-0 flex-1 whitespace-normal break-words pl-1 pr-2 text-right leading-tight text-ink">{value ?? "—"}</span></div>;
+          return (
+            <div key={label} className="flex justify-between gap-3 border-b border-line py-2 text-sm last:border-b-0">
+              <dt className="shrink-0 font-semibold text-muted">{label}</dt>
+              <dd className="min-w-0 text-right break-words">{value ?? "—"}</dd>
+            </div>
+          );
         })}
-      </div>
+      </dl>
     </section>
   );
 }
@@ -819,22 +637,17 @@ function BoardDialog({
 
   return createPortal(
     <div
-      className="pool fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-pool-leather/85 p-4 backdrop-blur-[2px] animate-backdrop-in"
+      className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-black/75 p-4 animate-backdrop-in"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="pointer-events-none my-8 w-full max-w-6xl animate-modal-pop">
+      <div className="pointer-events-none my-8 w-full max-w-7xl animate-modal-pop">
         <div className="pointer-events-none flex items-stretch justify-center gap-4">
-          {/* West live standings rail — a narrower clipping pinned beside the board */}
+          {/* West live standings */}
           {showLiveRails && (
-            <aside className="pointer-events-auto hidden w-56 shrink-0 self-start xl:block">
-              <div className="cut-shadow relative">
-                <span aria-hidden className="cut-shadow-piece" />
-                <div className="paper-sheet cut-c rotate-[0.35deg] p-2.5">
-                  <LiveStandingsList rows={liveRanksData.West} champion={actualChampion} standingsLabel={readOnly ? "Actual standings" : undefined} />
-                </div>
-              </div>
+            <aside className="pointer-events-auto hidden w-64 shrink-0 self-start xl:block">
+              <LiveStandingsList rows={liveRanksData.West} champion={actualChampion} standingsLabel={readOnly ? "Actual standings" : undefined} />
             </aside>
           )}
           <div className="pointer-events-auto w-full max-w-2xl">
@@ -859,15 +672,10 @@ function BoardDialog({
             />
             {extras && <PredictionExtrasCard extras={extras} actualChampion={actualChampion} actualAwards={actualAwards} editable={!readOnly && editable} onChange={onExtrasChange} />}
             {editable && (
-              <div className="mt-2 flex items-center justify-end gap-2">
+              <div className="mt-4 flex items-center justify-end gap-4">
                 {saveError && (
-                  <p
-                    role="alert"
-                    className="scrap cutout-b mr-auto -rotate-[0.5deg]"
-                  >
-                    <span className="scrap-cut-b block bg-cream px-3.5 py-2 font-mono text-xs text-pinRed">
-                      {saveError}
-                    </span>
+                  <p role="alert" className="tone-3 mr-auto border border-line bg-page px-3 py-2 text-sm text-ink">
+                    {saveError}
                   </p>
                 )}
                 <button
@@ -875,28 +683,18 @@ function BoardDialog({
                   onClick={onSave}
                   disabled={saving || isSaved}
                   aria-disabled={saving || isSaved}
-                  className={`scrap cutout-b rotate-[0.6deg] transition-transform ${isSaved ? "cursor-not-allowed opacity-100" : "hover:-translate-y-px"}`}
+                  className="btn disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  <span className={`scrap-cut-b block px-5 py-2 font-mono text-[10px] uppercase tracking-widest ${isSaved ? "bg-pinGreen text-ink" : "bg-pool-orange text-black"}`}>
-                    {saving ? "Saving…" : isSaved ? "Saved" : "Save list"}
-                  </span>
+                  {saving ? "Saving…" : isSaved ? "Saved" : "Save list"}
                 </button>
               </div>
             )}
           </div>
-          {/* East live standings rail — same sheet, same padding as the West one */}
+          {/* East live standings, below it the real award winners */}
           {showLiveRails && (
-            <aside className="pointer-events-auto hidden w-56 shrink-0 self-start xl:block">
-              <div className="cut-shadow relative">
-                <span aria-hidden className="cut-shadow-piece" />
-                <div className="paper-sheet cut-d -rotate-[0.3deg] p-2.5">
-                  <LiveStandingsList rows={liveRanksData.East} champion={actualChampion} standingsLabel={readOnly ? "Actual standings" : undefined} />
-                </div>
-                {actualAwards && <div className="cut-shadow relative mt-10 w-80 max-w-[calc(100vw-2rem)]">
-                  <span aria-hidden className="cut-shadow-piece" />
-                  <ActualAwardsCard awards={actualAwards} />
-                </div>}
-              </div>
+            <aside className="pointer-events-auto hidden w-64 shrink-0 space-y-4 self-start xl:block">
+              <LiveStandingsList rows={liveRanksData.East} champion={actualChampion} standingsLabel={readOnly ? "Actual standings" : undefined} />
+              {actualAwards && <ActualAwardsCard awards={actualAwards} />}
             </aside>
           )}
         </div>
@@ -961,7 +759,7 @@ function UnlockDialog({
 
   return createPortal(
     <div
-      className="pool fixed inset-0 z-[100] flex items-center justify-center bg-pool-leather/85 p-4 backdrop-blur-[2px] animate-backdrop-in"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 animate-backdrop-in"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -971,27 +769,23 @@ function UnlockDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="pool-unlock-title"
-        className="cut-shadow cut-shadow--tight relative w-full max-w-sm -rotate-[0.5deg] animate-modal-pop"
+        className={`${PANEL} w-full max-w-sm animate-modal-pop p-6`}
       >
-        <span aria-hidden className="cut-shadow-piece" />
-        <div className="paper-sheet cut-b relative p-6">
         <div className="flex items-center justify-between">
-          <BasketballIcon className="size-9 -rotate-6 animate-ball-bounce" />
+          <BasketballIcon className="size-9 text-accent" />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="scrap cutout-b flex size-9 items-center justify-center transition-colors hover:text-ink"
+            className="flex size-9 cursor-pointer items-center justify-center border border-line text-xl leading-none hover:bg-ink/10"
           >
-            <span className="scrap-cut-c block size-full bg-cream px-1.5 pt-0.5 text-center font-mono text-base leading-[1.6] text-ink/70">
-              ×
-            </span>
+            ×
           </button>
         </div>
-        <h2 id="pool-unlock-title" className="mt-4 font-sign text-3xl font-bold uppercase tracking-wide text-ink">
+        <h2 id="pool-unlock-title" className="mt-4 text-2xl font-bold">
           Unlock your board
         </h2>
-        <p className="mt-1.5 font-mono text-[10px] uppercase tracking-wider leading-relaxed text-ink/60">
+        <p className="mt-1.5 text-sm text-muted">
           Enter the pool password to drag tiles on any board.
         </p>
         <input
@@ -1005,25 +799,20 @@ function UnlockDialog({
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
-          className="mt-4 min-h-11 w-full border-b-2 border-ink/60 bg-transparent px-1 font-mono text-sm text-ink placeholder:text-ink/40 focus:border-pool-orange focus:outline-none"
+          className="mt-4 min-h-11 w-full border border-line bg-ink/5 px-3 placeholder:text-muted focus:border-accent"
         />
         {error && (
-          <p role="alert" className="scrap cutout-b mt-2">
-            <span className="scrap-cut block bg-cream px-3 py-1.5 font-mono text-xs text-pinRed">
-              {error}
-            </span>
+          <p role="alert" className="mt-2 text-sm font-semibold">
+            {error}
           </p>
         )}
         <button
           type="submit"
           disabled={submitting || !passcode.trim()}
-          className="scrap cutout scrap-block mt-5 block w-full transition-transform hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-40"
+          className="btn mt-5 w-full disabled:cursor-not-allowed disabled:opacity-50"
         >
-          <span className="scrap-cut-b block bg-pool-orange px-6 py-3 font-sign text-xl font-bold uppercase tracking-[0.2em] text-black">
-            {submitting ? "Checking…" : "Tip off"}
-          </span>
+          {submitting ? "Checking…" : "Tip off"}
         </button>
-        </div>
       </form>
     </div>,
     document.body,
@@ -1182,7 +971,6 @@ export default function StandingsPool() {
 
         const next: PredictionPicks = { West: [...board.West], East: [...board.East], extras: board.extras };
 
-
         if (mode === "tile" && conf === sourceConf) {
           // Dropped ON a tile in the same column: take that tile's slot —
           // a true swap, exactly what the drop position shows.
@@ -1286,27 +1074,18 @@ export default function StandingsPool() {
 
   if (loading) {
     return (
-      <div className="pool cut-shadow relative min-h-[50vh] -rotate-[0.3deg]">
-        <span aria-hidden className="cut-shadow-piece" />
-        <div className="paper-sheet cut-c flex min-h-[50vh] items-center justify-center px-6">
-        <div className="flex flex-col items-center gap-3">
-          <BasketballIcon className="size-12 animate-ball-bounce" />
-          <span className="font-mono text-xs uppercase tracking-[0.3em] text-ink/60">
-            Bouncing the ball out…
-          </span>
-        </div>
-        </div>
+      <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3">
+        <BasketballIcon className="size-12 animate-ball-bounce text-accent" />
+        <span className="type-label text-muted">Bouncing the ball out…</span>
       </div>
     );
   }
 
   if (loadError || !data) {
     return (
-      <div className="pool cut-shadow relative -rotate-[0.4deg]">
-        <span aria-hidden className="cut-shadow-piece" />
-        <div className="paper-sheet cut-d p-8 text-center">
-        <p className="font-sign text-4xl font-bold uppercase text-ink">Airball.</p>
-        <p className="mt-2 font-mono text-xs text-ink/60">{loadError ?? "No data"}</p>
+      <div className={`${PANEL} mx-auto max-w-5xl p-8 text-center`}>
+        <p className="type-subheading">Airball.</p>
+        <p className="mt-2 text-sm text-muted">{loadError ?? "No data"}</p>
         <button
           type="button"
           onClick={() => {
@@ -1314,13 +1093,10 @@ export default function StandingsPool() {
             setLoading(true);
             void load();
           }}
-          className="scrap cutout mt-6 inline-block transition-transform hover:-translate-y-px"
+          className="btn mt-6"
         >
-          <span className="scrap-cut block bg-pool-orange px-6 py-3 font-mono text-xs uppercase tracking-widest text-black">
-            Run it back
-          </span>
+          Run it back
         </button>
-        </div>
       </div>
     );
   }
@@ -1333,44 +1109,19 @@ export default function StandingsPool() {
   });
 
   return (
-    <div className="pool mx-auto max-w-5xl space-y-6">
-      {/* One big hand-cut sheet holding the title card and the leaderboard. */}
-      <div className="paper-sheet cut-lg overflow-hidden">
-        {/* Title card — cut-and-paste headline, no sheet behind it anymore. */}
-        <header className="px-6 pb-6 pt-9 text-center sm:px-10">
-        <h2 className="sr-only">Gradey Dick Fan Club Predictions</h2>
-        <div
-          aria-hidden
-          className="flex flex-wrap items-end justify-center gap-x-3 gap-y-4 sm:gap-x-5"
-        >
-          <CutWord word="Gradey Dick" tone="cream" tilt="-rotate-[0.8deg]" cut="scrap-cut-lg" />
-          <CutWord
-            word="Fan Club"
-            tone="orange"
-            tilt="rotate-[0.9deg] translate-y-[2px]"
-            cut="scrap-cut-lg-b"
-          />
-          <CutWord word="Predictions" tone="ink" tilt="-rotate-[0.5deg]" cut="scrap-cut-lg" />
-        </div>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
-          <p className="scrap cutout-b rotate-[0.5deg]">
-            <span className="scrap-cut-b block bg-cream px-4 py-2 font-mono text-[11px] uppercase tracking-[0.25em] text-ink/65">
-              standings as of {standingsTime}
-            </span>
-          </p>
-          </div>
-        </header>
+    <div className="mx-auto max-w-5xl space-y-8">
+      <header>
+        <Heading className="text-center">Gradey Dick Fan Club predictions</Heading>
+        <p className="mt-6 text-center text-sm text-muted">standings as of {standingsTime}</p>
+      </header>
 
-        {/* Leaderboard — a cutout panel pinned on the big sheet. Filter lives
-            on the wrapper: clip-path on the panel itself would amputate any
-            shadow painted by the panel. Zero-offset drop-shadow = an even
-            hairline outline that follows the cut, no directional band. */}
-        <div className="px-3 pb-6 sm:px-4 [filter:drop-shadow(0_0_1px_rgba(0,0,0,0.28))]">                  {data.dbError ? (
-          <div role="status" className="graph-paper scrap-cut-lg px-6 py-8 text-center">
-            <p>{data.dbError}</p>
-            <p className="mt-1 text-sm text-ink/70">Past years are below.</p>
-          </div>
-        ) : <Leaderboard
+      {data.dbError ? (
+        <div role="status" className={`${PANEL} px-6 py-8 text-center`}>
+          <p>{data.dbError}</p>
+          <p className="mt-1 text-sm text-muted">Past years are below.</p>
+        </div>
+      ) : (
+        <Leaderboard
           rows={leaderboardRows}
           seasonLabel={data.season.key.replace("-", "–")}
           showMax={false}
@@ -1379,73 +1130,58 @@ export default function StandingsPool() {
             setOpenName(name);
             setOpenRank(rank);
           }}
-        />}
-        </div>
-      </div>
+        />
+      )}
 
-      <div className="flex justify-center px-4">
+      <div className="flex justify-center">
         <button
           type="button"
           aria-expanded={showPastYears}
           onClick={() => setShowPastYears((open) => !open)}
-          className="scrap cutout-b rotate-[0.5deg] transition-transform hover:-translate-y-px"
+          className="btn"
         >
-          <span className="scrap-cut-b block bg-pool-orange px-6 py-3 font-sign text-xl font-bold uppercase tracking-[0.14em] text-black">
-            {showPastYears ? "Hide past years" : "View past years"}
-          </span>
+          {showPastYears ? "Hide past years" : "View past years"}
         </button>
       </div>
 
       {showPastYears && (
-        <section id="past-years" className="scroll-mt-6 space-y-5">
-          <div className="paper-sheet cut-c p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <span className="scrap cutout-b -rotate-[0.7deg]">
-                <span className="scrap-cut block bg-ink px-4 py-1.5 font-sign text-2xl font-bold uppercase tracking-wide text-cream">
-                  Past years
-                </span>
-              </span>
-              <nav aria-label="Past season navigation" className="flex flex-wrap gap-2">
-                {PAST_SEASONS.map((season) => (
-                  <a
-                    key={season.key}
-                    href={`#past-${season.key}`}
-                    className="scrap cutout-b transition-transform hover:-translate-y-px"
-                  >
-                    <span className="scrap-cut-b block bg-cream px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-ink">
-                      {season.label}
-                    </span>
-                  </a>
-                ))}
-              </nav>
-            </div>
+        <section id="past-years" className="scroll-mt-6 space-y-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
+            <h3 className="type-subheading">Past years</h3>
+            <nav aria-label="Past season navigation" className="flex flex-wrap gap-2">
+              {PAST_SEASONS.map((season) => (
+                <a
+                  key={season.key}
+                  href={`#past-${season.key}`}
+                  className="border border-line px-3 py-1.5 text-sm font-semibold hover:bg-ink/10"
+                >
+                  {season.label}
+                </a>
+              ))}
+            </nav>
           </div>
 
           {PAST_SEASONS.map((season) => (
             <section key={season.key} id={`past-${season.key}`} className="scroll-mt-6">
-              <div className="px-2">
-                <div className="min-w-0">
-                  <Leaderboard
-                    rows={scoredHistoricalRows(season)}
-                    seasonLabel={season.label}
-                    onOpen={(name, rank) => {
-                      const row = season.rows.find((candidate) => candidate.name === name);
-                      if (!row) return;
-                      setHistoricalOpen({
-                        seasonKey: season.key,
-                        participant: {
-                          name: row.name,
-                          picks: row.picks,
-                          saved: true,
-                          updatedAt: null,
-                        },
-                        rank,
-                      });
-                    }}
-                    interactive
-                  />
-                </div>
-              </div>
+              <Leaderboard
+                rows={scoredHistoricalRows(season)}
+                seasonLabel={season.label}
+                onOpen={(name, rank) => {
+                  const row = season.rows.find((candidate) => candidate.name === name);
+                  if (!row) return;
+                  setHistoricalOpen({
+                    seasonKey: season.key,
+                    participant: {
+                      name: row.name,
+                      picks: row.picks,
+                      saved: true,
+                      updatedAt: null,
+                    },
+                    rank,
+                  });
+                }}
+                interactive
+              />
             </section>
           ))}
         </section>

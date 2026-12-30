@@ -5,6 +5,8 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { LEAGUE_NOTES, MARK, NOT_ENOUGH_DATA } from '../config'
 import { copy } from '../copy'
+import { BASE } from '../links'
+import { Link } from 'react-router'
 import type { Model, Team } from '../model'
 import { useStore } from '../store'
 import { followingSeasonLabel, MAX_COMPARE, reasons, suggestions } from '../teamFacts'
@@ -22,7 +24,7 @@ function idsFrom(model: Model, first: string, search: string): string[] {
 
 function urlOf(ids: string[]): string {
   const [first, ...vs] = ids
-  return `/doom-score/team/${encodeURIComponent(first)}${vs.length ? `?vs=${vs.map(encodeURIComponent).join(',')}` : ''}`
+  return `${BASE}/team/${encodeURIComponent(first)}${vs.length ? `?vs=${vs.map(encodeURIComponent).join(',')}` : ''}`
 }
 
 function Verdict({ team }: { team: Team }) {
@@ -38,7 +40,7 @@ function Verdict({ team }: { team: Team }) {
         <span className="band-word" style={{ color: `var(--band-${band.key}-ink)` }}>{band.label}</span>
       </div>
       <p className="forecast-context">{model.horizon === '1yr' ? 'One-season outlook' : 'Three-season outlook'}{model.forecastWindow(team) ? ` · ${model.forecastWindow(team)}` : ''}</p>
-      <p className="score-help-link"><a href="/doom-score/how-it-works#doom-score">{copy.scoreMeaning}</a></p>
+      <p className="score-help-link"><Link to={`${BASE}/how-it-works#doom-score`}>{copy.scoreMeaning}</Link></p>
       {band.key === 'average'
         ? <p className="tp-line">{copy.nearAverageOutlook}</p>
         : q && <p className="tp-line"><strong>{model.quadrantName(team)}:</strong> {copy.quadrantLine[q]}</p>}
@@ -221,7 +223,7 @@ export function TeamPage({ id }: { id: string }) {
   // back / forward between one team and a comparison
   useEffect(() => {
     const onPop = () => {
-      const m = window.location.pathname.match(/^\/doom-score\/team\/([^/]+)\/?$/)
+      const m = window.location.pathname.match(/\/doom-score\/team\/([^/]+)\/?$/)
       if (m) setIds(idsFrom(model, decodeURIComponent(m[1]), window.location.search))
     }
     window.addEventListener('popstate', onPop)
@@ -234,7 +236,7 @@ export function TeamPage({ id }: { id: string }) {
   const magnified = magnify && canMagnify
   const contributionLimit = magnified ? zoomLimit : STANDARD_CONTRIBUTION_LIMIT
   const smallerLimit = smallerContributionLimit(model, teams)
-  if (teams.length === 0) return <main className="team-page"><p>{copy.notScored}</p></main>
+  if (teams.length === 0) return <div className="main team-page"><p>{copy.notScored}</p></div>
 
   const show = (next: string[], push: boolean) => {
     setIds(next)
@@ -248,9 +250,9 @@ export function TeamPage({ id }: { id: string }) {
   }
   const canAdd = teams.length < MAX_COMPARE && model.score(teams[0]) !== null
   return (
-    <main className="team-page" data-n={teams.length}>
+    <div className="main team-page" data-n={teams.length}>
       <div className="tp-bar">
-        <a className="link" href={`/doom-score/?team=${encodeURIComponent(teams[0].id)}`}>{copy.backToMap}</a>
+        <Link className="link" to={`${BASE}?team=${encodeURIComponent(teams[0].id)}`}>{copy.backToMap}</Link>
         {canAdd && (
           <button type="button" className="chip" aria-expanded={picking} onClick={() => setPicking((p) => !p)}>{copy.compareWith}</button>
         )}
@@ -269,6 +271,6 @@ export function TeamPage({ id }: { id: string }) {
             onFocus={() => show([t.id], true)} />
         ))}
       </div>
-    </main>
+    </div>
   )
 }

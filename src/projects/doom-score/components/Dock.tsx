@@ -1,11 +1,13 @@
-// The team panel: a band along the bottom of the stage (the click step between the hover line and the team page).
+// The team panel: a band along the bottom of the window (the click step between the hover line and the team page).
 // It slides up once when a team is picked and down when closed; picking other teams only swaps what is inside, so
-// clicking through many teams moves nothing else. The stage keeps the space above it (Arena reserves the preview height as an
-// inset: the chart squeezes up, the map camera frames the area above). Left to right: who and how doomed, why, how past
+// clicking through many teams moves nothing else. It sits below the stage and sticks to the bottom of the window, so the
+// chart and map never change size. Left to right: who and how doomed, why, how past
 // calls turned out, then Prev / Next, Compare, Full page and close. Esc closes; arrow keys step Prev / Next.
 import { useEffect, useRef, useState } from 'react'
 import { DOCK_H, MARK } from '../config'
 import { copy } from '../copy'
+import { BASE } from '../links'
+import { Link } from 'react-router'
 import { useShowHint } from '../hooks'
 import type { Team } from '../model'
 import { useStore } from '../store'
@@ -50,7 +52,7 @@ function DockBody({ team }: { team: Team }) {
             <span className="score-num">{s}</span>
             <span>
               <span className="band-word" style={{ color: `var(--band-${model.band(s).key}-ink)` }}>{model.band(s).label}</span>
-              <a className="score-help-link" href="/doom-score/how-it-works#doom-score">{copy.scoreMeaning}</a>
+              <Link className="score-help-link" to={`${BASE}/how-it-works#doom-score`}>{copy.scoreMeaning}</Link>
               {model.band(s).key === 'average'
                 ? <span className="quadrant">{copy.nearAverageOutlook}</span>
                 : q && <span className="quadrant">{model.quadrantName(team)}</span>}
@@ -139,7 +141,7 @@ export function Dock({ teams, open, height = DOCK_H, expanded = false, onToggle 
       </div>
     ) : null
   }
-  const page = `/doom-score/team/${encodeURIComponent(team.id)}`
+  const page = `${BASE}/team/${encodeURIComponent(team.id)}`
   return (
     <aside className="dock" data-expanded={expanded} aria-label={team.name} ref={box} style={{ height }}>
       <DockBody key={team.id} team={team} />
@@ -151,8 +153,8 @@ export function Dock({ teams, open, height = DOCK_H, expanded = false, onToggle 
           </span>
           <span id="dock-step-order" className="dock-step-order">{copy.stepOrder}</span>
         </span>
-        <a className="dock-full" href={page}>{copy.fullPage} →</a>
-        {model.score(team) !== null && <a className="link dock-compare" href={`${page}?compare=1`}>{copy.compare}</a>}
+        <Link className="dock-full" to={page}>{copy.fullPage} →</Link>
+        {model.score(team) !== null && <Link className="link dock-compare" to={`${page}?compare=1`}>{copy.compare}</Link>}
         {onToggle && <button type="button" className="chip dock-toggle" aria-expanded={expanded} aria-controls="team-preview-details" onClick={onToggle}>{expanded ? 'Less' : 'Details'}</button>}
         <button type="button" className="close" onClick={close} aria-label={copy.close}>×</button>
       </nav>

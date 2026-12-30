@@ -8,11 +8,11 @@ export default function Posts() {
   return (
     <>
       <title>{`All posts | ${site.name}`}</title>
-      <Hero photo={site.photo} title="All posts" ghost="posts">
+      <Hero photo={site.photo} title="All posts">
         <p>{site.tagline}</p>
       </Hero>
       <div className="page">
-        <Heading first="Latest" second="post" ghost="latest" className="mb-16" />
+        <Heading className="mb-10">Latest post</Heading>
         <PostList posts={posts} featureFirst />
       </div>
     </>

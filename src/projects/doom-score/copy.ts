@@ -2,7 +2,6 @@
 // z / SD / percentile outside How it works.
 
 export const copy = {
-  wordmark: 'Doom Viz',
   explainer:
     'The doom score compares a team only with the rest of its league: 50 is league average, higher is more doomed.',
   xAxis: 'Most recent season’s record vs league',
@@ -32,7 +31,6 @@ export const copy = {
   table: { team: 'Team', league: 'League', score: 'Outlook score', band: 'Band', quadrant: 'Quadrant', standing: 'Record vs league' },
   loading: 'Loading…',
   sumLabel: (score: number) => `Together these give a score of ${score}`,
-  theme: { dark: 'Dark mode' },
   map: {
     label: 'Map of regions coloured by the average outlook of their teams',
     tooFew: 'Too few teams',
@@ -60,7 +58,7 @@ export const copy = {
   } as Record<string, { chip: string; caption: string }>,
   clearStory: 'Clear',
   hints: {
-    hover: 'Higher up = more doomed than its league',
+    hover: 'Lower down = more doomed than its league',
     map: 'Colour = average doom of teams nearby. Click a region to zoom in.',
     card: 'Click another team to swap it in, or Full page for the whole story',
     story: 'Tap the chip again to clear',
@@ -118,5 +116,5 @@ export const copy = {
   doneComparing: 'Done',
   help: 'How it works',
   scoreMeaning: 'What does this score mean?',
-  backHome: 'Back to the teams',
+  backHome: '← Back to the teams',
 }

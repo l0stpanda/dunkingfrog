@@ -2,15 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Sports analytics, sports writing, stories, and general writing." />
+    <meta name="description" content="Sports analytics, sports writing, and stories." />
     <title>dunkingfrog</title>
     <script>
-      // Dark unless the visitor picked light. Runs before the page draws.
-      let theme = 'dark'
+      // Light unless the visitor picked dark. Runs before the page draws.
+      let theme = 'light'
       try {
-        if (localStorage.getItem('theme') === 'light') theme = 'light'
+        if (localStorage.getItem('theme') === 'dark') theme = 'dark'
       } catch {}
       document.documentElement.dataset.theme = theme
     </script>

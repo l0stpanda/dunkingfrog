@@ -6,12 +6,15 @@ export default function About() {
   return (
     <>
       <title>{`About | ${site.name}`}</title>
-      <Hero photo={site.aboutPhoto} title="About" ghost="about">
+      <Hero photo={site.aboutPhoto} title="About">
         <p>{site.tagline}</p>
       </Hero>
       <div className="page">
-        <Heading first="About" second={site.name} ghost="about" className="mb-14" />
-        <p className="max-w-prose lg:ml-[13%]">Placeholder: edit this in src/pages/About.tsx.</p>
+        <Heading className="mb-8">About {site.name}</Heading>
+        <p className="max-w-prose">
+          Hi, I&apos;m Ben. {site.name} is my personal blog and portfolio. Any work I do in sports
+          analytics/writing and creative writing can be found here.
+        </p>
       </div>
     </>
   )

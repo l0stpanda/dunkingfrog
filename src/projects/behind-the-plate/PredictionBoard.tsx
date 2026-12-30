@@ -25,7 +25,7 @@ function ModelError({ onRetry }: { onRetry: () => void }) {
       <button
         type="button"
         onClick={onRetry}
-        className="min-h-11 border border-accent/40 bg-accent/10 px-6 py-3 font-mono text-xs uppercase tracking-wide text-accent transition-colors hover:bg-accent/20"
+        className="min-h-11 border border-accent/40 bg-accent/10 px-6 py-3 font-mono text-xs uppercase tracking-wide text-ink transition-colors hover:bg-accent/20"
       >
         Retry
       </button>
@@ -49,7 +49,7 @@ export default function PredictionBoard({
     <section className="overflow-hidden rounded-2xl border border-line bg-line/30">
       <header className="flex items-center justify-between border-b border-line bg-line/30 px-4 py-3 sm:px-5">
         <div className="flex items-center gap-2">
-          <span className="font-mono text-xs uppercase tracking-wide text-accent">
+          <span className="font-mono text-xs uppercase tracking-wide text-ink">
             Model&apos;s Call
           </span>
           <span className="hidden border border-line px-2 py-0.5 font-mono text-xs uppercase tracking-wide text-muted sm:inline">

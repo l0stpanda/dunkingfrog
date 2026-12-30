@@ -41,7 +41,7 @@ export function reducer(s: Selection, a: Action): Selection {
       if (a.view === 'map') return { ...s, view: a.view, selected: null, hovered: null, story: null, beforeStory: null }
       return { ...s, view: a.view }
     case 'select':
-      return { ...s, selected: a.id }
+      return { ...s, selected: a.id, hint: null } // the panel opens where a tip may be sitting
     case 'hover':
       return s.hovered === a.id ? s : { ...s, hovered: a.id }
     case 'hoverRegion':

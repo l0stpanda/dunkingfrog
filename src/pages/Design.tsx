@@ -9,22 +9,21 @@ const colors = [
   ['ink', 'Text'],
   ['muted', 'Quieter text'],
   ['line', 'Borders'],
-  ['accent', 'Links, second heading word'],
+  ['accent', 'Borders and fills, never text'],
   ['button', 'Buttons'],
   ['on-button', 'Text on a button'],
 ] as const
 
 const tones = [
-  ['tone-1', 'Pale Jade', 'Corner block and rail'],
-  ['tone-2', 'Mossy Green', 'The default'],
-  ['tone-3', 'Forest Canopy', 'Third container'],
-  ['tone-4', 'Embered Earth', 'Last container and footer'],
+  ['tone-1', 'Clean paper', 'Spare'],
+  ['tone-2', 'Cream paper', 'The default'],
+  ['tone-3', 'Kraft paper', 'Behind photo cards, panels'],
+  ['tone-4', 'Forest paper', 'Footer'],
 ] as const
 
 const typefaces = [
-  ['font-title font-bold', 'Quicksand', 'Titles and headings'],
+  ['font-title font-bold uppercase tracking-heading', 'Josefin Sans', 'Titles and headings'],
   ['font-sans', 'Source Sans', 'Body text, menu, buttons, labels'],
-  ['font-ghost font-extrabold', 'Montserrat', 'Faded background words only'],
 ] as const
 
 const styles = [
@@ -46,13 +45,13 @@ export default function Design() {
   return (
     <>
       <title>{`Design system | ${site.name}`}</title>
-      <Hero photo={site.photo} title="Design system" ghost="design" compact>
+      <Hero photo={site.photo} title="Design system" compact>
         <p>The fonts, colors and parts this site is built from.</p>
       </Hero>
       <div className="page space-y-16">
         <section>
-          <Heading first="Three" second="typefaces" className="mb-10" />
-          <div className="grid gap-6 lg:grid-cols-3">
+          <Heading className="mb-10">Two typefaces</Heading>
+          <div className="grid gap-6 lg:grid-cols-2">
             {typefaces.map(([font, name, use]) => (
               <div key={name} className="border border-line p-6">
                 <p className={`text-4xl ${font}`}>{name}</p>
@@ -63,7 +62,7 @@ export default function Design() {
         </section>
 
         <section>
-          <Heading first="Text" second="styles" className="mb-10" />
+          <Heading className="mb-10">Text styles</Heading>
           {styles.map(([style, name]) => (
             <Row key={style} name={style}>
               <p className={style}>{name}</p>
@@ -72,13 +71,10 @@ export default function Design() {
           <Row name="(none)">
             <p>Body text needs no class. It is Source Sans at a comfortable reading size.</p>
           </Row>
-          <Row name="type-ghost">
-            <p className="type-ghost text-6xl text-ink/15">background</p>
-          </Row>
         </section>
 
         <section>
-          <Heading first="Four" second="tones" className="mb-10" />
+          <Heading className="mb-10">Four papers</Heading>
           <div className="-mx-4 grid sm:-mx-8 lg:grid-cols-4 xl:-mx-12">
             {tones.map(([tone, name, use]) => (
               <div key={tone} className={`${tone} bg-page p-6 text-ink`}>
@@ -107,7 +103,7 @@ export default function Design() {
         </section>
 
         <section>
-          <Heading first="Buttons" second="and controls" className="mb-10" />
+          <Heading className="mb-10">Buttons and controls</Heading>
           <Row name="btn">
             <button type="button" className="btn">
               Read post

@@ -13,7 +13,10 @@ export default function PostMeta({ post }: { post: Post }) {
           {' · '}
         </>
       )}
-      <Link to={`/${post.section}`} className="text-accent hover:underline">
+      <Link
+        to={`/${post.section}`}
+        className="font-semibold text-ink underline-offset-3 hover:underline"
+      >
         {section?.title ?? post.section}
       </Link>
       {' · '}

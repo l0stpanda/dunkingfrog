@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <>
       <title>{`Not found | ${site.name}`}</title>
-      <Hero photo={site.photo} title="Page not found" ghost="lost">
+      <Hero photo={site.photo} title="Page not found">
         <Link to="/" className="btn">
           Back to home
         </Link>

@@ -1,6 +1,6 @@
 # dunkingfrog
 
-Personal blog for sports analytics projects, sports writing, stories, and general writing.
+Personal blog for sports analytics projects, sports writing, and stories.
 Built with React, TypeScript, Vite, and Tailwind CSS.
 
 ## Run it
@@ -18,7 +18,7 @@ npm run typecheck  # check types only (build does this too)
 ## Add a post
 
 Paste a Markdown file (straight from Obsidian is fine) into a folder under `src/content/`:
-`analytics`, `sports-writing`, `stories` or `general`. The file name becomes the title and the
+`analytics`, `sports-writing` or `stories`. The file name becomes the title and the
 URL: `src/content/stories/My Story.md` appears at `/stories/my-story`.
 
 To set more, put this at the very top of the file. Every line is optional:
@@ -28,12 +28,15 @@ To set more, put this at the very top of the file. Every line is optional:
 title: "A different title"
 date: 2026-12-26
 summary: One line shown in lists.
+photo: chart.png
 ---
 ```
 
 Posts sort by date, newest first. Posts without a date go last, so add one to most posts.
 Put quotes around a title that contains a colon.
 
+- `photo` is the picture on the post's card and at the top of the post, from
+  `public/images/`. Without one, the post uses its section's photo.
 - Images: put the files in `public/images/`. `![[chart.png]]` and `![](chart.png)` both find them.
 - `==highlights==`, callouts, math, task lists, tables and footnotes work.
 - `[[links]]` to other notes show as plain text.
@@ -67,7 +70,7 @@ Import the GitHub repo in Vercel and deploy. It detects Vite, so the default set
 ## Projects
 
 Interactive projects are listed in `src/projects/index.ts` and appear on the Analytics page.
-Each has a folder in `src/projects/`, except Doom Score, a separate app in `doom-score/`.
+Each has a folder in `src/projects/`.
 To add one, create `src/projects/my-project/Page.tsx` and add it to that list.
 
 ## Supabase

@@ -1,15 +1,18 @@
 import { parse } from 'yaml'
-import { slugify, stripComments } from './obsidian.ts'
+import { sectionPhoto } from '../site.ts'
+import { baseName, slugify, stripComments } from './obsidian.ts'
 
 // The optional "---" block at the top of a Markdown file (Obsidian's properties).
 interface PostMeta {
   title: string
   date?: string // YYYY-MM-DD
   summary?: string
+  photo?: string
 }
 
 export interface Post extends PostMeta {
   section: string
+  photo: string
   slug: string
   body: string
   minutes: number
@@ -22,6 +25,13 @@ const files = import.meta.glob<string>('../content/*/*.md', {
   eager: true,
 })
 
+// A file in public/images/, written as chart.png or "[[chart.png]]", or a full web address.
+function photoUrl(value: string) {
+  if (/^https?:/.test(value)) return encodeURI(decodeURI(value))
+  const name = value.replace(/^!?\[\[|(\|.*)?\]\]$/g, '')
+  return `/images/${encodeURIComponent(baseName(name))}`
+}
+
 function parseMeta(path: string, yaml: string, fallbackTitle: string): PostMeta {
   let meta: Record<string, unknown>
   try {
@@ -29,7 +39,7 @@ function parseMeta(path: string, yaml: string, fallbackTitle: string): PostMeta 
   } catch (error) {
     throw new Error(`${path}: could not read the block at the top`, { cause: error })
   }
-  const { title, summary } = meta
+  const { title, summary, photo } = meta
   const date = meta.date ? /^\d{4}-\d{2}-\d{2}/.exec(String(meta.date))?.[0] : undefined
   if (meta.date && !date) throw new Error(`${path}: write the date as YYYY-MM-DD`)
   // String() because YAML reads a title such as 1984 as a number.
@@ -37,6 +47,7 @@ function parseMeta(path: string, yaml: string, fallbackTitle: string): PostMeta 
     title: title ? String(title) : fallbackTitle,
     date,
     summary: summary ? String(summary) : undefined,
+    photo: photo ? photoUrl(String(photo)) : undefined,
   }
 }
 
@@ -55,6 +66,7 @@ function parsePost(path: string, raw: string): Post {
 
   return {
     ...meta,
+    photo: meta.photo ?? sectionPhoto(section),
     section,
     slug: slugify(name),
     body,

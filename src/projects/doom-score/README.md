@@ -3,11 +3,10 @@
 A copy of the `web/` app from https://github.com/l0stpanda/doom-score, a group project with
 Adam and Leo. The models and source data live in that repo.
 
-It is a separate app so its full-screen layout and styles don't mix with the rest of the
-site. It is served at `/doom-score/`; its data and logos are in `public/doom-score/`.
+It is served at `/analytics/doom-score`. Its data and logos are in `public/doom-score/`.
 
-Changes from the original: links and data paths start with `/doom-score/`, the header links
-back to dunkingfrog, and it shares this site's light/dark setting.
+Changes from the original: it sits inside this site's page (menu, photo, dark mode switch,
+footer), its links use the site's router (`links.ts`), and all its styles are inside `.doom`.
 
 ## Update the data
 

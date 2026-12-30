@@ -4,7 +4,7 @@ export const site = {
   tagline: 'My work in sports and writing.',
   github: 'https://github.com/l0stpanda',
   photo: '/landing/intro.webp',
-  aboutPhoto: '/landing/general.webp',
+  aboutPhoto: '/landing/about.webp',
 }
 
 // Each slug is both the URL (/analytics) and the folder in src/content/.
@@ -33,12 +33,6 @@ export const sections: Section[] = [
     title: 'Stories',
     description: 'Fiction and short stories.',
     photo: '/landing/stories.webp',
-  },
-  {
-    slug: 'general',
-    title: 'General',
-    description: 'Writing on anything else.',
-    photo: '/landing/general.webp',
   },
 ]
 

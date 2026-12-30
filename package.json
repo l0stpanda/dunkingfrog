@@ -5,15 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "typecheck": "tsc && tsc -p doom-score && tsc -p scripts",
+    "typecheck": "tsc && tsc -p scripts",
     "test": "node --test \"tests/*.test.ts\"",
     "freeze-standings": "node scripts/freeze-standings.ts",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/montserrat": "^6.0.1",
-    "@fontsource-variable/quicksand": "^6.0.1",
+    "@fontsource-variable/josefin-sans": "^6.0.1",
     "@fontsource-variable/source-sans-3": "^6.0.1",
     "@supabase/supabase-js": "^2.121.0",
     "d3-dsv": "^3.0.2",

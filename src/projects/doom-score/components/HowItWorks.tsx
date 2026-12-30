@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { copy } from '../copy'
+import { BASE } from '../links'
+import { Link } from 'react-router'
 import { resetHints } from '../hints'
 import { useStore } from '../store'
 
@@ -23,7 +25,7 @@ export function HowItWorks() {
     return {league, first, three, dates}
   })
   return (
-    <main className="help-page how-page">
+    <div className="site-colors tone-2"><div className="main help-page how-page">
       <header className="how-intro">
         <p className="how-eyebrow">A guide to Doom Viz</p>
         <h1>How it works</h1>
@@ -120,8 +122,8 @@ export function HowItWorks() {
         <p>Search for a favorite team, choose a league, or use “Most doomed” and “Safest” to find a starting point. Open a team’s full page to inspect its forecast and compare it with another team.</p>
         <button type="button" className="chip" onClick={() => { resetHints(); setReset(true) }}>{copy.resetHints}</button>
         {reset && <span className="muted" role="status"> {copy.hintsReset}</span>}
-        <p><a className="link" href="/doom-score/">{copy.backHome}</a></p>
+        <p><Link className="link" to={BASE}>{copy.backHome}</Link></p>
       </section>
-    </main>
+    </div></div>
   )
 }

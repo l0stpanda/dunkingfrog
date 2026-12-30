@@ -1,17 +1,16 @@
 /* The design system. Every page and project takes its fonts, colors, corners and
    spacing from here. See it all on one page at /design; the rules are in DESIGN.md. */
-@import "@fontsource-variable/quicksand";
+@import "@fontsource-variable/josefin-sans";
 @import "@fontsource-variable/source-sans-3";
-@import "@fontsource-variable/montserrat";
 
 @theme {
-  /* Three typefaces */
-  --font-title: "Quicksand Variable", ui-rounded, sans-serif; /* titles and headings */
+  /* Two typefaces */
+  --font-title: "Josefin Sans Variable", sans-serif; /* titles and headings */
   --font-sans: "Source Sans 3 Variable", system-ui, sans-serif; /* everything else */
-  --font-ghost: "Montserrat Variable", sans-serif; /* faded background words only */
   --font-mono: var(--font-sans); /* stats and labels in projects */
 
-  /* One letter spacing for all uppercase text */
+  /* Letter spacing: titles, and small uppercase labels */
+  --tracking-heading: 0.06em;
   --tracking-title: 0.12em;
 
   /* Sharp corners everywhere */
@@ -23,112 +22,126 @@
   --radius-2xl: 0;
   --radius-3xl: 0;
 
+  /* Scraps of colored paper: decoration only, the same in both modes */
+  --color-clay: #c4633c;
+  --color-moss: #59693f;
+  --color-fibre: #f4eddd; /* the pale edge of torn paper */
+
   /* Color names. Their values come from the tones below. */
   --color-page: #000; /* background */
   --color-ink: #000; /* text */
   --color-muted: #000; /* quieter text */
   --color-line: #000; /* borders */
-  --color-accent: #000; /* links, second heading word */
+  --color-accent: #000; /* borders and fills, never text */
   --color-button: #000;
   --color-on-button: #000; /* text on a button */
 }
 
-/* Four tones, lightest to darkest. Put tone-1 to tone-4 with bg-page and
-   text-ink on a container, and everything inside it takes that tone's colors.
+/* Four papers, lightest to darkest. Put tone-1 to tone-4 with bg-page and
+   text-ink on a container, and everything inside it takes that paper's colors.
    tone-2 is the default. */
 :root {
-  color-scheme: dark;
-}
-
-/* Pale Jade */
-.tone-1 {
-  --color-page: #a5a17b;
-  --color-ink: #272004;
-  --color-muted: #3a3310;
-  --color-line: #7d7956;
-  --color-accent: #3a3310;
-  --color-button: #272004;
-  --color-on-button: #ffffff;
-}
-
-/* Mossy Green */
-:root,
-.tone-2 {
-  --color-page: #4f603c;
-  --color-ink: #ffffff;
-  --color-muted: #dfe8d2;
-  --color-line: #788a62;
-  --color-accent: #dbe3b1;
-  --color-button: #a5a17b;
-  --color-on-button: #272004;
-}
-
-/* Forest Canopy */
-.tone-3 {
-  --color-page: #30402a;
-  --color-ink: #ffffff;
-  --color-muted: #d0dac2;
-  --color-line: #5b6e4c;
-  --color-accent: #c7d1a0;
-  --color-button: #a5a17b;
-  --color-on-button: #272004;
-}
-
-/* Embered Earth */
-.tone-4 {
-  --color-page: #272004;
-  --color-ink: #ffffff;
-  --color-muted: #d3cfb4;
-  --color-line: #5c5936;
-  --color-accent: #bcb893;
-  --color-button: #a5a17b;
-  --color-on-button: #272004;
-}
-
-/* Light mode: the same order, in lighter greens */
-:root[data-theme="light"] {
   color-scheme: light;
 }
 
-:root[data-theme="light"] .tone-1 {
-  --color-page: #eef0e2;
-  --color-ink: #1f2a17;
-  --color-muted: #4d5a40;
-  --color-line: #c3cbb0;
-  --color-accent: #4f6039;
-  --color-button: #435432;
-  --color-on-button: #ffffff;
+/* Clean paper */
+.tone-1 {
+  --color-page: #fbf6ea;
+  --color-ink: #2a2a20;
+  --color-muted: #5b5646;
+  --color-line: #cfc4aa;
+  --color-accent: #9a4122;
+  --color-button: #34422d;
+  --color-on-button: #fbf6ea;
 }
 
-:root[data-theme="light"],
-:root[data-theme="light"] .tone-2 {
-  --color-page: #d3dabf;
-  --color-ink: #1f2a17;
-  --color-muted: #434f37;
-  --color-line: #a9b592;
-  --color-accent: #48592f;
-  --color-button: #435432;
-  --color-on-button: #ffffff;
+/* Cream paper (default) */
+:root,
+.tone-2 {
+  --color-page: #ece3d2;
+  --color-ink: #2a2a20;
+  --color-muted: #575240;
+  --color-line: #c6b999;
+  --color-accent: #964020;
+  --color-button: #34422d;
+  --color-on-button: #fbf6ea;
 }
 
-:root[data-theme="light"] .tone-3 {
-  --color-page: #a6b38b;
-  --color-ink: #1f2a17;
-  --color-muted: #2f3b25;
-  --color-line: #82916a;
-  --color-accent: #35452a;
-  --color-button: #30402a;
-  --color-on-button: #ffffff;
+/* Kraft paper */
+.tone-3 {
+  --color-page: #dccfb5;
+  --color-ink: #2a2a20;
+  --color-muted: #4c4736;
+  --color-line: #b3a484;
+  --color-accent: #86371a;
+  --color-button: #34422d;
+  --color-on-button: #fbf6ea;
 }
 
-:root[data-theme="light"] .tone-4 {
-  --color-page: #5c6e47;
-  --color-ink: #ffffff;
-  --color-muted: #e9f0de;
-  --color-line: #869870;
-  --color-accent: #e6edbf;
-  --color-button: #eef0e2;
-  --color-on-button: #1f2a17;
+/* Forest paper */
+.tone-4 {
+  --color-page: #34422d;
+  --color-ink: #f8f1e2;
+  --color-muted: #d5d0bb;
+  --color-line: #5d6d53;
+  --color-accent: #f0ab8a;
+  --color-button: #f0e6d2;
+  --color-on-button: #262e23;
+}
+
+/* Dark mode: the same sheets at night */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] .tone-1 {
+  --color-page: #3a4735;
+  --color-ink: #f5eedf;
+  --color-muted: #d3cdb8;
+  --color-line: #5d6b55;
+  --color-accent: #f0ab8a;
+  --color-button: #f0e6d2;
+  --color-on-button: #262e23;
+}
+
+:root[data-theme="dark"],
+:root[data-theme="dark"] .tone-2 {
+  --color-page: #262e23;
+  --color-ink: #f5eedf;
+  --color-muted: #c9c4af;
+  --color-line: #4b5744;
+  --color-accent: #eb9f7c;
+  --color-button: #f0e6d2;
+  --color-on-button: #262e23;
+}
+
+:root[data-theme="dark"] .tone-3 {
+  --color-page: #1f261d;
+  --color-ink: #f5eedf;
+  --color-muted: #c4bfa9;
+  --color-line: #465140;
+  --color-accent: #eb9f7c;
+  --color-button: #f0e6d2;
+  --color-on-button: #262e23;
+}
+
+:root[data-theme="dark"] .tone-4 {
+  --color-page: #161b14;
+  --color-ink: #f5eedf;
+  --color-muted: #beb9a4;
+  --color-line: #3f4939;
+  --color-accent: #eb9f7c;
+  --color-button: #f0e6d2;
+  --color-on-button: #262e23;
+}
+
+/* Paper grain, over whatever color the sheet is */
+.paper,
+.tone-1,
+.tone-2,
+.tone-3,
+.tone-4 {
+  background-image: url("/paper/grain.webp");
 }
 
 @layer base {
@@ -141,6 +154,9 @@
   h3,
   h4 {
     font-family: var(--font-title);
+    font-weight: 700;
+    letter-spacing: var(--tracking-heading);
+    text-transform: uppercase;
   }
 
   :focus-visible {
@@ -151,23 +167,19 @@
 
 /* Text styles */
 @utility type-hero {
-  @apply font-title text-2xl font-bold tracking-title uppercase sm:text-3xl xl:text-4xl;
+  @apply font-title text-4xl leading-[1.1] font-bold tracking-heading uppercase lg:text-5xl xl:text-6xl;
 }
 
 @utility type-heading {
-  @apply font-title text-lg font-bold tracking-title uppercase lg:text-2xl;
+  @apply font-title text-2xl leading-tight font-bold tracking-heading uppercase lg:text-4xl;
 }
 
 @utility type-subheading {
-  @apply font-title text-2xl font-bold lg:text-3xl;
+  @apply font-title text-xl font-bold tracking-heading uppercase lg:text-2xl;
 }
 
 @utility type-label {
   @apply text-xs font-semibold tracking-title uppercase;
-}
-
-@utility type-ghost {
-  @apply pointer-events-none font-ghost leading-none font-extrabold whitespace-nowrap lowercase select-none;
 }
 
 /* The button. Works on <button> and <Link>. */
@@ -178,10 +190,4 @@
 /* Space around everything below a page's hero photo */
 @utility page {
   @apply px-4 py-12 sm:px-8 lg:py-16 xl:px-12;
-}
-
-@keyframes photo-in {
-  from {
-    opacity: 0;
-  }
 }

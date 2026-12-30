@@ -11,7 +11,7 @@ export function withTransition(update: () => void) {
   d.startViewTransition(() => flushSync(update))
 }
 
-/** How long the stage glides (map camera, chart squeezing for the team panel), with ease() below. */
+/** How long the stage glides (the map camera), with ease() below. */
 export const ZOOM_MS = 500
 
 /** cubic-bezier(0.65, 0, 0.35, 1), the marks' CSS easing, for motion drawn in JS (the map camera) to keep step. */

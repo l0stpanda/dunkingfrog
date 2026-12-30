@@ -6,11 +6,9 @@ export interface Project {
   summary: string
   photo: string // a file in public/
   league: string
-  credit?: string
   repo?: string
-  // Either a page here, shown at /analytics/<slug>, or the address of a separate app.
-  page?: LazyExoticComponent<ComponentType>
-  href?: string
+  page: LazyExoticComponent<ComponentType> // shown at /analytics/<slug>
+  app?: boolean // full width, with more pages of its own under that address
 }
 
 export const projects: Project[] = [
@@ -20,8 +18,8 @@ export const projects: Project[] = [
     league: 'Six leagues',
     title: 'Doom Score',
     summary: 'How doomed is each team? A 1 to 100 score across six leagues, on a map and a chart.',
-    credit: 'Group project with Adam and Leo',
-    href: '/doom-score/',
+    page: lazy(() => import('./doom-score/Page.tsx')),
+    app: true,
   },
   {
     slug: 'behind-the-plate',
@@ -38,7 +36,6 @@ export const projects: Project[] = [
     league: 'NBA',
     title: 'Offensive Archetypes',
     summary: 'Search an NBA player to see their shot profile and which type of scorer they are.',
-    credit: 'With contributions from Ivan',
     repo: 'https://github.com/l0stpanda/sports-analytics-portfolio',
     page: lazy(() => import('./offensive-archetypes/Page.tsx')),
   },
@@ -52,4 +49,4 @@ export const projects: Project[] = [
   },
 ]
 
-export const projectUrl = (project: Project) => project.href ?? `/analytics/${project.slug}`
+export const projectUrl = (project: Project) => `/analytics/${project.slug}`

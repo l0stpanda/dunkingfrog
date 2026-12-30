@@ -18,7 +18,7 @@ function Neighbor({ post, label, className = '' }: NeighborProps) {
   return (
     <Link to={`/${post.section}/${post.slug}`} className={`group ${className}`}>
       <span className="block text-sm text-muted">{label}</span>
-      <span className="font-medium group-hover:text-accent">{post.title}</span>
+      <span className="font-medium group-hover:underline">{post.title}</span>
     </Link>
   )
 }
@@ -37,12 +37,7 @@ export default function PostPage() {
   return (
     <>
       <title>{`${post.title} | ${site.name}`}</title>
-      <Hero
-        photo={home.photo}
-        title={post.title}
-        ghost={home.title.split(' ').at(-1) ?? ''}
-        compact
-      >
+      <Hero photo={post.photo} title={post.title} label={home.title} compact>
         {post.summary && <p>{post.summary}</p>}
       </Hero>
       <div className="page">

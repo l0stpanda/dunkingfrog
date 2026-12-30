@@ -445,7 +445,7 @@ export default function PitchSimulator({
 
           {state.result && (
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent/40 bg-accent/10 px-4 py-3">
-              <div className="font-bold text-2xl uppercase tracking-wide text-accent sm:text-3xl">
+              <div className="font-bold text-2xl uppercase tracking-wide text-ink sm:text-3xl">
                 {state.result}
               </div>
               <div className="flex items-center gap-3">
@@ -533,7 +533,7 @@ export default function PitchSimulator({
                   onClick={() => commitState({ ...stateRef.current, [key]: !state[key] })}
                   className={`rounded-lg border px-3 py-2 font-mono text-xs font-medium tracking-wider transition-colors ${
                     state[key]
-                      ? "border-accent/60 bg-accent/20 text-accent"
+                      ? "border-accent/60 bg-accent/20 text-ink"
                       : "border-line bg-line/30 text-muted hover:text-muted"
                   }`}
                 >
@@ -563,7 +563,7 @@ export default function PitchSimulator({
 
         <div className="mt-6">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-xs uppercase tracking-wide text-accent">
+            <span className="font-mono text-xs uppercase tracking-wide text-ink">
               Call the pitch
             </span>
             {predictions && (
@@ -573,7 +573,7 @@ export default function PitchSimulator({
                   const top = predictions[0];
                   if (top) setSelectedPitch(top.type);
                 }}
-                className="font-mono text-xs uppercase tracking-wide text-muted transition-colors hover:text-accent"
+                className="font-mono text-xs uppercase tracking-wide text-muted transition-colors hover:text-ink"
               >
                 Auto-pick (model) →
               </button>
@@ -614,7 +614,7 @@ export default function PitchSimulator({
         </div>
 
         <div className="mt-5">
-          <span className="font-mono text-xs uppercase tracking-wide text-accent">
+          <span className="font-mono text-xs uppercase tracking-wide text-ink">
             Outcome
           </span>
           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -626,7 +626,7 @@ export default function PitchSimulator({
                 onClick={() => setSelectedOutcome(selectedOutcome === outcome ? null : outcome)}
                 className={`border px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                   selectedOutcome === outcome
-                    ? "border-accent bg-accent/15 text-accent"
+                    ? "border-accent bg-accent/15 text-ink"
                     : "border-line bg-line/30 text-muted hover:border-muted hover:text-ink"
                 }`}
               >

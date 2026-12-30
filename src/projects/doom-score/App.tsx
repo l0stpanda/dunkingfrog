@@ -1,3 +1,4 @@
+import { Link, useLocation, useNavigate } from 'react-router'
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Arena } from './components/Arena'
 import { MapLegend } from './components/MapBase'
@@ -8,13 +9,13 @@ import { TeamPage } from './components/TeamPage'
 import { HowItWorks } from './components/HowItWorks'
 import { HORIZON, type Horizon } from './config'
 import { copy } from './copy'
+import { BASE } from './links'
 import { loadDataset, type Dataset } from './data'
 import { useShowHint } from './hooks'
 import { STORY_IDS } from './storylines'
 import { makeModel } from './model'
 import { useStore, type View } from './store'
 import { StoreProvider } from './StoreProvider'
-import { applyTheme, currentTheme, type Theme } from './theme'
 import { withTransition } from './transition'
 
 const HorizonControl = createContext<{horizon: Horizon; select: (value: Horizon) => void}>({horizon:HORIZON,select:()=>{}})
@@ -29,23 +30,6 @@ function HorizonToggle() {
     </div>
     {horizon === '3yr' && unavailable.length > 0 && <p className="horizon-notice" role="status">Three-season forecasts unavailable for {unavailable.join(' and ')}. These teams remain unscored in this view.</p>}
   </>
-}
-
-function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(currentTheme)
-  const next: Theme = theme === 'dark' ? 'light' : 'dark'
-  return (
-    <button type="button" role="switch" className="theme-toggle" aria-checked={theme === 'dark'} aria-label={copy.theme.dark}
-      onClick={() => { applyTheme(next); setTheme(next) }}>
-      <svg viewBox="0 0 24 24" aria-hidden>
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
-      </svg>
-      <svg viewBox="0 0 24 24" aria-hidden>
-        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
-      </svg>
-    </button>
-  )
 }
 
 /** Map / Chart: the strongest control in the header. */
@@ -63,9 +47,10 @@ function ViewToggle() {
   )
 }
 
-function Header({ home, expanded, onExpand }: { home: boolean; expanded?: boolean; onExpand?: () => void }) {
+function Header({ home, help, expanded, onExpand }: { home: boolean; help: boolean; expanded?: boolean; onExpand?: () => void }) {
   const { sel, dispatch } = useStore()
-  const ref = useRef<HTMLElement>(null)
+  const navigate = useNavigate()
+  const ref = useRef<HTMLDivElement>(null)
   // the stage fills the window under the header, whatever height the header wraps to (set before the first paint)
   useLayoutEffect(() => {
     const el = ref.current
@@ -76,12 +61,11 @@ function Header({ home, expanded, onExpand }: { home: boolean; expanded?: boolea
     return () => ro.disconnect()
   }, [])
   return (
-    <header className="site-header" ref={ref}>
-      <a href="/" className="link">← dunkingfrog</a>
-      <a href="/doom-score/" className="wordmark">{copy.wordmark}</a>
+    <div className="site-header site-colors tone-2" ref={ref}>
+      {help && <Link to={BASE} className="link">{copy.backHome}</Link>}
       <Search highlight={home} onPick={(t) => {
         if (home) withTransition(() => dispatch({ type: 'select', id: t.id }))
-        else window.location.href = `/doom-score/?team=${encodeURIComponent(t.id)}`
+        else navigate(`${BASE}?team=${encodeURIComponent(t.id)}`)
       }} />
       {home && <ViewToggle />}
       {home && sel.view === 'chart' && <button type="button" className="chip expand-chart"
@@ -89,9 +73,8 @@ function Header({ home, expanded, onExpand }: { home: boolean; expanded?: boolea
       {home && <FilterBar />}
       <HorizonToggle />
       {home && sel.view === 'map' && <div className="map-region-picker"><RegionSelect map /><MapLegend mobile /></div>}
-      <ThemeToggle />
-      <a href="/doom-score/how-it-works" className="link">{copy.help}</a>
-    </header>
+      <Link to={`${BASE}/how-it-works`} className="link help-link">{copy.help}</Link>
+    </div>
   )
 }
 
@@ -126,7 +109,7 @@ function StorylineRow() {
   const showHint = useShowHint()
   if (sel.view === 'map') return null
   return (
-    <div className="storylines" role="group" aria-label={copy.storylinesLabel}>
+    <div className="storylines site-colors tone-2" role="group" aria-label={copy.storylinesLabel}>
       {STORY_IDS.map((id) => (
         <button key={id} type="button" className={`chip${sel.story === id ? ' active' : ''}`} aria-pressed={sel.story === id}
           onClick={(e) => {
@@ -150,9 +133,9 @@ function Home({ expanded }: { expanded: boolean }) {
   return (
     <>
       <StorylineRow />
-      <main className="home" data-view={sel.view}>
+      <div className="main home" data-view={sel.view}>
         <Arena expandedChart={expanded} />
-      </main>
+      </div>
       <Hint />
     </>
   )
@@ -182,14 +165,15 @@ function Routes({ path }: { path: string }) {
   }
   return (
     <div className={chartExpanded ? 'expanded-chart' : undefined}>
-      <Header home={home} expanded={chartExpanded} onExpand={toggle} />
+      <Header home={home} help={help} expanded={chartExpanded} onExpand={toggle} />
       {team ? <TeamPage id={decodeURIComponent(team[1])} /> : help ? <HowItWorks /> : <Home expanded={chartExpanded} />}
     </div>
   )
 }
 
-/** dataset/horizon/path props let tests render any fixture; the live site loads /data/*. */
+/** dataset/horizon/path props let tests render any fixture; the live site loads public/doom-score/data/. */
 export default function App({ dataset, horizon, path }: { dataset?: Dataset; horizon?: Horizon; path?: string }) {
+  const { pathname } = useLocation()
   const [selectedHorizon,setSelectedHorizon] = useState<Horizon>(() => {
     if (horizon) return horizon
     if (dataset) return HORIZON
@@ -210,8 +194,9 @@ export default function App({ dataset, horizon, path }: { dataset?: Dataset; hor
   if (!model) return <p className="loading">{copy.loading}</p>
   return (
     <HorizonControl.Provider value={{horizon:selectedHorizon,select:selectHorizon}}>
-    <StoreProvider model={model}>
-      <Routes path={path ?? (window.location.pathname.replace(/^\/doom-score/, '') || '/')} />
+    {/* key: each page starts from its own address, as it would on a fresh load */}
+    <StoreProvider key={pathname} model={model}>
+      <Routes path={path ?? (pathname.replace(BASE, '') || '/')} />
     </StoreProvider>
     </HorizonControl.Provider>
   )

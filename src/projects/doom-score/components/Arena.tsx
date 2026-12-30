@@ -7,8 +7,8 @@
 // come through; clicking a region zooms the camera in and its teams appear, twice the size, spread evenly where they
 // crowd, each with a line to a dot at its real spot. Esc (or the breadcrumb) zooms back out. The region stays the
 // filter in Chart mode.
-// Clicking a team opens the team panel along the bottom (Dock): the stage keeps the space above it, so the chart
-// squeezes up and the map reframes, gliding once as the panel opens or closes, never while stepping between teams.
+// Clicking a team opens the team panel (Dock) below the stage, stuck to the bottom of the window: the chart and map keep
+// their size and place, and scrolling shows whatever the panel covers. A picked team behind the panel is scrolled into view.
 // Hover shows one line (name, score, nickname); a double-click goes straight to the team page.
 // Typing in the header search highlights the teams that match, letter by letter: the rest dim on the chart, and on
 // the map the matches come through. Where marks crowd on the chart they are nudged apart (layout.ts), each with a
@@ -17,11 +17,13 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { MARK, previewHeight } from '../config'
 import { copy } from '../copy'
 import { useReducedMotion, useShowHint, useSize, useStoryTeams, useVisibleTeams } from '../hooks'
-import { cameraKey, chartLayout, frameCamera, mapLayout, mapRowHeight, regionCamera, type Pos } from '../layout'
+import { cameraKey, chartLayout, mapLayout, mapRowHeight, regionCamera, WHOLE_MAP, type Pos } from '../layout'
 import type { Team } from '../model'
 import { mapShapes, regionStats } from '../regions'
 import { matchesQuery, norm } from '../search'
 import { useStore } from '../store'
+import { useNavigate } from 'react-router'
+import { BASE } from '../links'
 import { ChartBase } from './ChartBase'
 import { MapBase, ZOOM_MS } from './MapBase'
 import { TeamMark } from './marks'
@@ -40,44 +42,38 @@ function markLabel(t: Team, score: number | null, band: string | null): string {
 
 export function Arena({ expandedChart = false }: { expandedChart?: boolean }) {
   const { model, sel, dispatch } = useStore()
+  const navigate = useNavigate()
   const [box, W, H] = useSize<HTMLDivElement>(1200, 680)
   const [previewExpanded, setPreviewExpanded] = useState(false)
   const reduce = useReducedMotion()
   const visible = useVisibleTeams()
   const visibleIds = useMemo(() => new Set(visible.map((t) => t.id)), [visible])
   const size = expandedChart ? (sel.leagues.size === 1 ? 30 : 20) : sel.leagues.size === 1 ? MARK.solo : MARK.chart
-  // the team panel takes the bottom of the stage while a team is picked
   const panelHeight = previewHeight(W, H, previewExpanded)
-  const inset = sel.selected !== null ? panelHeight : 0
-  // Expanding mobile details overlays the chart; it never compresses the chart a second time.
-  const chartInset = sel.selected !== null && !expandedChart ? previewHeight(W, H) : 0
-  const chartH = H - chartInset
-  // the map only makes room while it is on show (moving its camera behind the chart would repaint the heat for nothing)
-  const mapInset = sel.view === 'map' ? inset : 0
-  const chart = useMemo(() => chartLayout(model, visible, W, chartH, size), [model, visible, W, chartH, size])
+  const chart = useMemo(() => chartLayout(model, visible, W, H, size), [model, visible, W, H, size])
   // the map camera: framed on the region picked, else the whole map
   const rowH = useMemo(() => mapRowHeight(visible, W, size), [visible, W, size])
   const shapes = mapShapes(model.topo)
   const cam = useMemo(() => {
-    if (!sel.region) return frameCamera(W, H, rowH, mapInset)
+    if (!sel.region) return WHOLE_MAP
     const shape = shapes?.regions.find((f) => f.properties.region_id === sel.region)
-    return regionCamera(W, H, rowH, visible.filter((t) => t.regionId === sel.region), shape, mapInset)
-  }, [sel.region, shapes, W, H, rowH, visible, mapInset])
+    return regionCamera(W, H, rowH, visible.filter((t) => t.regionId === sel.region), shape)
+  }, [sel.region, shapes, W, H, rowH, visible])
   // Zoomed-in marks spread out with lines to their real spots.
   const zoomedIn = sel.region !== null
   // Keep zoomed markers tappable without covering the heat map on narrow screens.
   const zoomedMapSize = W <= 950 ? 44 : size * 2
   const mapSize = zoomedIn ? zoomedMapSize : size
-  const map = useMemo(() => mapLayout(visible, W, H, mapSize, cam, size, zoomedIn, mapInset), [visible, W, H, mapSize, cam, size, zoomedIn, mapInset])
+  const map = useMemo(() => mapLayout(visible, W, H, mapSize, cam, size, zoomedIn), [visible, W, H, mapSize, cam, size, zoomedIn])
   // teams filtered out keep a position (from the all-teams layout) so they fade in place
-  const chartAll = useMemo(() => chartLayout(model, model.teams, W, chartH, size), [model, W, chartH, size])
-  const mapAll = useMemo(() => mapLayout(model.teams, W, H, size, cam, size, false, mapInset), [model, W, H, size, cam, mapInset])
+  const chartAll = useMemo(() => chartLayout(model, model.teams, W, H, size), [model, W, H, size])
+  const mapAll = useMemo(() => mapLayout(model.teams, W, H, size, cam, size), [model, W, H, size, cam])
   const lay = sel.view === 'chart' ? chart : map
   const layAll = sel.view === 'chart' ? chartAll : mapAll
 
-  // a camera move in Map mode, or the chart squeezing for the panel, glides (layers and marks together); a mode switch
+  // a camera move in Map mode glides (layers and marks together); a mode switch
   // has its own staging, and a new stage size (first measure, window resize) just jumps
-  const glideKey = `${sel.view}|${W}x${H}|${sel.view === 'map' ? cameraKey(cam) : chartH}`
+  const glideKey = `${sel.view}|${W}x${H}|${sel.view === 'map' ? cameraKey(cam) : ''}`
   const [zoom, setZoom] = useState({ key: glideKey, view: sel.view, size: `${W}x${H}`, moving: false })
   if (zoom.key !== glideKey)
     setZoom({ key: glideKey, view: sel.view, size: `${W}x${H}`, moving: zoom.view === sel.view && zoom.size === `${W}x${H}` && !reduce })
@@ -86,6 +82,16 @@ export function Arena({ expandedChart = false }: { expandedChart?: boolean }) {
     const t = window.setTimeout(() => setZoom((z) => ({ ...z, moving: false })), ZOOM_MS + 50)
     return () => window.clearTimeout(t)
   }, [zoom])
+
+  // a picked team that ends up behind the panel is scrolled into view, once the camera rests
+  useEffect(() => {
+    if (!sel.selected || zoom.moving) return
+    const mark = box.current?.querySelector('.mark-btn.selected')?.getBoundingClientRect()
+    const dock = box.current?.parentElement?.querySelector<HTMLElement>('.dock')
+    if (!mark || !dock || mark.height === 0) return
+    const under = mark.bottom + 12 - (window.innerHeight - dock.offsetHeight)
+    if (under > 0) window.scrollBy({ top: under, behavior: reduce ? 'auto' : 'smooth' })
+  }, [sel.selected, sel.view, zoom.moving, panelHeight, reduce]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // M / C switch modes (not while typing); Esc zooms out / clears the region once no card is open
   useEffect(() => {
@@ -160,6 +166,7 @@ export function Arena({ expandedChart = false }: { expandedChart?: boolean }) {
       : null
 
   return (
+    <>
     <div className="stage" ref={box} data-view={sel.view} data-preview-open={sel.selected !== null} data-motion={reduce ? 'off' : 'on'}>
       <div className={`stage-layer chart-layer${gone('chart')}`} aria-hidden={sel.view !== 'chart'}>
         <ChartBase W={W} H={H} layout={chart} glide={zoom.moving && sel.view === 'chart'} />
@@ -214,7 +221,7 @@ export function Arena({ expandedChart = false }: { expandedChart?: boolean }) {
               onFocus={() => dispatch({ type: 'hover', id: t.id })}
               onBlur={() => dispatch({ type: 'hover', id: null })}
               onClick={() => open(t)}
-              onDoubleClick={() => window.location.assign(`/doom-score/team/${encodeURIComponent(t.id)}`)}>
+              onDoubleClick={() => navigate(`${BASE}/team/${encodeURIComponent(t.id)}`)}>
               <TeamMark team={t} size={sz} />
               {isSel && <span className="ink-ring" aria-hidden="true" />}
               {isSel && (
@@ -240,8 +247,9 @@ export function Arena({ expandedChart = false }: { expandedChart?: boolean }) {
           <p className="muted">{model.recordContext(hovered)}</p>
         </div>
       )}
-      <Dock teams={visible} open={sel.selected !== null} height={panelHeight} expanded={previewExpanded} onToggle={() => setPreviewExpanded(!previewExpanded)} />
     </div>
+    <Dock teams={visible} open={sel.selected !== null} height={panelHeight} expanded={previewExpanded} onToggle={() => setPreviewExpanded(!previewExpanded)} />
+    </>
   )
 }
 

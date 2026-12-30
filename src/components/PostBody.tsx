@@ -22,7 +22,11 @@ export default function PostBody({ children }: { children: string }) {
       components={{
         // Links to other pages on the site skip the full page reload.
         a: ({ node: _, href = '', ...props }) =>
-          /^\/(?!\/)[^.]*$/.test(href) ? <Link to={href} {...props} /> : <a href={href} {...props} />,
+          /^\/(?!\/)[^.]*$/.test(href) ? (
+            <Link to={href} {...props} />
+          ) : (
+            <a href={href} {...props} />
+          ),
       }}
     >
       {normalizeMath(children)}

@@ -4,22 +4,24 @@ Everything lives in `src/design.css`. Open `/design` on the site to see it all (
 
 ## Rules
 
-1. **Three typefaces.** Quicksand (`font-title`) for titles and headings. Source Sans (the default) for everything else, including the menu, buttons and stats. Montserrat (`font-ghost`) only for the faded background words. Math in posts uses KaTeX's own symbols.
-2. **One letter spacing.** Uppercase text uses `tracking-title`.
-3. **Sharp corners.** Buttons, inputs and cards have no rounding. Only dots, spinners and logos are round.
+1. **Two typefaces.** Josefin Sans (`font-title`), bold and uppercase, for titles and headings. Source Sans (the default) for everything else, including the menu, buttons and stats. Math in posts uses KaTeX's own symbols.
+2. **One text color.** Headings, labels and links are `text-ink` or `text-muted`. `accent` is for borders and fills, never text.
+3. **Torn or sharp.** Photos and sections have torn paper edges. Buttons, inputs and panels have square corners. Only dots, spinners and logos are round.
 4. **One button.** Use the `btn` class on a `<button>` or `<Link>`.
-5. **Four tones, lightest to darkest.** Each container is one solid color: `tone-1` (Pale Jade), `tone-2` (Mossy Green, the default), `tone-3` (Forest Canopy), `tone-4` (Embered Earth). Write `tone-3 bg-page text-ink` on the container. Going down a page, tones only get darker.
-6. **Named colors only.** Use `bg-page`, `text-ink`, `border-line` and so on. They change with the tone and with light mode. Data colors in charts are the exception.
+5. **Four papers, lightest to darkest.** `tone-1` (clean), `tone-2` (cream, the default), `tone-3` (kraft), `tone-4` (forest). Write `tone-3 bg-page text-ink` on the container. Going down a page, papers only get darker.
+6. **Named colors only.** Use `bg-page`, `text-ink`, `border-line` and so on. They change with the tone and with light mode. Data colors in charts are one exception. `bg-clay`, `bg-moss` and `bg-fibre` are the other: scraps of paper used only as decoration.
 
 ## Parts
 
 | Part | File |
 | --- | --- |
-| Hero photo and corner block | `src/components/Hero.tsx` |
+| Home collage | `src/components/HomeHero.tsx` (picture: `public/paper/hero.webp`) |
+| Top of every other page | `src/components/Hero.tsx` |
+| Torn photos, scraps and section edges | `src/components/Torn.tsx` |
+| Photo cards (sections, projects and posts) | `src/components/PhotoCards.tsx` |
 | Menu and its sliding marker | `src/components/MainMenu.tsx` |
-| Two-tone heading, with an optional background word | `src/components/Heading.tsx` |
+| Section heading | `src/components/Heading.tsx` |
 | Dark mode switch | `src/components/ThemeToggle.tsx` |
-| Strip of tall photos | `src/components/PhotoStrip.tsx` |
-| Post cards | `src/components/PostList.tsx` |
+| Post lists | `src/components/PostList.tsx` |
 
-Doom Score is a separate app, so its copy of the fonts is at the top of `doom-score/src/index.css`.
+Doom Score's toolbar and text use the site colors, but its charts and team pages keep their own black (dark mode) or white (light mode) ground. Its styles are in `src/projects/doom-score/index.css`, all inside `.doom` so they can't reach the rest of the site.

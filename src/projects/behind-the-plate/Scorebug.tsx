@@ -27,7 +27,7 @@ function ScoreCell({
       className={`flex items-baseline gap-1.5 px-2.5 py-1 ${divider ? "border-l border-line " : ""}${className}`}
     >
       <span className="text-xs uppercase tracking-wide text-muted">{label}</span>
-      <span className={`text-sm font-semibold leading-none ${highlight ? "text-accent" : "text-ink"}`}>
+      <span className={`text-sm font-semibold leading-none ${highlight ? "text-ink" : "text-ink"}`}>
         {value}
       </span>
     </div>
