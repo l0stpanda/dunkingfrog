@@ -7,8 +7,8 @@ export default function HomeHero() {
   return (
     <section className="relative overflow-hidden lg:-mt-20 lg:h-[max(calc(56.25vw+1rem),44rem)]">
       <div className="relative z-1 flex flex-col items-start gap-5 px-4 pt-8 sm:px-8 lg:max-w-[46%] lg:pt-32 xl:px-12 xl:pt-36">
-        <h1 className="type-hero xl:text-7xl">Hi, I&apos;m Ben.</h1>
-        <p className="max-w-md xl:text-lg">
+        <h1 className="type-hero max-[22rem]:text-3xl xl:text-7xl">Welcome to {site.name}!</h1>
+        <p className="max-w-md text-balance xl:text-lg">
           {site.name} is my personal blog and portfolio. Any work I do in sports analytics/writing
           and creative writing can be found here.
         </p>
