@@ -19,7 +19,7 @@ export const sections: Section[] = [
   {
     slug: 'analytics',
     title: 'Sports Analytics',
-    description: 'Sports analytics projects: data, models, and charts.',
+    description: 'My sports analytics projects.',
     photo: '/landing/analytics.webp',
     projects: true,
   },
