@@ -8,7 +8,7 @@ Sources:
     qualified-batter strikeout rates (K% = SO / PA).
 
 Run from the repo root:
-    .venv/Scripts/python.exe notebooks/export_statcast_players.py
+    python python/behind-the-plate/export_statcast_players.py
 """
 import io
 import json
@@ -20,7 +20,7 @@ import requests
 SEASON = 2026
 MIN_PITCHES = 100  # arsenal leaderboard threshold (pitches thrown)
 
-# The model's 12 pitch classes (must match lib/sports/pitchTypes.ts).
+# The model's 12 pitch classes (must match src/projects/behind-the-plate/pitchTypes.ts).
 MODEL_PITCH_TYPES = ["CH", "CU", "EP", "FC", "FF", "FO", "FS", "KC", "KN", "SI", "SL", "ST"]
 
 # baseballsavant arsenal leaderboard columns -> model pitch types.

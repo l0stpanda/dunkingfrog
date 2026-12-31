@@ -21,7 +21,7 @@ export interface HeatJob {
 }
 
 /** The land mask (alpha per device pixel) for a camera: the regions filled, on an OffscreenCanvas where there is one. */
-export function landMask(job: Omit<HeatJob, 'id'>): Uint8ClampedArray | null {
+function landMask(job: Omit<HeatJob, 'id'>): Uint8ClampedArray | null {
   if (typeof OffscreenCanvas === 'undefined') return null
   const g = new OffscreenCanvas(job.cw, job.ch).getContext('2d')
   if (!g) return null

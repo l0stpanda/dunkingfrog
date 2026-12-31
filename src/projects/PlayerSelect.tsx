@@ -3,24 +3,28 @@ import { useId, useMemo, useRef, useState } from "react";
 export type SelectablePlayer = {
   player_id: number;
   player_name: string;
-  team: string;
-  hand: string;
-  /** Secondary stat line, e.g. "FF 56% · SL 30%" or "K% 28". */
-  sub?: string;
+  /** Shown beside the name, e.g. "RHP · NYY · FF 56%". */
+  detail?: string;
 };
 
 const MAX_SUGGESTIONS = 6;
 
+// Lower case, accents dropped, so "doncic" finds "Dončić".
+const fold = (text: string) => text.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+
+/** A search box that suggests players as you type. */
 export default function PlayerSelect({
   placeholder,
   players,
   selected,
   onSelect,
+  clearOnSelect = false,
 }: {
   placeholder: string;
   players: SelectablePlayer[];
   selected: SelectablePlayer | null;
   onSelect: (player: SelectablePlayer | null) => void;
+  clearOnSelect?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -30,11 +34,11 @@ export default function PlayerSelect({
 
   const suggestions = useMemo(() => {
     if (!query.trim()) return [];
-    const q = query.toLowerCase();
+    const q = fold(query.trim());
     const seen = new Set<number>();
     const out: SelectablePlayer[] = [];
     for (const player of players) {
-      if (!player.player_name.toLowerCase().includes(q)) continue;
+      if (!fold(player.player_name).includes(q)) continue;
       if (seen.has(player.player_id)) continue;
       seen.add(player.player_id);
       out.push(player);
@@ -49,7 +53,7 @@ export default function PlayerSelect({
 
   function selectPlayer(player: SelectablePlayer) {
     onSelect(player);
-    setQuery(player.player_name);
+    setQuery(clearOnSelect ? "" : player.player_name);
     setActiveIndex(-1);
     setIsOpen(false);
   }
@@ -114,6 +118,9 @@ export default function PlayerSelect({
           placeholder={placeholder}
           autoComplete="off"
           role="combobox"
+          aria-label={placeholder.replace("…", "")}
+          aria-autocomplete="list"
+          aria-activedescendant={activeSuggestion ? `${listId}-${activeSuggestion.player_id}` : undefined}
           aria-expanded={showSuggestions}
           aria-controls={listId}
           className={`w-full rounded-xl border border-line bg-line/30 py-3 pl-4 font-mono text-sm text-ink placeholder:text-muted outline-none transition-colors focus:border-accent focus:bg-line/60 ${
@@ -141,6 +148,7 @@ export default function PlayerSelect({
               return (
                 <button
                   key={player.player_id}
+                  id={`${listId}-${player.player_id}`}
                   type="button"
                   role="option"
                   aria-selected={isActive}
@@ -152,8 +160,7 @@ export default function PlayerSelect({
                 >
                   <span className="truncate text-sm">{player.player_name}</span>
                   <span className="shrink-0 font-mono text-xs uppercase tracking-wide text-muted">
-                    {player.hand === "S" ? "S" : player.hand} · {player.team}
-                    {player.sub ? ` · ${player.sub}` : ""}
+                    {player.detail}
                   </span>
                 </button>
               );

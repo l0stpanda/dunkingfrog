@@ -2,13 +2,14 @@ import Heading from '../components/Heading.tsx'
 import HomeHero from '../components/HomeHero.tsx'
 import PhotoCards from '../components/PhotoCards.tsx'
 import { TornEdge } from '../components/Torn.tsx'
+import { describe } from '../lib/posts.ts'
 import { sections, site } from '../site.ts'
 
-const cards = sections.map(({ slug, title, photo, description }) => ({
-  to: `/${slug}`,
-  title,
-  photo,
-  text: description,
+const cards = sections.map((section) => ({
+  to: `/${section.slug}`,
+  title: section.title,
+  photo: section.photo,
+  text: describe(section),
 }))
 
 export default function Home() {

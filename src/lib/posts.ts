@@ -1,5 +1,5 @@
 import { parse } from 'yaml'
-import { sectionPhoto } from '../site.ts'
+import { sectionPhoto, type Section } from '../site.ts'
 import { baseName, slugify, stripComments } from './obsidian.ts'
 
 // The optional "---" block at the top of a Markdown file (Obsidian's properties).
@@ -80,6 +80,10 @@ export const posts: Post[] = Object.entries(files)
   .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
 
 export const getPosts = (section: string) => posts.filter((p) => p.section === section)
+
+// A section with nothing in it yet says so.
+export const describe = ({ slug, description, projects }: Section) =>
+  projects || getPosts(slug).length > 0 ? description : `${description} Coming soon.`
 
 export const getPost = (section?: string, slug?: string) =>
   posts.find((p) => p.section === section && p.slug === slug)

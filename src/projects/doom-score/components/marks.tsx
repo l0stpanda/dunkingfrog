@@ -1,8 +1,7 @@
-// Small shared marks: TeamMark (logo on a disc, ringed by doom band), ScoreBadge.
+// Small shared marks: TeamMark (logo on a disc, ringed by doom band).
 // The ring, not the logo, shows doom: band colour when scored, neutral gray when not, dashed for expansion teams.
 // The disc stays light in both themes so dark logos stay visible. Teams without a logo show their monogram instead.
 import { NEUTRAL } from '../config'
-import { copy } from '../copy'
 import type { Team } from '../model'
 import { useStore } from '../store'
 
@@ -12,7 +11,7 @@ interface MarkProps {
 }
 
 /** The mark inside an existing <svg>, centred on (0, 0). */
-export function TeamMarkG({ team, size, ring = 2 }: MarkProps & { ring?: number }) {
+function TeamMarkG({ team, size, ring = 2 }: MarkProps & { ring?: number }) {
   const { model } = useStore()
   const s = model.score(team)
   const r = size / 2 - ring / 2
@@ -40,22 +39,5 @@ export function TeamMark({ team, size }: MarkProps) {
       aria-hidden="true">
       <TeamMarkG team={team} size={size} />
     </svg>
-  )
-}
-
-export function ScoreBadge({ team, large = false }: { team: Team; large?: boolean }) {
-  const { model } = useStore()
-  const s = model.score(team)
-  if (s === null) {
-    const msg = model.horizon === '3yr' && team.row ? copy.noThreeSeason : copy.notScored
-    return <span className="score-badge none">{msg}</span>
-  }
-  const b = model.band(s)
-  return (
-    <span className={`score-badge${large ? ' large' : ''}`}>
-      <span className="score-num" style={{ color: `var(--band-${b.key}-ink)` }}>{s}</span>
-      <span className="band-chip" style={{ background: b.color }} aria-hidden="true" />
-      <span className="band-label">{b.label}</span>
-    </span>
   )
 }

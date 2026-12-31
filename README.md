@@ -18,7 +18,7 @@ npm run typecheck  # check types only (build does this too)
 ## Add a post
 
 Paste a Markdown file (straight from Obsidian is fine) into a folder under `src/content/`:
-`analytics`, `sports-writing` or `stories`. The file name becomes the title and the
+`sports-writing` or `stories`. The file name becomes the title and the
 URL: `src/content/stories/My Story.md` appears at `/stories/my-story`.
 
 To set more, put this at the very top of the file. Every line is optional:
@@ -32,6 +32,7 @@ photo: chart.png
 ---
 ```
 
+A section says "Coming soon" until it has a post.
 Posts sort by date, newest first. Posts without a date go last, so add one to most posts.
 Put quotes around a title that contains a colon.
 
@@ -47,7 +48,7 @@ Put quotes around a title that contains a colon.
 
 | What | Where |
 | --- | --- |
-| Site name, tagline, sections | `src/site.ts` |
+| Site name, sections | `src/site.ts` |
 | Fonts, colors, corners, buttons | `src/design.css` (rules in `DESIGN.md`, live at `/design`) |
 | Header and menu, footer | `menu` in `src/site.ts`, `src/components/Footer.tsx` |
 | Photo at the top of each page | `src/components/Hero.tsx`; project photos are set in `src/projects/index.ts` |
@@ -70,7 +71,7 @@ Import the GitHub repo in Vercel and deploy. It detects Vite, so the default set
 ## Projects
 
 Interactive projects are listed in `src/projects/index.ts` and appear on the Analytics page.
-Each has a folder in `src/projects/`.
+Each has a folder in `src/projects/`. Where the models and notebooks live: `python/README.md`.
 To add one, create `src/projects/my-project/Page.tsx` and add it to that list.
 
 ## Supabase

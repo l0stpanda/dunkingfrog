@@ -158,10 +158,6 @@
   .tag.demo { border-color: var(--band-doomed); }
   .tp-score { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; }
   .quadrant { font-weight: 600; }
-  .score-badge { display: inline-flex; align-items: center; gap: 8px; }
-  .score-badge .score-num { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1; }
-  .score-badge.large .score-num { font-size: 48px; }
-  .score-badge.none { color: var(--muted-ink); }
   .band-chip { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
   .band-label { font-size: 13px; }
 

@@ -10,7 +10,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-import { predictProba, workloadBucket, type PitchModel } from "../src/projects/behind-the-plate/pitchPredictor.ts";
+import { buildFeatureVector, predictProba, workloadBucket, type PitchModel } from "../src/projects/behind-the-plate/pitchPredictor.ts";
 
 function loadModel(): PitchModel {
   return JSON.parse(
@@ -47,11 +47,22 @@ test("probabilities are a valid distribution", () => {
   assert.equal(probs.length, 12);
 });
 
-test("workloadBucket maps pitch counts to 5 buckets", () => {
-  assert.equal(workloadBucket(0), 0);
-  assert.equal(workloadBucket(20), 0);
-  assert.equal(workloadBucket(21), 1);
-  assert.equal(workloadBucket(60), 2);
-  assert.equal(workloadBucket(81), 4);
-  assert.equal(workloadBucket(150), 4);
+test("inputs are encoded as in feature_engineering.ipynb", () => {
+  assert.deepEqual([0, 20, 21, 50, 51, 80, 81, 150].map(workloadBucket), [0, 0, 1, 1, 2, 2, 3, 3]);
+
+  const at = (pitcherHand: "L" | "R", batterHand: "L" | "R" | "S") =>
+    buildFeatureVector({
+      balls: 1, strikes: 2, pitcherHand, batterHand, outs: 0, inning: 3, pitchesThrown: 0, batterKRate: 38.9,
+      runnerOn1b: false, runnerOn2b: false, runnerOn3b: false, homeLead: -2, usage: { FF: 60, SL: 40 },
+    });
+  // pitcher_hand, batter_hand, handedness_matchup
+  assert.deepEqual(at("L", "L").slice(2, 5), [0, 0, 0]);
+  assert.deepEqual(at("L", "R").slice(2, 5), [0, 1, 1]);
+  assert.deepEqual(at("R", "L").slice(2, 5), [1, 0, 3]);
+  assert.deepEqual(at("R", "R").slice(2, 5), [1, 1, 4]);
+  assert.deepEqual(at("R", "S"), at("R", "L"));
+  assert.deepEqual(at("L", "S"), at("L", "R"));
+  assert.equal(Math.round(at("R", "R")[8]), 10); // strikeouts per 100 pitches
+  assert.equal(at("R", "R")[13], -2);
+  assert.equal(at("R", "R").length, loadModel().features.length);
 });

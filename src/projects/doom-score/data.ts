@@ -45,7 +45,7 @@ function parse(text: string | undefined): { rows: Row[]; columns: string[] } {
   return { rows: parsed.map(cells), columns: parsed.columns }
 }
 
-export function parseDataset(src: SourceTexts): Dataset {
+function parseDataset(src: SourceTexts): Dataset {
   const scores = parse(src.scores)
   return {
     scores: scores.rows,

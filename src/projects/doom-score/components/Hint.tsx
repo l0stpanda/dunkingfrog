@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { copy } from '../copy'
 import { useStore } from '../store'
 
-export const HINT_MS = 6000
+const HINT_MS = 6000
 
 export function Hint() {
   const { sel, dispatch } = useStore()

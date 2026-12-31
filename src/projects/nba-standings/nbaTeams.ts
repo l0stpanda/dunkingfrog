@@ -1,33 +1,18 @@
-// Static NBA team metadata for the standings prediction pool. Colors come
-// from ../nbaTeamColors.ts (hex tints only, no logos). Conference splits and
-// the "chalk" default order come from ESPN's final 2025-26 standings so a
-// brand-new season starts with last year's finishing order as the seed.
-
-import { TEAM_COLORS } from "../nbaTeamColors.ts";
+// NBA teams, and the order every new board starts from: ESPN's final 2025-26 standings.
 
 export type Conference = "West" | "East";
 
 export type NbaTeam = {
-  /** Canonical abbreviation — doubles as the team id. Matches lib/teamColors. */
+  /** Our abbreviation, also the team id. */
   id: string;
-  /** ESPN standings abbreviation (differs from ours for a few teams). */
-  espnAbbr: string;
-  city: string;
-  name: string;
-  conference: Conference;
-  primary: string;
-  secondary: string;
-};
-
-type TeamSeed = {
-  id: string;
+  /** ESPN's abbreviation (differs for a few teams). */
   espnAbbr: string;
   city: string;
   name: string;
   conference: Conference;
 };
 
-const SEEDS: TeamSeed[] = [
+export const NBA_TEAMS: NbaTeam[] = [
   // Eastern Conference
   { id: "ATL", espnAbbr: "ATL", city: "Atlanta", name: "Hawks", conference: "East" },
   { id: "BOS", espnAbbr: "BOS", city: "Boston", name: "Celtics", conference: "East" },
@@ -62,38 +47,24 @@ const SEEDS: TeamSeed[] = [
   { id: "UTA", espnAbbr: "UTAH", city: "Utah", name: "Jazz", conference: "West" },
 ];
 
-export const NBA_TEAMS: NbaTeam[] = SEEDS.map((seed) => {
-  const palette = TEAM_COLORS[seed.id] ?? { primary: "#B23A1F", secondary: "#F58426" };
-  return { ...seed, primary: palette.primary, secondary: palette.secondary };
-});
-
 export const TEAMS_BY_ID: ReadonlyMap<string, NbaTeam> = new Map(NBA_TEAMS.map((t) => [t.id, t]));
 
-/** ESPN abbreviation -> our canonical id (only the handful that differ). */
-const ESPN_ABBR_FIXUPS: Record<string, string> = {
-  NY: "NYK",
-  WSH: "WAS",
-  GS: "GSW",
-  SA: "SAS",
-  NO: "NOP",
-  UTAH: "UTA",
-};
+const BY_ESPN_ABBR = new Map(NBA_TEAMS.map((t) => [t.espnAbbr, t]));
 
 export function teamFromEspnAbbr(abbr: string | undefined): NbaTeam | undefined {
-  if (!abbr) return undefined;
-  const upper = abbr.toUpperCase();
-  return TEAMS_BY_ID.get(ESPN_ABBR_FIXUPS[upper] ?? upper);
+  const upper = abbr?.toUpperCase() ?? "";
+  return BY_ESPN_ABBR.get(upper) ?? TEAMS_BY_ID.get(upper);
 }
 
 /**
  * The 2025-26 final conference order — the "chalk" seed every new
  * participant's board starts from before they shake it up.
  */
-export const DEFAULT_EAST_ORDER = [
+const DEFAULT_EAST_ORDER = [
   "DET", "BOS", "NYK", "CLE", "ATL", "TOR", "PHI", "ORL", "CHA", "MIA", "MIL", "CHI", "BKN", "IND", "WAS",
 ];
 
-export const DEFAULT_WEST_ORDER = [
+const DEFAULT_WEST_ORDER = [
   "OKC", "SAS", "DEN", "LAL", "HOU", "MIN", "PHX", "POR", "LAC", "GSW", "NOP", "DAL", "MEM", "SAC", "UTA",
 ];
 

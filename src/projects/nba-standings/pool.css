@@ -1,4 +1,22 @@
-/* Motion for the standings pool. Its look comes from src/design.css. */
+/* The standings pool. Most of its look comes from src/design.css. */
+
+/* A pick that was exactly right is filled in; one spot off is tinted. */
+.pick-exact {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fbf6ea;
+}
+
+.pick-near {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+:root[data-theme="dark"] .pick-near {
+  border-color: #d98a63;
+  background: transparent;
+}
+
 @keyframes backdrop-in {
   from {
     opacity: 0;

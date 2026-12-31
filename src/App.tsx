@@ -7,7 +7,6 @@ import Design from './pages/Design.tsx'
 import Home from './pages/Home.tsx'
 import NotFound from './pages/NotFound.tsx'
 import Post from './pages/Post.tsx'
-import Posts from './pages/Posts.tsx'
 import ProjectPage from './pages/ProjectPage.tsx'
 import Section from './pages/Section.tsx'
 
@@ -36,7 +35,6 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="posts" element={<Posts />} />
         <Route path="about" element={<About />} />
         <Route path="design" element={<Design />} />
         {projects.map((project) => (

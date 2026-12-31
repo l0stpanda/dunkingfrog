@@ -41,7 +41,7 @@ function srgb8([L, a, b]: Vec3): Vec3 {
 }
 
 /** Scale position in [0, 1] of a z value: 0 = bright future (zLo), 0.5 = league average, 1 = doomed (zHi). */
-export const position = (z: number) =>
+const position = (z: number) =>
   z < 0 ? 0.5 * (1 - Math.max(z, P.zLo) / P.zLo) : 0.5 + (0.5 * Math.min(z, P.zHi)) / P.zHi
 
 /** z from a 1-100 score (score = 100 * Phi(z)); inverse normal CDF (Acklam), scores clamped to 0.5..99.5. */

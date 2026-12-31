@@ -1,9 +1,6 @@
-# Shared packages for the Python projects in this folder.
-# Uncomment what you need, then run: pip install -r python/requirements.txt
-# If a project needs conflicting versions, give it its own requirements.txt.
-#
-# pandas
-# numpy
-# matplotlib
-# scikit-learn
-# jupyterlab
+# What the export scripts need: pip install -r python/requirements.txt
+joblib
+numpy
+pandas
+requests
+xgboost

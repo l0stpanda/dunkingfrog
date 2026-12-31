@@ -15,7 +15,7 @@ export const isImage = (name: string) => /\.(png|jpe?g|gif|webp|svg|avif|bmp)$/i
 export const baseName = (path: string) => path.split(/[\\/]/).pop() ?? path
 
 // Applies fn to everything except code blocks and inline code.
-export function outsideCode(text: string, fn: (text: string) => string) {
+function outsideCode(text: string, fn: (text: string) => string) {
   return text
     .split(/(^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?(?:^[ \t]*\2[ \t]*$|(?![\s\S]))|`[^`\n]+`)/m)
     // split() also returns the inner fence group (every third item): drop it

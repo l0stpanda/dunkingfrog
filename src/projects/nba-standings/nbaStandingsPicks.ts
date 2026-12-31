@@ -6,10 +6,6 @@ import { chalkOrder, NBA_TEAMS, TEAMS_BY_ID, type Conference } from "./nbaTeams.
 export const PARTICIPANTS = ["Owen", "Jacob", "Ben", "Eli", "Oliver", "Ronan", "Alejandro", "Dennis"] as const;
 export type Participant = (typeof PARTICIPANTS)[number];
 
-export function isParticipant(value: unknown): value is Participant {
-  return typeof value === "string" && (PARTICIPANTS as readonly string[]).includes(value);
-}
-
 export type AwardKey = "MVP" | "ROY" | "MIP" | "DPOY" | "6MOY" | "CPOY" | "COY" | "FMVP";
 
 export type PredictionExtras = {
@@ -89,7 +85,7 @@ function validTeamIds(): Set<string> {
   return new Set(NBA_TEAMS.map((t) => t.id));
 }
 
-export function normalizeChampionCode(value: unknown): string | null | undefined {
+function normalizeChampionCode(value: unknown): string | null | undefined {
   if (value === undefined || value === null || value === "") return undefined;
   if (typeof value !== "string") return null;
   const code = value.trim().toUpperCase();

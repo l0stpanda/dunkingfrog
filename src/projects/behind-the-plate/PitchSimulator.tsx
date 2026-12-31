@@ -9,7 +9,7 @@ import {
 } from "./pitchPredictor.ts";
 import { PITCH_COLORS, PITCH_NAMES, PITCH_TYPES, type PitchType } from "./pitchTypes.ts";
 import type { Batter, Pitcher } from "./pitchPlayers.ts";
-import PlayerSelect, { type SelectablePlayer } from "./PlayerSelect.tsx";
+import PlayerSelect, { type SelectablePlayer } from "../PlayerSelect.tsx";
 import { Matchup, ScorebugBar } from "./Scorebug.tsx";
 import PredictionBoard from "./PredictionBoard.tsx";
 
@@ -38,7 +38,7 @@ type SimState = {
   strikes: number;
   outs: number;
   inning: number;
-  scoreDiff: number;
+  homeLead: number;
   pitchesThrown: number;
   runnerOn1b: boolean;
   runnerOn2b: boolean;
@@ -64,7 +64,7 @@ function initialState(): SimState {
     strikes: 0,
     outs: 0,
     inning: 1,
-    scoreDiff: 0,
+    homeLead: 0,
     pitchesThrown: 0,
     runnerOn1b: false,
     runnerOn2b: false,
@@ -73,6 +73,23 @@ function initialState(): SimState {
     result: null,
   };
 }
+
+/** What the model needs to know about the next pitch. */
+const atBatContext = (state: SimState, pitcher: Pitcher, batter: Batter): AtBatContext => ({
+  balls: state.balls,
+  strikes: state.strikes,
+  pitcherHand: pitcher.hand,
+  batterHand: batter.hand,
+  outs: state.outs,
+  inning: state.inning,
+  pitchesThrown: state.pitchesThrown,
+  batterKRate: batter.k_rate,
+  runnerOn1b: state.runnerOn1b,
+  runnerOn2b: state.runnerOn2b,
+  runnerOn3b: state.runnerOn3b,
+  homeLead: state.homeLead,
+  usage: pitcher.usage,
+});
 
 let pitchId = 0;
 
@@ -161,6 +178,24 @@ function Stepper({
   );
 }
 
+const pitcherItem = (p: Pitcher): SelectablePlayer => {
+  const topTwo = Object.entries(p.usage)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 2)
+    .map(([type, pct]) => `${type} ${Math.round(pct)}%`);
+  return {
+    player_id: p.player_id,
+    player_name: p.player_name,
+    detail: [`${p.hand}HP`, p.team, ...topTwo].join(" · "),
+  };
+};
+
+const batterItem = (b: Batter): SelectablePlayer => ({
+  player_id: b.player_id,
+  player_name: b.player_name,
+  detail: `${b.hand} · ${b.team} · K% ${b.k_rate.toFixed(0)}`,
+});
+
 export default function PitchSimulator({
   pitchers,
   batters,
@@ -210,24 +245,10 @@ export default function PitchSimulator({
     };
   }, []);
 
-  const context: AtBatContext | null = useMemo(() => {
-    if (!pitcher || !batter) return null;
-    return {
-      balls: state.balls,
-      strikes: state.strikes,
-      pitcherHand: pitcher.hand,
-      batterHand: batter.hand,
-      outs: state.outs,
-      inning: state.inning,
-      pitchesThrown: state.pitchesThrown,
-      batterKRate: batter.k_rate,
-      runnerOn1b: state.runnerOn1b,
-      runnerOn2b: state.runnerOn2b,
-      runnerOn3b: state.runnerOn3b,
-      scoreDiff: state.scoreDiff,
-      usage: pitcher.usage,
-    };
-  }, [pitcher, batter, state]);
+  const context: AtBatContext | null = useMemo(
+    () => (pitcher && batter ? atBatContext(state, pitcher, batter) : null),
+    [pitcher, batter, state]
+  );
 
   const predictions: PitchProbabilities | null = useMemo(() => {
     if (!model || !context) return null;
@@ -236,29 +257,8 @@ export default function PitchSimulator({
 
   const canThrow = pitcher !== null && batter !== null && selectedPitch !== null && selectedOutcome !== null && state.result === null && !autoRunning;
 
-  const pitcherSelect: SelectablePlayer | null = pitcher
-    ? {
-        player_id: pitcher.player_id,
-        player_name: pitcher.player_name,
-        team: pitcher.team,
-        hand: pitcher.hand === "L" ? "LHP" : "RHP",
-        sub: Object.entries(pitcher.usage)
-          .sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))
-          .slice(0, 2)
-          .map(([t, p]) => `${t} ${Math.round(p ?? 0)}%`)
-          .join(" · "),
-      }
-    : null;
-
-  const batterSelect: SelectablePlayer | null = batter
-    ? {
-        player_id: batter.player_id,
-        player_name: batter.player_name,
-        team: batter.team,
-        hand: batter.hand,
-        sub: `K% ${batter.k_rate.toFixed(0)}`,
-      }
-    : null;
+  const pitcherItems = useMemo(() => pitchers.map(pitcherItem), [pitchers]);
+  const batterItems = useMemo(() => batters.map(batterItem), [batters]);
 
   const commitState = useCallback((next: SimState) => {
     stateRef.current = next;
@@ -276,7 +276,7 @@ export default function PitchSimulator({
         ...initialState(),
         outs: stateRef.current.outs,
         inning: stateRef.current.inning,
-        scoreDiff: stateRef.current.scoreDiff,
+        homeLead: stateRef.current.homeLead,
         pitchesThrown: resetPitches ? 0 : stateRef.current.pitchesThrown,
         runnerOn1b: stateRef.current.runnerOn1b,
         runnerOn2b: stateRef.current.runnerOn2b,
@@ -321,22 +321,7 @@ export default function PitchSimulator({
         setAutoRunning(false);
         return;
       }
-      const ctx: AtBatContext = {
-        balls: current.balls,
-        strikes: current.strikes,
-        pitcherHand: pitcher.hand,
-        batterHand: batter.hand,
-        outs: current.outs,
-        inning: current.inning,
-        pitchesThrown: current.pitchesThrown,
-        batterKRate: batter.k_rate,
-        runnerOn1b: current.runnerOn1b,
-        runnerOn2b: current.runnerOn2b,
-        runnerOn3b: current.runnerOn3b,
-        scoreDiff: current.scoreDiff,
-        usage: pitcher.usage,
-      };
-      const probs = predictProbabilities(model, buildFeatureVector(ctx));
+      const probs = predictProbabilities(model, buildFeatureVector(atBatContext(current, pitcher, batter)));
       const pitch = pickWeighted(probs.map((p) => ({ value: p.type, weight: p.prob })));
       const outcome = pickWeighted(OUTCOME_POOL.map((o) => ({ value: o.outcome, weight: o.weight })));
       commitState(applyPitch(current, pitch, outcome));
@@ -371,18 +356,8 @@ export default function PitchSimulator({
       <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
         <PlayerSelect
           placeholder="Search a pitcher…"
-          players={pitchers.map((p) => ({
-            player_id: p.player_id,
-            player_name: p.player_name,
-            team: p.team,
-            hand: p.hand === "L" ? "LHP" : "RHP",
-            sub: Object.entries(p.usage)
-              .sort((a, b) => (b[1] ?? 0) - (a[1] ?? 0))
-              .slice(0, 2)
-              .map(([t, q]) => `${t} ${Math.round(q ?? 0)}%`)
-              .join(" · "),
-          }))}
-          selected={pitcherSelect}
+          players={pitcherItems}
+          selected={pitcher && pitcherItem(pitcher)}
           onSelect={(p) => {
             setPitcher(p ? pitchers.find((x) => x.player_id === p.player_id) ?? null : null);
             resetAtBat(true);
@@ -390,14 +365,8 @@ export default function PitchSimulator({
         />
         <PlayerSelect
           placeholder="Search a batter…"
-          players={batters.map((b) => ({
-            player_id: b.player_id,
-            player_name: b.player_name,
-            team: b.team,
-            hand: b.hand,
-            sub: `K% ${b.k_rate.toFixed(0)}`,
-          }))}
-          selected={batterSelect}
+          players={batterItems}
+          selected={batter && batterItem(batter)}
           onSelect={(p) => {
             setBatter(p ? batters.find((x) => x.player_id === p.player_id) ?? null : null);
             resetAtBat();
@@ -503,11 +472,11 @@ export default function PitchSimulator({
           <Stepper label="Outs" value={state.outs} min={0} max={2} onChange={(v) => commitState({ ...stateRef.current, outs: v })} />
           <Stepper label="Inning" value={state.inning} min={1} max={9} onChange={(v) => commitState({ ...stateRef.current, inning: v })} />
           <Stepper
-            label="Run diff"
-            value={state.scoreDiff}
+            label="Home lead"
+            value={state.homeLead}
             min={-10}
             max={10}
-            onChange={(v) => commitState({ ...stateRef.current, scoreDiff: v })}
+            onChange={(v) => commitState({ ...stateRef.current, homeLead: v })}
           />
           <Stepper
             label="Pitches thrown"

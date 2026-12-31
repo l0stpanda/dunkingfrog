@@ -6,11 +6,12 @@ interface Props {
   title: string
   label?: string // small text above the title
   compact?: boolean
+  square?: boolean // a large square photo
   children?: ReactNode
 }
 
 // The top of every page but Home: the title beside a torn photo.
-export default function Hero({ photo, title, label, compact, children }: Props) {
+export default function Hero({ photo, title, label, compact, square, children }: Props) {
   return (
     <section
       className={`grid items-center gap-10 overflow-hidden px-4 pt-8 pb-14 sm:px-8 lg:grid-cols-[5fr_6fr] lg:gap-16 lg:pt-6 xl:px-12 ${compact ? 'lg:pb-14' : 'lg:pb-24'}`}
@@ -24,7 +25,9 @@ export default function Hero({ photo, title, label, compact, children }: Props) 
         </h1>
         {children}
       </div>
-      <div className={`relative ${compact ? 'h-56 lg:h-80' : 'h-64 sm:h-80 lg:h-112'}`}>
+      <div
+        className={`relative ${square ? 'mx-auto aspect-square w-full max-w-2xl' : compact ? 'h-56 lg:h-80' : 'h-64 sm:h-80 lg:h-112'}`}
+      >
         <Scrap tear={2} className="absolute -inset-x-1 top-8 -bottom-5 -rotate-2 bg-clay" />
         <Scrap tear={3} className="absolute inset-x-3 -top-3 bottom-6 rotate-2 bg-moss" />
         <TornPhoto photo={photo} className="h-full" />

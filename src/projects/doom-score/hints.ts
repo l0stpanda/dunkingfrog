@@ -1,5 +1,5 @@
 // First-time hints: each shown once (remembered per hint in localStorage), never two at once, resettable from Help.
-export const HINT_IDS = ['hover', 'map', 'card', 'story'] as const
+const HINT_IDS = ['hover', 'map', 'card', 'story'] as const
 export type HintId = (typeof HINT_IDS)[number]
 
 const key = (id: HintId) => `doom-hint-${id}`

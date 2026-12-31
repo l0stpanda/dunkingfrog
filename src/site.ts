@@ -1,7 +1,6 @@
 // Site-wide settings. The nav, landing page and routes are all built from this.
 export const site = {
   name: 'dunkingfrog',
-  tagline: 'My work in sports and writing.',
   github: 'https://github.com/l0stpanda',
   photo: '/landing/intro.webp',
   aboutPhoto: '/landing/about.webp',
@@ -13,6 +12,7 @@ export interface Section {
   title: string
   description: string
   photo: string // a file in public/
+  projects?: boolean // lists the projects instead of posts
 }
 
 export const sections: Section[] = [
@@ -21,6 +21,7 @@ export const sections: Section[] = [
     title: 'Sports Analytics',
     description: 'Sports analytics projects: data, models, and charts.',
     photo: '/landing/analytics.webp',
+    projects: true,
   },
   {
     slug: 'sports-writing',

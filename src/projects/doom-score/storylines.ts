@@ -15,7 +15,7 @@ export const STORY_MODE: Record<StoryId, View> = {
 }
 
 /** How many teams the two quadrant storylines highlight. */
-export const QUADRANT_TOP = 8
+const QUADRANT_TOP = 8
 
 /**
  * The teams a storyline highlights, among `teams` (the visible ones).

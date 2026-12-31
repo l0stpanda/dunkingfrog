@@ -7,13 +7,13 @@ The web engine reimplements xgboost's `multi:softprob` prediction:
     prob[c] = softmax(raw)[c]
 
 This script:
-  1. Loads notebooks/xgboost_v1_model.joblib
+  1. Loads data/raw/xgboost_v1_model.joblib
   2. Sanity-checks the tree format (numeric splits only, default_left all 0)
-  3. Emits a stripped-down, rounded JSON at public/data/xgboost-pitch-model.json
+  3. Emits a stripped-down, rounded JSON at public/projects/behind-the-plate/model.json
   4. Verifies the stripped representation reproduces predict_proba (max abs err)
 
 Regenerate whenever the notebook retrains:
-    cd notebooks && ../.venv/Scripts/python.exe export_xgboost_for_web.py
+    python python/behind-the-plate/export_xgboost_for_web.py
 """
 
 from __future__ import annotations

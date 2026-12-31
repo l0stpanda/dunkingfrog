@@ -1,0 +1,56 @@
+/* Shot chart: blue below average, clay above, a neutral in the middle.
+   The pair was checked for color blindness on both papers. */
+.shot-level {
+  --mix: var(--color-line);
+  --on: var(--color-ink);
+  background: var(--mix);
+}
+.shot-level path {
+  fill: var(--mix);
+}
+.shot-level text {
+  fill: var(--on);
+  font-size: 22px;
+  font-weight: 700;
+}
+.shot-level-none {
+  --mix: transparent;
+}
+.shot-level--2 {
+  --mix: #2f7aad;
+  --on: #fff;
+}
+.shot-level--1 {
+  --mix: color-mix(in srgb, #2f7aad 45%, var(--color-line));
+}
+.shot-level-1 {
+  --mix: color-mix(in srgb, #c4633c 45%, var(--color-line));
+}
+.shot-level-2 {
+  --mix: #c4633c;
+  --on: #fff;
+}
+.shot-outside text {
+  fill: var(--color-ink);
+  font-size: 18px;
+}
+.shot-lines {
+  stroke: var(--color-page);
+  stroke-width: 3;
+}
+
+@media (max-width: 40rem) {
+  .shot-level text {
+    font-size: 26px;
+  }
+  .shot-outside text {
+    font-size: 20px;
+  }
+}
+
+.shot-bar {
+  background: var(--color-moss);
+}
+:root[data-theme="dark"] .shot-bar {
+  background: #a3b585;
+}

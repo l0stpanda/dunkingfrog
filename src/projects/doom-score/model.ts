@@ -48,7 +48,7 @@ const HISTORY_COLUMNS: Record<Horizon, { predicted: string; actual: string }> = 
   '3yr': { predicted: 'doom_score', actual: 'actual_score' },
 }
 
-export function band(score: number): Band {
+function band(score: number): Band {
   return BANDS.find((b) => score >= b.min && score <= b.max) ?? (score < BANDS[0].min ? BANDS[0] : BANDS[BANDS.length - 1])
 }
 

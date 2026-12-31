@@ -68,7 +68,8 @@
 }
 
 /* Kraft paper */
-.tone-3 {
+.tone-3,
+.panel {
   --color-page: #dccfb5;
   --color-ink: #2a2a20;
   --color-muted: #4c4736;
@@ -135,6 +136,17 @@
   --color-on-button: #262e23;
 }
 
+/* After the tones above, so it wins */
+:root[data-theme="dark"] .panel {
+  --color-page: #36432f;
+  --color-ink: #f5eedf;
+  --color-muted: #d3cdb8;
+  --color-line: #56664d;
+  --color-accent: #ad4f2b;
+  --color-button: #f0e6d2;
+  --color-on-button: #262e23;
+}
+
 /* Paper grain, over whatever color the sheet is */
 .paper,
 .tone-1,
@@ -185,6 +197,13 @@
 /* The button. Works on <button> and <Link>. */
 @utility btn {
   @apply inline-block cursor-pointer bg-button px-6 py-2.5 text-sm font-semibold text-on-button hover:brightness-110;
+}
+
+/* A box for a project's content. Darker than the page in light mode; lighter in
+   dark mode, like a sheet lying on it. */
+@utility panel {
+  @apply border border-line bg-page text-ink;
+  background-image: url("/paper/grain.webp");
 }
 
 /* Space around everything below a page's hero photo */

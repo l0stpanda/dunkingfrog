@@ -103,7 +103,7 @@ const toSpread = (clusters: ReturnType<typeof fan>, pts: Map<string, [number, nu
 }
 
 /** Marks on the chart may overlap by this share of their size at most, so every logo stays readable. */
-export const CHART_OVERLAP = 0.12
+const CHART_OVERLAP = 0.12
 
 /**
  * Nudge crowded chart marks apart: overlapping pairs push each other off, while a spring pulls each mark back towards
