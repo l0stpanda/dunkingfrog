@@ -6,7 +6,7 @@ export type Pitcher = {
   player_name: string;
   team: string;
   hand: "R" | "L";
-  /** Season usage per pitch type, summing to ~100. */
+  /** Usage per pitch type over the past year, summing to ~100. */
   usage: Partial<Record<PitchType, number>>;
 };
 
@@ -21,8 +21,6 @@ export type Batter = {
 
 export type PitchPlayerDataset = {
   season: string;
-  sample?: boolean;
-  generated_from?: string;
   pitchers: Pitcher[];
   batters: Batter[];
 };

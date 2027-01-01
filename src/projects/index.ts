@@ -27,7 +27,7 @@ export const projects: Project[] = [
     league: 'MLB',
     title: 'Behind the Plate',
     summary: "Predicting MLB pitchers' next pitches using machine learning.",
-    repo: 'https://github.com/l0stpanda/sports-analytics-portfolio/tree/main/baseball/pitch-prediction',
+    repo: 'https://github.com/l0stpanda/sports-analytics-portfolio/tree/main/projects/pitch_prediction',
     page: lazy(() => import('./behind-the-plate/Page.tsx')),
   },
   {
@@ -36,7 +36,7 @@ export const projects: Project[] = [
     league: 'NBA',
     title: 'Offensive Archetypes',
     summary: "Discover NBA players' offensive archetypes.",
-    repo: 'https://github.com/l0stpanda/sports-analytics-portfolio',
+    repo: 'https://github.com/l0stpanda/sports-analytics-portfolio/tree/main/projects/shot_archetypes',
     page: lazy(() => import('./offensive-archetypes/Page.tsx')),
   },
   {

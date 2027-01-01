@@ -624,6 +624,7 @@ export default function PitchSimulator({
             predictions ? predictions.map((p) => ({ type: p.type, prob: p.prob })) : null
           }
           modelStatus={modelStatus}
+          accuracy={model?.accuracy}
           onRetry={() => {
             setModelStatus("loading");
             setRetryKey((k) => k + 1);

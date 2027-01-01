@@ -58,11 +58,6 @@ Put quotes around a title that contains a colon.
 
 To add a section, add it to `src/site.ts` and create a folder with the same slug in `src/content/`.
 
-## Python
-
-Python projects live in `python/`, one folder each. See `python/README.md`.
-The site itself does not need Python.
-
 ## Deploy to Vercel
 
 Import the GitHub repo in Vercel and deploy. It detects Vite, so the default settings work.
@@ -71,8 +66,26 @@ Import the GitHub repo in Vercel and deploy. It detects Vite, so the default set
 ## Projects
 
 Interactive projects are listed in `src/projects/index.ts` and appear on the Analytics page.
-Each has a folder in `src/projects/`. Where the models and notebooks live: `python/README.md`.
+Each has a folder in `src/projects/`.
 To add one, create `src/projects/my-project/Page.tsx` and add it to that list.
+
+This repo only holds the website and the results each project exports. The data, notebooks and
+models live elsewhere:
+
+| Project | Data, notebooks and models | What the site reads |
+| --- | --- | --- |
+| Doom Score | https://github.com/l0stpanda/doom-score (with Adam and Leo) | `public/doom-score/data/` |
+| Behind the Plate | https://github.com/l0stpanda/sports-analytics-portfolio, `projects/pitch_prediction` | `public/projects/behind-the-plate/model.json`, `src/projects/behind-the-plate/players.json` |
+| Offensive Archetypes | the same repo, `projects/shot_archetypes` | `src/projects/offensive-archetypes/players.json` |
+| NBA Standings Pool | no model | Supabase and ESPN |
+
+To update Behind the Plate and Offensive Archetypes, run `sports refresh` in the portfolio repo. It
+collects new data, retrains, writes the files above and runs this site's checks. Then commit and push here.
+
+If the inputs in `projects/pitch_prediction/features.py` change, change `buildFeatureVector` in
+`src/projects/behind-the-plate/pitchPredictor.ts` to match. The tests fail if they differ.
+
+Everything in `public/` is visible to anyone.
 
 ## Supabase
 

@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router";
 import Heading from "../../components/Heading.tsx";
 import PlayerSelect from "../PlayerSelect.tsx";
-import { archetypes, players, playersById, season } from "./archetypes.ts";
+import { archetypes, players, playersById, season, lastSeason } from "./archetypes.ts";
 import PlayerCard, { PlayerLinks } from "./PlayerCard.tsx";
 
 // Every archetype, as a card that opens its list of players.
@@ -57,6 +57,8 @@ export default function Page() {
         </div>
         <p className="text-sm text-muted">
           {season} season · {players.length} players
+          <br />
+          Shot profiles also count {lastSeason}, at half weight
         </p>
       </div>
 

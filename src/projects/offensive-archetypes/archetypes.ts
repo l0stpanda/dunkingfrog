@@ -9,13 +9,18 @@ export type PlayerArchetype = {
   archetype: string;
   three_point_rate: number;
   pct_assisted: number;
-  total_fga: number;
+  total_fga: number; // this season
+  weighted_fga: number; // behind the shot percentages: this season plus half of last season
   ppg: number;
   rpg: number;
   apg: number;
 } & Record<`pct_fga_${ZoneKey}` | `fgpct_${ZoneKey}`, number>;
 
-export const { season, players } = data as { season: string; players: PlayerArchetype[] };
+export const {
+  season,
+  last_season: lastSeason,
+  players,
+} = data as { season: string; last_season: string; players: PlayerArchetype[] };
 
 export const ZONES: { key: ZoneKey; name: string }[] = [
   { key: "rim", name: "At the rim" },
@@ -35,7 +40,7 @@ export const archetypes = [...new Set(players.map((p) => p.archetype))]
   .map((name) => ({ name, players: players.filter((p) => p.archetype === name).sort(byPoints) }));
 
 const share = (p: PlayerArchetype, zone: ZoneKey) => p[`pct_fga_${zone}`];
-const attempts = (p: PlayerArchetype, zone: ZoneKey) => share(p, zone) * p.total_fga;
+const attempts = (p: PlayerArchetype, zone: ZoneKey) => share(p, zone) * p.weighted_fga;
 const mean = (values: number[]) => values.reduce((sum, v) => sum + v, 0) / values.length;
 
 // Averages over the players here. FG% only counts players with 20 or more shots from the zone.

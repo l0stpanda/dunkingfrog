@@ -10,7 +10,7 @@ function LoadingModel() {
         loading pitch model…
       </p>
       <p className="max-w-xs text-xs text-muted">
-        The 6,000-tree model is ~14MB — first load takes a few seconds, then it&apos;s cached.
+        The model is a few megabytes — first load takes a few seconds, then it&apos;s cached.
       </p>
     </div>
   );
@@ -36,11 +36,14 @@ function ModelError({ onRetry }: { onRetry: () => void }) {
 export default function PredictionBoard({
   predictions,
   modelStatus,
+  accuracy,
   onRetry,
   note,
 }: {
   predictions: PredictionRow[] | null;
   modelStatus: "loading" | "ready" | "error";
+  /** Percent right on games the model had not seen. */
+  accuracy?: number;
   onRetry: () => void;
   /** Short context line, e.g. "FF → ball", shown next to the call. */
   note?: string | null;
@@ -53,11 +56,11 @@ export default function PredictionBoard({
             Model&apos;s Call
           </span>
           <span className="hidden border border-line px-2 py-0.5 font-mono text-xs uppercase tracking-wide text-muted sm:inline">
-            next pitch · xgb v1
+            next pitch · xgb
           </span>
         </div>
         <span className="font-mono text-xs uppercase tracking-wide text-muted">
-          43.6% acc
+          {accuracy !== undefined && `${accuracy.toFixed(1)}% acc`}
         </span>
       </header>
 

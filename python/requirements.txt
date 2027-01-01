@@ -1,6 +1,0 @@
-# What the export scripts need: pip install -r python/requirements.txt
-joblib
-numpy
-pandas
-requests
-xgboost

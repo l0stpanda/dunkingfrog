@@ -1,6 +1,6 @@
 /**
  * Pitch-type metadata shared between the model engine and the simulator UI.
- * Order matches the model's class index (see xgboost_v1_metadata.json).
+ * Order matches the model's class index (`pitch_types` in model.json).
  */
 
 export const PITCH_TYPES = [
