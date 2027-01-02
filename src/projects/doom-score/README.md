@@ -1,7 +1,10 @@
 # Doom Score
 
-A copy of the `web/` app from https://github.com/l0stpanda/doom-score, a group project with
-Adam and Leo. The models and source data live in that repo.
+How doomed is each team? The model and its tests are in
+https://github.com/l0stpanda/sports-analytics-portfolio, `projects/doom_score`.
+
+This app began as a copy of `web/` from https://github.com/l0stpanda/doom-score, a group project with Adam and Leo,
+which had its own models.
 
 It is served at `/analytics/doom-score`. Its data and logos are in `public/doom-score/`.
 
@@ -10,6 +13,5 @@ footer), its links use the site's router (`links.ts`), and all its styles are in
 
 ## Update the data
 
-The scores are a copy and don't update by themselves. In the original repo's `web/` folder, run `npm run sync-data`, then
-copy `public/data/*` into `public/doom-score/data/`. In `logos.json`, change every
-`"/logos/` to `"/doom-score/logos/`.
+Run `sports refresh` in the portfolio repo. It writes the scores, track record and similar teams in
+`public/doom-score/data/`. The team list, logos and map there don't change.

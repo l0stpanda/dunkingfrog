@@ -4,14 +4,11 @@ export type Horizon = '1yr' | '3yr'
 export const HORIZON: Horizon = '1yr' // open decision 1: default next season
 
 export const PILLARS = [
-  'Record',
-  'Rebuild',
+  'Results',
+  'Stars',
   'Continuity',
-  'Finances',
+  'Draft',
   'Age',
-  'Star dependence',
-  'Context',
-  'Contracts',
 ] as const
 export type Pillar = (typeof PILLARS)[number]
 
@@ -57,5 +54,5 @@ export const NOT_ENOUGH_DATA = new Set(['PWHL'])
 
 // per-league notes: data, not logic (shown once in the team panel)
 export const LEAGUE_NOTES: Record<string, string> = {
-  PWHL: 'This league’s model learned from only 12 past team-seasons.',
+  PWHL: 'The PWHL is too new to learn from on its own, so this score uses what the other five leagues taught the model. Treat it as a rough guess.',
 }

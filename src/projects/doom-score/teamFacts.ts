@@ -8,7 +8,7 @@ export interface Reason {
   value: number // > 0 pushes doom up, < 0 pulls it down
 }
 
-/** Explicit outcome season for MLB/NHL comparables, whose outcomes follow the profile season. */
+/** The season after a similar team's, when its outcome was seen. */
 export function followingSeasonLabel(season: string): string | null {
   const match = season.match(/^(\d{4})(?:[-–](\d{2}|\d{4}))?$/)
   if (!match) return null

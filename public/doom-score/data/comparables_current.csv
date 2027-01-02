@@ -1,373 +1,418 @@
-team_id,comp_rank,comp_team_id,comp_team,comp_season,comp_standing_pct,comp_actual_score_1yr,comp_actual_score_3yr,comp_season_start_year,distance,latest_comparable_outcome_year,comp_next_win_pct
-MLB-arizona-diamondbacks,1,MLB-chicago-white-sox,Chicago White Sox,2010,65.5,59,73,,,,0.488
-MLB-arizona-diamondbacks,2,MLB-new-york-mets,New York Mets,2016,70.7,86,68,,,,0.432
-MLB-arizona-diamondbacks,3,MLB-san-diego-padres,San Diego Padres,2006,74.1,20,70,,,,0.546
-MLB-athletics,1,MLB-tampa-bay-rays,Tampa Bay Rays,2005,6.9,95,80,,,,0.377
-MLB-athletics,2,MLB-washington-nationals,Washington Nationals,2023,15.5,86,89,,,,0.438
-MLB-athletics,3,MLB-san-diego-padres,San Diego Padres,2003,6.9,39,31,,,,0.537
-MLB-atlanta-braves,1,MLB-boston-red-sox,Boston Red Sox,2005,89.7,30,6,,,,0.531
-MLB-atlanta-braves,2,MLB-cleveland-guardians,Cleveland Guardians,2001,79.3,70,76,,,,0.457
-MLB-atlanta-braves,3,MLB-washington-nationals,Washington Nationals,2017,89.7,50,49,,,,0.506
-MLB-baltimore-orioles,1,MLB-milwaukee-brewers,Milwaukee Brewers,2010,31.0,9,38,,,,0.593
-MLB-baltimore-orioles,2,MLB-los-angeles-angels,Los Angeles Angels,2019,31.0,77,76,,,,0.433
-MLB-baltimore-orioles,3,MLB-toronto-blue-jays,Toronto Blue Jays,2010,58.6,43,70,,,,0.5
-MLB-boston-red-sox,1,MLB-los-angeles-dodgers,Los Angeles Dodgers,2008,51.7,9,29,,,,0.586
-MLB-boston-red-sox,2,MLB-cleveland-guardians,Cleveland Guardians,2000,75.9,17,60,,,,0.562
-MLB-boston-red-sox,3,MLB-los-angeles-dodgers,Los Angeles Dodgers,2000,69.0,32,34,,,,0.531
-MLB-chicago-cubs,1,MLB-toronto-blue-jays,Toronto Blue Jays,2015,86.2,18,53,,,,0.549
-MLB-chicago-cubs,2,MLB-arizona-diamondbacks,Arizona Diamondbacks,2001,82.8,12,58,,,,0.605
-MLB-chicago-cubs,3,MLB-st-louis-cardinals,St. Louis Cardinals,2022,82.8,87,75,,,,0.438
-MLB-chicago-white-sox,1,MLB-tampa-bay-rays,Tampa Bay Rays,2018,67.2,17,5,,,,0.593
-MLB-chicago-white-sox,2,MLB-houston-astros,Houston Astros,2015,69.0,45,9,,,,0.519
-MLB-chicago-white-sox,3,MLB-arizona-diamondbacks,Arizona Diamondbacks,2012,46.6,52,82,,,,0.5
-MLB-cincinnati-reds,1,MLB-baltimore-orioles,Baltimore Orioles,2010,10.3,90,55,,,,0.426
-MLB-cincinnati-reds,2,MLB-san-francisco-giants,San Francisco Giants,2008,19.0,20,15,,,,0.543
-MLB-cincinnati-reds,3,MLB-cincinnati-reds,Cincinnati Reds,2009,37.9,15,16,,,,0.562
-MLB-cleveland-guardians,1,MLB-minnesota-twins,Minnesota Twins,2005,62.1,8,20,,,,0.593
-MLB-cleveland-guardians,2,MLB-pittsburgh-pirates,Pittsburgh Pirates,2017,31.0,43,84,,,,0.509
-MLB-cleveland-guardians,3,MLB-cleveland-guardians,Cleveland Guardians,2020,79.3,52,47,,,,0.494
-MLB-colorado-rockies,1,MLB-baltimore-orioles,Baltimore Orioles,2009,6.9,90,77,,,,0.407
-MLB-colorado-rockies,2,MLB-philadelphia-phillies,Philadelphia Phillies,2000,1.7,32,37,,,,0.531
-MLB-colorado-rockies,3,MLB-kansas-city-royals,Kansas City Royals,2006,3.4,91,92,,,,0.426
-MLB-detroit-tigers,1,MLB-atlanta-braves,Atlanta Braves,2007,58.6,85,43,,,,0.444
-MLB-detroit-tigers,2,MLB-texas-rangers,Texas Rangers,2006,50.0,70,52,,,,0.463
-MLB-detroit-tigers,3,MLB-atlanta-braves,Atlanta Braves,2021,62.1,9,7,,,,0.623
-MLB-houston-astros,1,MLB-toronto-blue-jays,Toronto Blue Jays,2017,37.9,75,71,,,,0.451
-MLB-houston-astros,2,MLB-boston-red-sox,Boston Red Sox,2006,65.5,6,3,,,,0.593
-MLB-houston-astros,3,MLB-boston-red-sox,Boston Red Sox,2022,43.1,68,50,,,,0.481
-MLB-kansas-city-royals,1,MLB-colorado-rockies,Colorado Rockies,2015,13.8,70,33,,,,0.463
-MLB-kansas-city-royals,2,MLB-arizona-diamondbacks,Arizona Diamondbacks,2021,1.7,68,40,,,,0.457
-MLB-kansas-city-royals,3,MLB-baltimore-orioles,Baltimore Orioles,2003,27.6,61,81,,,,0.481
-MLB-los-angeles-angels,1,MLB-chicago-white-sox,Chicago White Sox,2017,10.3,92,66,,,,0.383
-MLB-los-angeles-angels,2,MLB-cincinnati-reds,Cincinnati Reds,2015,3.4,92,94,,,,0.42
-MLB-los-angeles-angels,3,MLB-minnesota-twins,Minnesota Twins,2016,0.0,30,29,,,,0.525
-MLB-los-angeles-dodgers,1,MLB-philadelphia-phillies,Philadelphia Phillies,2011,100.0,55,79,,,,0.5
-MLB-los-angeles-dodgers,2,MLB-boston-red-sox,Boston Red Sox,2007,98.3,10,8,,,,0.586
-MLB-los-angeles-dodgers,3,MLB-los-angeles-dodgers,Los Angeles Dodgers,2022,100.0,8,4,,,,0.617
-MLB-miami-marlins,1,MLB-cleveland-guardians,Cleveland Guardians,2004,44.8,14,17,,,,0.574
-MLB-miami-marlins,2,MLB-arizona-diamondbacks,Arizona Diamondbacks,2008,48.3,85,71,,,,0.432
-MLB-miami-marlins,3,MLB-cleveland-guardians,Cleveland Guardians,2015,51.7,10,5,,,,0.584
-MLB-milwaukee-brewers,1,MLB-tampa-bay-rays,Tampa Bay Rays,2010,96.6,17,15,,,,0.562
-MLB-milwaukee-brewers,2,MLB-cleveland-guardians,Cleveland Guardians,2007,98.3,57,85,,,,0.5
-MLB-milwaukee-brewers,3,MLB-athletics,Athletics,2001,96.6,6,8,,,,0.636
-MLB-minnesota-twins,1,MLB-cincinnati-reds,Cincinnati Reds,2006,50.0,82,82,,,,0.444
-MLB-minnesota-twins,2,MLB-washington-nationals,Washington Nationals,2007,29.3,95,97,,,,0.366
-MLB-minnesota-twins,3,MLB-minnesota-twins,Minnesota Twins,2018,37.9,10,24,,,,0.623
-MLB-new-york-mets,1,MLB-boston-red-sox,Boston Red Sox,2015,37.9,12,4,,,,0.574
-MLB-new-york-mets,2,MLB-los-angeles-angels,Los Angeles Angels,2019,31.0,77,76,,,,0.433
-MLB-new-york-mets,3,MLB-chicago-cubs,Chicago Cubs,2002,19.0,23,36,,,,0.543
-MLB-new-york-yankees,1,MLB-los-angeles-dodgers,Los Angeles Dodgers,2022,100.0,8,4,,,,0.617
-MLB-new-york-yankees,2,MLB-houston-astros,Houston Astros,2003,69.0,17,21,,,,0.568
-MLB-new-york-yankees,3,MLB-new-york-yankees,New York Yankees,2022,86.2,52,13,,,,0.506
-MLB-philadelphia-phillies,1,MLB-los-angeles-dodgers,Los Angeles Dodgers,2001,63.8,30,24,,,,0.568
-MLB-philadelphia-phillies,2,MLB-arizona-diamondbacks,Arizona Diamondbacks,2000,63.8,14,21,,,,0.568
-MLB-philadelphia-phillies,3,MLB-philadelphia-phillies,Philadelphia Phillies,2021,51.7,30,11,,,,0.537
-MLB-pittsburgh-pirates,1,MLB-toronto-blue-jays,Toronto Blue Jays,2006,69.0,45,53,,,,0.512
-MLB-pittsburgh-pirates,2,MLB-arizona-diamondbacks,Arizona Diamondbacks,2012,46.6,52,82,,,,0.5
-MLB-pittsburgh-pirates,3,MLB-kansas-city-royals,Kansas City Royals,2013,60.3,17,17,,,,0.549
-MLB-san-diego-padres,1,MLB-chicago-cubs,Chicago Cubs,2020,72.4,83,70,,,,0.438
-MLB-san-diego-padres,2,MLB-washington-nationals,Washington Nationals,2017,89.7,50,49,,,,0.506
-MLB-san-diego-padres,3,MLB-chicago-white-sox,Chicago White Sox,2022,50.0,90,97,,,,0.377
-MLB-san-francisco-giants,1,MLB-baltimore-orioles,Baltimore Orioles,2001,6.9,85,79,,,,0.414
-MLB-san-francisco-giants,2,MLB-chicago-cubs,Chicago Cubs,2012,3.4,89,63,,,,0.407
-MLB-san-francisco-giants,3,MLB-chicago-cubs,Chicago Cubs,2002,19.0,23,36,,,,0.543
-MLB-seattle-mariners,1,MLB-colorado-rockies,Colorado Rockies,2020,27.6,73,90,,,,0.46
-MLB-seattle-mariners,2,MLB-baltimore-orioles,Baltimore Orioles,2013,53.4,7,15,,,,0.593
-MLB-seattle-mariners,3,MLB-baltimore-orioles,Baltimore Orioles,2015,48.3,18,73,,,,0.549
-MLB-st-louis-cardinals,1,MLB-pittsburgh-pirates,Pittsburgh Pirates,2004,34.5,92,96,,,,0.414
-MLB-st-louis-cardinals,2,MLB-miami-marlins,Miami Marlins,2022,27.6,37,73,,,,0.519
-MLB-st-louis-cardinals,3,MLB-pittsburgh-pirates,Pittsburgh Pirates,2017,31.0,43,84,,,,0.509
-MLB-tampa-bay-rays,1,MLB-athletics,Athletics,2018,89.7,13,13,,,,0.599
-MLB-tampa-bay-rays,2,MLB-milwaukee-brewers,Milwaukee Brewers,2018,86.2,30,24,,,,0.549
-MLB-tampa-bay-rays,3,MLB-kansas-city-royals,Kansas City Royals,2015,89.7,52,74,,,,0.5
-MLB-texas-rangers,1,MLB-chicago-cubs,Chicago Cubs,2021,20.7,68,55,,,,0.457
-MLB-texas-rangers,2,MLB-cincinnati-reds,Cincinnati Reds,2006,50.0,82,82,,,,0.444
-MLB-texas-rangers,3,MLB-baltimore-orioles,Baltimore Orioles,2000,31.0,92,88,,,,0.392
-MLB-toronto-blue-jays,1,MLB-new-york-yankees,New York Yankees,2014,58.6,23,23,,,,0.537
-MLB-toronto-blue-jays,2,MLB-san-francisco-giants,San Francisco Giants,2018,29.3,61,29,,,,0.475
-MLB-toronto-blue-jays,3,MLB-san-francisco-giants,San Francisco Giants,2019,41.4,52,26,,,,0.483
-MLB-washington-nationals,1,MLB-colorado-rockies,Colorado Rockies,2013,29.3,94,92,,,,0.407
-MLB-washington-nationals,2,MLB-kansas-city-royals,Kansas City Royals,2020,27.6,77,93,,,,0.457
-MLB-washington-nationals,3,MLB-cincinnati-reds,Cincinnati Reds,2018,22.4,65,50,,,,0.463
-NHL-anaheim-ducks,1,NHL-carolina-hurricanes,Carolina Hurricanes,2015-16,41.4,72,59,,,,0.53
-NHL-anaheim-ducks,2,NHL-carolina-hurricanes,Carolina Hurricanes,2016-17,32.8,70,37,,,,0.506
-NHL-anaheim-ducks,3,NHL-chicago-blackhawks,Chicago Blackhawks,2006-07,15.5,70,20,,,,0.537
-NHL-boston-bruins,1,NHL-st-louis-blues,St. Louis Blues,2016-17,67.2,57,21,,,,0.573
-NHL-boston-bruins,2,NHL-new-york-islanders,New York Islanders,2016-17,46.6,73,32,,,,0.488
-NHL-boston-bruins,3,NHL-winnipeg-jets,Winnipeg Jets,2021-22,41.9,39,10,,,,0.579
-NHL-buffalo-sabres,1,NHL-philadelphia-flyers,Philadelphia Flyers,2019-20,83.3,63,85,,,,0.518
-NHL-buffalo-sabres,2,NHL-tampa-bay-lightning,Tampa Bay Lightning,2014-15,86.2,35,20,,,,0.591
-NHL-buffalo-sabres,3,NHL-pittsburgh-penguins,Pittsburgh Penguins,2007-08,87.9,21,12,,,,0.604
-NHL-calgary-flames,1,NHL-new-jersey-devils,New Jersey Devils,2018-19,6.7,85,92,,,,0.493
-NHL-calgary-flames,2,NHL-montreal-canadiens,Montréal Canadiens,2022-23,12.9,89,51,,,,0.463
-NHL-calgary-flames,3,NHL-new-york-islanders,New York Islanders,2009-10,12.1,90,88,,,,0.445
-NHL-carolina-hurricanes,1,NHL-carolina-hurricanes,Carolina Hurricanes,2021-22,93.5,6,7,,,,0.689
-NHL-carolina-hurricanes,2,NHL-st-louis-blues,St. Louis Blues,2014-15,91.4,8,20,,,,0.652
-NHL-carolina-hurricanes,3,NHL-colorado-avalanche,Colorado Avalanche,2021-22,96.8,14,12,,,,0.665
-NHL-chicago-blackhawks,1,NHL-washington-capitals,Washington Capitals,2005-06,10.3,90,46,,,,0.427
-NHL-chicago-blackhawks,2,NHL-columbus-blue-jackets,Columbus Blue Jackets,2005-06,15.5,83,82,,,,0.445
-NHL-chicago-blackhawks,3,NHL-vancouver-canucks,Vancouver Canucks,2018-19,26.7,50,66,,,,0.565
-NHL-colorado-avalanche,1,NHL-vancouver-canucks,Vancouver Canucks,2010-11,100.0,5,24,,,,0.677
-NHL-colorado-avalanche,2,NHL-dallas-stars,Dallas Stars,2007-08,74.1,79,69,,,,0.506
-NHL-colorado-avalanche,3,NHL-vancouver-canucks,Vancouver Canucks,2009-10,84.5,5,3,,,,0.713
-NHL-columbus-blue-jackets,1,NHL-winnipeg-jets,Winnipeg Jets,2014-15,56.9,85,50,,,,0.476
-NHL-columbus-blue-jackets,2,NHL-ottawa-senators,Ottawa Senators,2011-12,50.0,39,50,,,,0.583
-NHL-columbus-blue-jackets,3,NHL-florida-panthers,Florida Panthers,2005-06,31.0,73,69,,,,0.524
-NHL-dallas-stars,1,NHL-pittsburgh-penguins,Pittsburgh Penguins,2016-17,96.6,26,15,,,,0.61
-NHL-dallas-stars,2,NHL-philadelphia-flyers,Philadelphia Flyers,2005-06,74.1,95,55,,,,0.341
-NHL-dallas-stars,3,NHL-st-louis-blues,St. Louis Blues,2019-20,96.7,43,46,,,,0.563
-NHL-detroit-red-wings,1,NHL-chicago-blackhawks,Chicago Blackhawks,2020-21,35.0,88,95,,,,0.415
-NHL-detroit-red-wings,2,NHL-dallas-stars,Dallas Stars,2021-22,54.8,18,7,,,,0.659
-NHL-detroit-red-wings,3,NHL-new-jersey-devils,New Jersey Devils,2017-18,55.0,92,94,,,,0.439
-NHL-edmonton-oilers,1,NHL-utah-mammoth,Utah Mammoth,2011-12,65.5,63,82,,,,0.531
-NHL-edmonton-oilers,2,NHL-pittsburgh-penguins,Pittsburgh Penguins,2018-19,76.7,16,17,,,,0.623
-NHL-edmonton-oilers,3,NHL-vancouver-canucks,Vancouver Canucks,2008-09,79.3,13,4,,,,0.628
-NHL-florida-panthers,1,NHL-toronto-maple-leafs,Toronto Maple Leafs,2005-06,39.7,61,83,,,,0.555
-NHL-florida-panthers,2,NHL-nashville-predators,Nashville Predators,2007-08,44.8,70,39,,,,0.537
-NHL-florida-panthers,3,NHL-utah-mammoth,Utah Mammoth,2012-13,39.7,61,89,,,,0.543
-NHL-los-angeles-kings,1,NHL-calgary-flames,Calgary Flames,2007-08,56.9,27,43,,,,0.598
-NHL-los-angeles-kings,2,NHL-minnesota-wild,Minnesota Wild,2009-10,27.6,73,76,,,,0.524
-NHL-los-angeles-kings,3,NHL-vancouver-canucks,Vancouver Canucks,2013-14,19.0,23,83,,,,0.616
-NHL-minnesota-wild,1,NHL-anaheim-ducks,Anaheim Ducks,2017-18,75.0,81,92,,,,0.488
-NHL-minnesota-wild,2,NHL-new-york-rangers,New York Rangers,2007-08,74.1,35,58,,,,0.579
-NHL-minnesota-wild,3,NHL-buffalo-sabres,Buffalo Sabres,2010-11,53.4,63,89,,,,0.543
-NHL-montreal-canadiens,1,NHL-minnesota-wild,Minnesota Wild,2013-14,65.5,32,26,,,,0.61
-NHL-montreal-canadiens,2,NHL-pittsburgh-penguins,Pittsburgh Penguins,2007-08,87.9,21,12,,,,0.604
-NHL-montreal-canadiens,3,NHL-columbus-blue-jackets,Columbus Blue Jackets,2019-20,58.3,90,90,,,,0.429
-NHL-nashville-predators,1,NHL-los-angeles-kings,Los Angeles Kings,2019-20,10.0,85,52,,,,0.438
-NHL-nashville-predators,2,NHL-minnesota-wild,Minnesota Wild,2018-19,33.3,71,29,,,,0.558
-NHL-nashville-predators,3,NHL-boston-bruins,Boston Bruins,2015-16,50.0,41,9,,,,0.579
-NHL-new-jersey-devils,1,NHL-dallas-stars,Dallas Stars,2008-09,25.9,65,62,,,,0.537
-NHL-new-jersey-devils,2,NHL-philadelphia-flyers,Philadelphia Flyers,2016-17,37.9,33,36,,,,0.598
-NHL-new-jersey-devils,3,NHL-dallas-stars,Dallas Stars,2009-10,37.9,52,69,,,,0.579
-NHL-new-york-islanders,1,NHL-florida-panthers,Florida Panthers,2019-20,50.0,9,13,,,,0.705
-NHL-new-york-islanders,2,NHL-new-york-islanders,New York Islanders,2006-07,44.8,89,96,,,,0.482
-NHL-new-york-islanders,3,NHL-vancouver-canucks,Vancouver Canucks,2013-14,19.0,23,83,,,,0.616
-NHL-new-york-rangers,1,NHL-philadelphia-flyers,Philadelphia Flyers,2009-10,37.9,9,20,,,,0.646
-NHL-new-york-rangers,2,NHL-calgary-flames,Calgary Flames,2020-21,35.0,14,44,,,,0.677
-NHL-new-york-rangers,3,NHL-philadelphia-flyers,Philadelphia Flyers,2021-22,9.7,84,86,,,,0.457
-NHL-ottawa-senators,1,NHL-new-york-rangers,New York Rangers,2007-08,74.1,35,58,,,,0.579
-NHL-ottawa-senators,2,NHL-winnipeg-jets,Winnipeg Jets,2014-15,56.9,85,50,,,,0.476
-NHL-ottawa-senators,3,NHL-colorado-avalanche,Colorado Avalanche,2006-07,55.2,28,58,,,,0.579
-NHL-philadelphia-flyers,1,NHL-colorado-avalanche,Colorado Avalanche,2013-14,93.1,73,90,,,,0.549
-NHL-philadelphia-flyers,2,NHL-st-louis-blues,St. Louis Blues,2008-09,50.0,50,35,,,,0.549
-NHL-philadelphia-flyers,3,NHL-columbus-blue-jackets,Columbus Blue Jackets,2012-13,48.3,45,80,,,,0.567
-NHL-pittsburgh-penguins,1,NHL-philadelphia-flyers,Philadelphia Flyers,2007-08,67.2,21,24,,,,0.604
-NHL-pittsburgh-penguins,2,NHL-new-york-islanders,New York Islanders,2018-19,86.7,29,41,,,,0.588
-NHL-pittsburgh-penguins,3,NHL-seattle-kraken,Seattle Kraken,2022-23,64.5,79,93,,,,0.494
-NHL-san-jose-sharks,1,NHL-columbus-blue-jackets,Columbus Blue Jackets,2022-23,4.8,91,78,,,,0.402
-NHL-san-jose-sharks,2,NHL-detroit-red-wings,Detroit Red Wings,2021-22,22.6,80,72,,,,0.488
-NHL-san-jose-sharks,3,NHL-utah-mammoth,Utah Mammoth,2022-23,16.1,87,75,,,,0.47
-NHL-seattle-kraken,1,NHL-florida-panthers,Florida Panthers,2005-06,31.0,73,69,,,,0.524
-NHL-seattle-kraken,2,NHL-edmonton-oilers,Edmonton Oilers,2009-10,0.0,95,96,,,,0.378
-NHL-seattle-kraken,3,NHL-utah-mammoth,Utah Mammoth,2005-06,24.1,94,94,,,,0.409
-NHL-st-louis-blues,1,NHL-carolina-hurricanes,Carolina Hurricanes,2011-12,24.1,87,92,,,,0.438
-NHL-st-louis-blues,2,NHL-detroit-red-wings,Detroit Red Wings,2016-17,19.0,87,95,,,,0.445
-NHL-st-louis-blues,3,NHL-montreal-canadiens,Montréal Canadiens,2006-07,37.9,8,30,,,,0.634
-NHL-tampa-bay-lightning,1,NHL-detroit-red-wings,Detroit Red Wings,2012-13,58.6,45,41,,,,0.567
-NHL-tampa-bay-lightning,2,NHL-san-jose-sharks,San Jose Sharks,2013-14,87.9,79,45,,,,0.543
-NHL-tampa-bay-lightning,3,NHL-pittsburgh-penguins,Pittsburgh Penguins,2011-12,89.7,6,13,,,,0.75
-NHL-toronto-maple-leafs,1,NHL-colorado-avalanche,Colorado Avalanche,2008-09,6.9,35,74,,,,0.579
-NHL-toronto-maple-leafs,2,NHL-new-york-islanders,New York Islanders,2017-18,30.0,11,20,,,,0.628
-NHL-toronto-maple-leafs,3,NHL-boston-bruins,Boston Bruins,2005-06,15.5,80,34,,,,0.463
-NHL-utah-mammoth,1,NHL-winnipeg-jets,Winnipeg Jets,2020-21,55.0,63,32,,,,0.543
-NHL-utah-mammoth,2,NHL-new-york-rangers,New York Rangers,2012-13,58.6,35,12,,,,0.585
-NHL-utah-mammoth,3,NHL-buffalo-sabres,Buffalo Sabres,2009-10,67.2,45,66,,,,0.585
-NHL-vancouver-canucks,1,NHL-montreal-canadiens,Montréal Canadiens,2021-22,0.0,89,84,,,,0.415
-NHL-vancouver-canucks,2,NHL-buffalo-sabres,Buffalo Sabres,2016-17,13.8,95,94,,,,0.378
-NHL-vancouver-canucks,3,NHL-buffalo-sabres,Buffalo Sabres,2017-18,0.0,89,94,,,,0.463
-NHL-vegas-golden-knights,1,NHL-st-louis-blues,St. Louis Blues,2018-19,66.7,6,17,,,,0.662
-NHL-vegas-golden-knights,2,NHL-florida-panthers,Florida Panthers,2022-23,46.8,10,32,,,,0.671
-NHL-vegas-golden-knights,3,NHL-new-york-rangers,New York Rangers,2013-14,62.1,5,9,,,,0.689
-NHL-washington-capitals,1,NHL-vegas-golden-knights,Vegas Golden Knights,2021-22,48.4,10,11,,,,0.677
-NHL-washington-capitals,2,NHL-boston-bruins,Boston Bruins,2010-11,77.6,20,5,,,,0.622
-NHL-washington-capitals,3,NHL-boston-bruins,Boston Bruins,2011-12,75.9,12,13,,,,0.646
-NHL-winnipeg-jets,1,NHL-st-louis-blues,St. Louis Blues,2020-21,55.0,22,48,,,,0.665
-NHL-winnipeg-jets,2,NHL-san-jose-sharks,San Jose Sharks,2014-15,25.9,30,21,,,,0.598
-NHL-winnipeg-jets,3,NHL-calgary-flames,Calgary Flames,2009-10,50.0,57,74,,,,0.573
-NBA-atlanta-hawks,1,NBA-boston-celtics,Boston Celtics,2016-17,74.13793103448276,10.0,9.0,2016,0.3852107717070375,2018,0.646
-NBA-atlanta-hawks,2,NBA-indiana-pacers,Indiana Pacers,2017-18,56.89655172413793,25.0,20.0,2017,0.4184732628390089,2019,0.585
-NBA-atlanta-hawks,3,NBA-washington-wizards,Washington Wizards,2021-22,43.10344827586207,73.0,90.0,2021,0.42993070466966427,2023,0.427
-NBA-boston-celtics,1,NBA-orlando-magic,Orlando Magic,2010-11,96.55172413793105,20.0,56.0,2010,0.15415461505376038,2012,0.634
-NBA-boston-celtics,2,NBA-chicago-bulls,Chicago Bulls,2012-13,98.27586206896552,35.0,27.0,2012,0.1736028455057403,2014,0.549
-NBA-boston-celtics,3,NBA-denver-nuggets,Denver Nuggets,2020-21,82.75862068965517,13.0,11.0,2020,0.200008754896377,2022,0.653
-NBA-brooklyn-nets,1,NBA-golden-state-warriors,Golden State Warriors,2010-11,12.06896551724138,70.0,62.0,2010,0.3021695394256817,2012,0.439
-NBA-brooklyn-nets,2,NBA-portland-trail-blazers,Portland Trail Blazers,2022-23,17.24137931034483,88.0,91.0,2022,0.3621750065883271,2024,0.402
-NBA-brooklyn-nets,3,NBA-new-orleans-pelicans,New Orleans Pelicans,2020-21,31.03448275862069,77.0,69.0,2020,0.38205670974677136,2022,0.431
-NBA-charlotte-hornets,1,NBA-utah-jazz,Utah Jazz,2013-14,51.72413793103448,89.0,79.0,2013,2.477622058762581,2015,0.305
-NBA-charlotte-hornets,2,NBA-brooklyn-nets,Brooklyn Nets,2017-18,0.0,80.0,59.0,2017,2.585260467936339,2019,0.341
-NBA-charlotte-hornets,3,NBA-san-antonio-spurs,San Antonio Spurs,2022-23,27.58620689655172,93.0,93.0,2022,2.6115571759202174,2024,0.268
-NBA-chicago-bulls,1,NBA-los-angeles-lakers,Los Angeles Lakers,2016-17,3.4482758620689653,92.0,85.0,2016,0.2688912665217477,2018,0.317
-NBA-chicago-bulls,2,NBA-new-orleans-pelicans,New Orleans Pelicans,2023-24,50.0,23.0,73.0,2023,0.37141081072103443,2025,0.598
-NBA-chicago-bulls,3,NBA-boston-celtics,Boston Celtics,2014-15,12.06896551724138,52.0,22.0,2014,0.39000335144039894,2016,0.488
-NBA-cleveland-cavaliers,1,NBA-portland-trail-blazers,Portland Trail Blazers,2019-20,84.48275862068965,48.0,55.0,2019,0.22617911869923626,2021,0.473
-NBA-cleveland-cavaliers,2,NBA-golden-state-warriors,Golden State Warriors,2022-23,91.3793103448276,35.0,40.0,2022,0.2593147895478846,2024,0.537
-NBA-cleveland-cavaliers,3,NBA-oklahoma-city-thunder,Oklahoma City Thunder,2019-20,70.6896551724138,23.0,79.0,2019,0.27121956025341565,2021,0.611
-NBA-dallas-mavericks,1,NBA-golden-state-warriors,Golden State Warriors,2012-13,22.41379310344828,27.0,9.0,2012,0.223397270900021,2014,0.573
-NBA-dallas-mavericks,2,NBA-detroit-pistons,Detroit Pistons,2015-16,24.13793103448276,37.0,57.0,2015,0.3578343904321314,2017,0.537
-NBA-dallas-mavericks,3,NBA-sacramento-kings,Sacramento Kings,2018-19,18.96551724137931,61.0,75.0,2018,0.3655332382410036,2020,0.476
-NBA-denver-nuggets,1,NBA-los-angeles-lakers,Los Angeles Lakers,2023-24,55.172413793103445,41.0,18.0,2023,0.3606734647002232,2025,0.573
-NBA-denver-nuggets,2,NBA-houston-rockets,Houston Rockets,2018-19,100.0,13.0,46.0,2018,0.3665451067613599,2020,0.646
-NBA-denver-nuggets,3,NBA-utah-jazz,Utah Jazz,2019-20,75.86206896551724,23.0,8.0,2019,0.4073104968121302,2021,0.611
-NBA-detroit-pistons,1,NBA-indiana-pacers,Indiana Pacers,2018-19,70.6896551724138,35.0,31.0,2018,0.1437607911109221,2020,0.585
-NBA-detroit-pistons,2,NBA-denver-nuggets,Denver Nuggets,2011-12,72.41379310344827,30.0,30.0,2011,0.3146663442919065,2013,0.576
-NBA-detroit-pistons,3,NBA-toronto-raptors,Toronto Raptors,2014-15,62.06896551724138,30.0,15.0,2014,0.34801352940522934,2016,0.598
-NBA-golden-state-warriors,1,NBA-memphis-grizzlies,Memphis Grizzlies,2016-17,51.72413793103448,32.0,78.0,2016,0.42065024103314874,2018,0.524
-NBA-golden-state-warriors,2,NBA-new-york-knicks,New York Knicks,2015-16,3.4482758620689653,83.0,86.0,2015,0.4676100416991468,2017,0.39
-NBA-golden-state-warriors,3,NBA-utah-jazz,Utah Jazz,2011-12,41.37931034482759,43.0,66.0,2011,0.4881501479145129,2013,0.545
-NBA-houston-rockets,1,NBA-san-antonio-spurs,San Antonio Spurs,2012-13,98.27586206896552,8.0,4.0,2012,0.3961621183796092,2014,0.707
-NBA-houston-rockets,2,NBA-oklahoma-city-thunder,Oklahoma City Thunder,2018-19,70.6896551724138,25.0,47.0,2018,0.4873077254146967,2020,0.598
-NBA-houston-rockets,3,NBA-portland-trail-blazers,Portland Trail Blazers,2018-19,79.3103448275862,13.0,20.0,2018,0.528349264772993,2020,0.646
-NBA-indiana-pacers,1,NBA-miami-heat,Miami Heat,2018-19,50.0,61.0,41.0,2018,0.34103761625596274,2020,0.476
-NBA-indiana-pacers,2,NBA-chicago-bulls,Chicago Bulls,2023-24,36.206896551724135,70.0,75.0,2023,0.4461157732379831,2025,0.476
-NBA-indiana-pacers,3,NBA-washington-wizards,Washington Wizards,2016-17,43.10344827586207,23.0,58.0,2016,0.8791935640392705,2018,0.598
-NBA-los-angeles-clippers,1,NBA-dallas-mavericks,Dallas Mavericks,2017-18,27.58620689655172,91.0,79.0,2017,0.22814204902814567,2019,0.293
-NBA-los-angeles-clippers,2,NBA-sacramento-kings,Sacramento Kings,2015-16,17.24137931034483,77.0,85.0,2015,0.22876079318611206,2017,0.402
-NBA-los-angeles-clippers,3,NBA-washington-wizards,Washington Wizards,2023-24,22.41379310344828,94.0,98.0,2023,0.2730794511707478,2025,0.183
-NBA-los-angeles-lakers,1,NBA-brooklyn-nets,Brooklyn Nets,2021-22,89.65517241379311,45.0,49.0,2021,0.21833123616898495,2023,0.537
-NBA-los-angeles-lakers,2,NBA-atlanta-hawks,Atlanta Hawks,2012-13,74.13793103448276,43.0,27.0,2012,0.2693786423639007,2014,0.537
-NBA-los-angeles-lakers,3,NBA-cleveland-cavaliers,Cleveland Cavaliers,2015-16,79.3103448275862,8.0,8.0,2015,0.33229623152202736,2017,0.695
-NBA-memphis-grizzlies,1,NBA-indiana-pacers,Indiana Pacers,2023-24,22.41379310344828,41.0,57.0,2023,0.3362814888019994,2025,0.573
-NBA-memphis-grizzlies,2,NBA-cleveland-cavaliers,Cleveland Cavaliers,2021-22,12.06896551724138,45.0,23.0,2021,0.38601000364399257,2023,0.537
-NBA-memphis-grizzlies,3,NBA-orlando-magic,Orlando Magic,2023-24,17.24137931034483,41.0,42.0,2023,0.39006247717863113,2025,0.573
-NBA-miami-heat,1,NBA-dallas-mavericks,Dallas Mavericks,2013-14,44.82758620689656,27.0,30.0,2013,0.13140898864339998,2015,0.598
-NBA-miami-heat,2,NBA-chicago-bulls,Chicago Bulls,2010-11,44.82758620689656,5.0,8.0,2010,0.38657340300766757,2012,0.756
-NBA-miami-heat,3,NBA-los-angeles-lakers,Los Angeles Lakers,2019-20,34.48275862068966,8.0,28.0,2019,0.4384194189030085,2021,0.732
-NBA-milwaukee-bucks,1,NBA-detroit-pistons,Detroit Pistons,2022-23,6.896551724137931,95.0,90.0,2022,0.18554543404219526,2024,0.207
-NBA-milwaukee-bucks,2,NBA-sacramento-kings,Sacramento Kings,2010-11,6.896551724137931,87.0,90.0,2010,0.2827896303528552,2012,0.293
-NBA-milwaukee-bucks,3,NBA-philadelphia-sixers,Philadelphia 76ers,2015-16,6.896551724137931,95.0,76.0,2015,0.3115742593339276,2017,0.122
-NBA-minnesota-timberwolves,1,NBA-atlanta-hawks,Atlanta Hawks,2011-12,58.62068965517241,21.0,39.0,2011,0.2935373120848489,2013,0.606
-NBA-minnesota-timberwolves,2,NBA-philadelphia-sixers,Philadelphia 76ers,2022-23,79.3103448275862,8.0,43.0,2022,0.3347935747613607,2024,0.659
-NBA-minnesota-timberwolves,3,NBA-indiana-pacers,Indiana Pacers,2015-16,37.93103448275862,30.0,29.0,2015,0.3871628255079655,2017,0.549
-NBA-new-orleans-pelicans,1,NBA-atlanta-hawks,Atlanta Hawks,2023-24,43.10344827586207,73.0,55.0,2023,0.5641179009046077,2025,0.439
-NBA-new-orleans-pelicans,2,NBA-dallas-mavericks,Dallas Mavericks,1999-00,23.214285714285715,64.0,21.0,1999,0.5687292165619015,2001,
-NBA-new-orleans-pelicans,3,NBA-san-antonio-spurs,San Antonio Spurs,2021-22,36.206896551724135,77.0,92.0,2021,0.5732602348896656,2023,0.415
-NBA-new-york-knicks,1,NBA-los-angeles-clippers,LA Clippers,2023-24,62.06896551724138,12.0,23.0,2023,0.16324884348289995,2025,0.622
-NBA-new-york-knicks,2,NBA-golden-state-warriors,Golden State Warriors,2018-19,93.10344827586206,8.0,51.0,2018,0.2002083180661045,2020,0.695
-NBA-new-york-knicks,3,NBA-utah-jazz,Utah Jazz,2021-22,100.0,23.0,64.0,2021,0.2777067155095976,2023,0.598
-NBA-oklahoma-city-thunder,1,NBA-toronto-raptors,Toronto Raptors,2016-17,89.65517241379311,15.0,5.0,2016,0.5157275604963786,2018,0.622
-NBA-oklahoma-city-thunder,2,NBA-phoenix-suns,Phoenix Suns,2015-16,44.82758620689656,90.0,96.0,2015,0.5972397280414927,2017,0.28
-NBA-oklahoma-city-thunder,3,NBA-memphis-grizzlies,Memphis Grizzlies,2022-23,96.55172413793105,13.0,41.0,2022,0.6232082851580643,2024,0.622
-NBA-orlando-magic,1,NBA-washington-wizards,Washington Wizards,2014-15,53.44827586206897,35.0,37.0,2014,0.4236947111407222,2016,0.561
-NBA-orlando-magic,2,NBA-new-orleans-pelicans,New Orleans Pelicans,2015-16,56.89655172413793,86.0,66.0,2015,0.4452563035772193,2017,0.366
-NBA-orlando-magic,3,NBA-milwaukee-bucks,Milwaukee Bucks,2017-18,56.89655172413793,50.0,9.0,2017,0.4585473251134185,2019,0.537
-NBA-philadelphia-sixers,1,NBA-atlanta-hawks,Atlanta Hawks,2012-13,74.13793103448276,43.0,27.0,2012,0.21826214192521323,2014,0.537
-NBA-philadelphia-sixers,2,NBA-portland-trail-blazers,Portland Trail Blazers,2020-21,51.72413793103448,23.0,73.0,2020,0.2512981614806908,2022,0.583
-NBA-philadelphia-sixers,3,NBA-los-angeles-lakers,Los Angeles Lakers,2023-24,55.172413793103445,41.0,18.0,2023,0.32975219837541314,2025,0.573
-NBA-phoenix-suns,1,NBA-miami-heat,Miami Heat,2017-18,48.27586206896552,50.0,46.0,2017,0.4839534860608584,2019,0.537
-NBA-phoenix-suns,2,NBA-washington-wizards,Washington Wizards,2015-16,62.06896551724138,59.0,45.0,2015,0.4954453285122818,2017,0.5
-NBA-phoenix-suns,3,NBA-orlando-magic,Orlando Magic,2019-20,53.44827586206897,61.0,93.0,2019,0.4989226423219649,2021,0.452
-NBA-portland-trail-blazers,1,NBA-golden-state-warriors,Golden State Warriors,2014-15,75.86206896551724,5.0,3.0,2014,0.5231002780127076,2016,0.817
-NBA-portland-trail-blazers,2,NBA-new-york-knicks,New York Knicks,2023-24,75.86206896551724,15.0,9.0,2023,0.5315112618743266,2025,0.61
-NBA-portland-trail-blazers,3,NBA-denver-nuggets,Denver Nuggets,2010-11,79.3103448275862,23.0,16.0,2010,0.551175920490576,2012,0.61
-NBA-sacramento-kings,1,NBA-new-orleans-pelicans,New Orleans Pelicans,2021-22,27.58620689655172,70.0,46.0,2021,0.4750112696310225,2023,0.439
-NBA-sacramento-kings,2,NBA-washington-wizards,Washington Wizards,2023-24,22.41379310344828,94.0,98.0,2023,0.4764231081808539,2025,0.183
-NBA-sacramento-kings,3,NBA-detroit-pistons,Detroit Pistons,2020-21,13.79310344827586,94.0,97.0,2020,0.5080945449453043,2022,0.278
-NBA-san-antonio-spurs,1,NBA-indiana-pacers,Indiana Pacers,2013-14,75.86206896551724,10.0,29.0,2013,0.30477545656228777,2015,0.683
-NBA-san-antonio-spurs,2,NBA-oklahoma-city-thunder,Oklahoma City Thunder,2011-12,79.3103448275862,8.0,3.0,2011,0.3090065424553753,2013,0.712
-NBA-san-antonio-spurs,3,NBA-atlanta-hawks,Atlanta Hawks,2010-11,79.3103448275862,39.0,32.0,2010,0.3613056722909636,2012,0.537
-NBA-toronto-raptors,1,NBA-atlanta-hawks,Atlanta Hawks,2023-24,43.10344827586207,73.0,55.0,2023,0.3009032588893218,2025,0.439
-NBA-toronto-raptors,2,NBA-milwaukee-bucks,Milwaukee Bucks,2010-11,55.172413793103445,73.0,69.0,2010,0.378671625602547,2012,0.427
-NBA-toronto-raptors,3,NBA-denver-nuggets,Denver Nuggets,2012-13,65.51724137931035,10.0,53.0,2012,0.3929932409156692,2014,0.695
-NBA-utah-jazz,1,NBA-orlando-magic,Orlando Magic,2022-23,3.4482758620689653,86.0,63.0,2022,0.10209670774704897,2024,0.415
-NBA-utah-jazz,2,NBA-los-angeles-clippers,LA Clippers,2010-11,25.86206896551724,80.0,34.0,2010,0.12962671976610535,2012,0.39
-NBA-utah-jazz,3,NBA-chicago-bulls,Chicago Bulls,2019-20,10.344827586206897,83.0,73.0,2019,0.23641158920718888,2021,0.338
-NBA-washington-wizards,1,NBA-phoenix-suns,Phoenix Suns,2017-18,3.4482758620689653,95.0,91.0,2017,0.32448458971486044,2019,0.256
-NBA-washington-wizards,2,NBA-chicago-bulls,Chicago Bulls,2019-20,10.344827586206897,83.0,73.0,2019,0.361381938728187,2021,0.338
-NBA-washington-wizards,3,NBA-cleveland-cavaliers,Cleveland Cavaliers,2013-14,6.896551724137931,77.0,26.0,2013,0.3649133774736537,2015,0.402
-NFL-arizona-cardinals,1,NFL-washington-commanders,Washington Commanders,2020,3.225806451612903,58.0,66.0,2020,0.41190902349587527,2022,0.438
-NFL-arizona-cardinals,2,NFL-cincinnati-bengals,Cincinnati Bengals,2020,0.0,88.0,39.0,2020,0.5385393193188375,2022,0.281
-NFL-arizona-cardinals,3,NFL-tampa-bay-buccaneers,Tampa Bay Buccaneers,2014,12.903225806451612,95.0,82.0,2014,0.6502647716853371,2016,0.125
-NFL-atlanta-falcons,1,NFL-chicago-bears,Chicago Bears,2020,54.83870967741935,44.0,88.0,2020,0.5250782099757391,2022,0.5
-NFL-atlanta-falcons,2,NFL-tennessee-titans,Tennessee Titans,2018,58.064516129032256,37.0,24.0,2018,0.5506198581289289,2020,0.563
-NFL-atlanta-falcons,3,NFL-cleveland-browns,Cleveland Browns,2016,1.6129032258064515,95.0,95.0,2016,0.6399372211529216,2018,0.063
-NFL-baltimore-ravens,1,NFL-raiders,Las Vegas Raiders,2023,19.35483870967742,67.0,93.0,2023,0.514173979180327,2025,0.471
-NFL-baltimore-ravens,2,NFL-indianapolis-colts,Indianapolis Colts,2016,54.83870967741935,56.0,65.0,2016,0.5509492939344256,2018,0.5
-NFL-baltimore-ravens,3,NFL-chicago-bears,Chicago Bears,2013,67.74193548387096,50.0,77.0,2013,0.5623884836937498,2015,0.5
-NFL-buffalo-bills,1,NFL-miami-dolphins,Miami Dolphins,2023,61.29032258064516,15.0,46.0,2023,0.4362594024375608,2025,0.647
-NFL-buffalo-bills,2,NFL-minnesota-vikings,Minnesota Vikings,2022,38.70967741935484,10.0,20.0,2022,0.529053002285226,2024,0.765
-NFL-buffalo-bills,3,NFL-green-bay-packers,Green Bay Packers,2020,93.5483870967742,7.0,8.0,2020,0.5850623850433853,2022,0.813
-NFL-carolina-panthers,1,NFL-cleveland-browns,Cleveland Browns,2021,74.19354838709677,65.0,50.0,2021,0.29840197689437953,2023,0.471
-NFL-carolina-panthers,2,NFL-tennessee-titans,Tennessee Titans,2020,64.51612903225806,21.0,25.0,2020,0.33521551777049313,2022,0.688
-NFL-carolina-panthers,3,NFL-seattle-seahawks,Seattle Seahawks,2018,58.064516129032256,23.0,10.0,2018,0.3775554207962966,2020,0.625
-NFL-chicago-bears,1,NFL-buffalo-bills,Buffalo Bills,2022,79.03225806451613,7.0,6.0,2022,0.36364714899408873,2024,0.813
-NFL-chicago-bears,2,NFL-jacksonville-jaguars,Jacksonville Jaguars,2023,61.29032258064516,48.0,47.0,2023,0.4107378750485,2025,0.529
-NFL-chicago-bears,3,NFL-minnesota-vikings,Minnesota Vikings,2015,35.483870967741936,14.0,12.0,2015,0.45475940764528516,2017,0.688
-NFL-cincinnati-bengals,1,NFL-tampa-bay-buccaneers,Tampa Bay Buccaneers,2021,74.19354838709677,5.0,24.0,2021,0.43612485047995597,2023,0.765
-NFL-cincinnati-bengals,2,NFL-green-bay-packers,Green Bay Packers,2015,93.5483870967742,23.0,29.0,2015,0.5624286533781678,2017,0.625
-NFL-cincinnati-bengals,3,NFL-tennessee-titans,Tennessee Titans,2020,64.51612903225806,21.0,25.0,2020,0.5822018577179601,2022,0.688
-NFL-cleveland-browns,1,NFL-atlanta-falcons,Atlanta Falcons,2022,27.41935483870968,74.0,76.0,2022,0.5827354758817993,2024,0.412
-NFL-cleveland-browns,2,NFL-miami-dolphins,Miami Dolphins,2016,27.41935483870968,23.0,53.0,2016,0.604045362389422,2018,0.625
-NFL-cleveland-browns,3,NFL-new-york-jets,New York Jets,2006,12.903225806451612,15.0,50.0,2006,0.6842364234016743,2008,
-NFL-dallas-cowboys,1,NFL-atlanta-falcons,Atlanta Falcons,2018,74.19354838709677,58.0,80.0,2018,0.5430691397164087,2020,0.438
-NFL-dallas-cowboys,2,NFL-minnesota-vikings,Minnesota Vikings,2020,74.19354838709677,58.0,37.0,2020,0.5726247997684544,2022,0.438
-NFL-dallas-cowboys,3,NFL-buffalo-bills,Buffalo Bills,2016,54.83870967741935,72.0,70.0,2016,0.5788056429692969,2018,0.438
-NFL-denver-broncos,1,NFL-seattle-seahawks,Seattle Seahawks,2017,77.41935483870968,39.0,19.0,2017,0.36953860622294543,2019,0.563
-NFL-denver-broncos,2,NFL-kansas-city-chiefs,Kansas City Chiefs,2016,82.25806451612904,8.0,4.0,2016,0.382786536896958,2018,0.75
-NFL-denver-broncos,3,NFL-buffalo-bills,Buffalo Bills,2020,74.19354838709677,7.0,3.0,2020,0.45549734407028647,2022,0.813
-NFL-detroit-lions,1,NFL-pittsburgh-steelers,Pittsburgh Steelers,2018,95.16129032258064,32.0,21.0,2018,0.2788266213393046,2020,0.594
-NFL-detroit-lions,2,NFL-dallas-cowboys,Dallas Cowboys,2022,88.70967741935483,15.0,20.0,2022,0.35149906486734644,2024,0.706
-NFL-detroit-lions,3,NFL-minnesota-vikings,Minnesota Vikings,2019,54.83870967741935,21.0,46.0,2019,0.35213578745714436,2021,0.625
-NFL-green-bay-packers,1,NFL-seattle-seahawks,Seattle Seahawks,2017,77.41935483870968,39.0,19.0,2017,0.34465799049213,2019,0.563
-NFL-green-bay-packers,2,NFL-san-francisco-49ers,San Francisco 49ers,2022,69.35483870967742,10.0,18.0,2022,0.4873234678059095,2024,0.765
-NFL-green-bay-packers,3,NFL-washington-commanders,Washington Commanders,2016,62.903225806451616,48.0,60.0,2016,0.5079631848997238,2018,0.531
-NFL-houston-texans,1,NFL-buffalo-bills,Buffalo Bills,2023,93.5483870967742,15.0,6.0,2023,1.845864690480921,2025,0.647
-NFL-houston-texans,2,NFL-dallas-cowboys,Dallas Cowboys,2023,80.64516129032258,7.0,41.0,2023,1.98349885994505,2025,0.706
-NFL-houston-texans,3,NFL-seattle-seahawks,Seattle Seahawks,2015,93.5483870967742,23.0,17.0,2015,2.01371501250341,2017,0.625
-NFL-indianapolis-colts,1,NFL-arizona-cardinals,Arizona Cardinals,2022,79.03225806451613,93.0,91.0,2022,0.6414964848211737,2024,0.235
-NFL-indianapolis-colts,2,NFL-cleveland-browns,Cleveland Browns,2022,38.70967741935484,74.0,69.0,2022,0.641771283368948,2024,0.412
-NFL-indianapolis-colts,3,NFL-new-england-patriots,New England Patriots,2023,45.16129032258065,93.0,70.0,2023,0.6546884049986992,2025,0.235
-NFL-jacksonville-jaguars,1,NFL-atlanta-falcons,Atlanta Falcons,2016,54.83870967741935,13.0,20.0,2016,0.4405727497540972,2018,0.688
-NFL-jacksonville-jaguars,2,NFL-dallas-cowboys,Dallas Cowboys,2023,80.64516129032258,7.0,41.0,2023,0.5166743343386673,2025,0.706
-NFL-jacksonville-jaguars,3,NFL-kansas-city-chiefs,Kansas City Chiefs,2018,74.19354838709677,9.0,4.0,2018,0.5867385784310042,2020,0.75
-NFL-kansas-city-chiefs,1,NFL-minnesota-vikings,Minnesota Vikings,2019,54.83870967741935,21.0,46.0,2019,0.6169129087792347,2021,0.625
-NFL-kansas-city-chiefs,2,NFL-seattle-seahawks,Seattle Seahawks,2018,58.064516129032256,23.0,10.0,2018,0.7373839623211967,2020,0.625
-NFL-kansas-city-chiefs,3,NFL-baltimore-ravens,Baltimore Ravens,2022,38.70967741935484,20.0,6.0,2022,0.7757677422705549,2024,0.588
-NFL-raiders,1,NFL-indianapolis-colts,Indianapolis Colts,2018,8.064516129032258,23.0,30.0,2018,0.4318337853776187,2020,0.625
-NFL-raiders,2,NFL-arizona-cardinals,Arizona Cardinals,2019,0.0,82.0,46.0,2019,0.44561100303800044,2021,0.344
-NFL-raiders,3,NFL-cleveland-browns,Cleveland Browns,2018,0.0,48.0,48.0,2018,0.44724108408834495,2020,0.469
-NFL-los-angeles-chargers,1,NFL-pittsburgh-steelers,Pittsburgh Steelers,2022,61.29032258064516,35.0,27.0,2022,0.42462000464639,2024,0.529
-NFL-los-angeles-chargers,2,NFL-washington-commanders,Washington Commanders,2021,43.54838709677419,77.0,84.0,2021,0.4797863107125815,2023,0.412
-NFL-los-angeles-chargers,3,NFL-cleveland-browns,Cleveland Browns,2015,35.483870967741936,95.0,99.0,2015,0.5578892347087425,2017,0.188
-NFL-los-angeles-rams,1,NFL-seattle-seahawks,Seattle Seahawks,2019,72.58064516129032,15.0,27.0,2019,0.4834128921100183,2021,0.688
-NFL-los-angeles-rams,2,NFL-pittsburgh-steelers,Pittsburgh Steelers,2017,83.87096774193549,7.0,17.0,2017,0.5513018428766604,2019,0.813
-NFL-los-angeles-rams,3,NFL-los-angeles-chargers,Los Angeles Chargers,2018,58.064516129032256,9.0,50.0,2018,0.5523632155178158,2020,0.75
-NFL-miami-dolphins,1,NFL-detroit-lions,Detroit Lions,2021,22.580645161290324,94.0,45.0,2021,0.557740891089932,2023,0.206
-NFL-miami-dolphins,2,NFL-new-york-giants,New York Giants,2019,16.129032258064516,91.0,91.0,2019,0.60333141439664,2021,0.25
-NFL-miami-dolphins,3,NFL-carolina-panthers,Carolina Panthers,2023,30.64516129032258,95.0,89.0,2023,0.6268203804367206,2025,0.118
-NFL-minnesota-vikings,1,NFL-new-england-patriots,New England Patriots,2019,82.25806451612904,12.0,25.0,2019,0.5202298555749957,2021,0.75
-NFL-minnesota-vikings,2,NFL-new-orleans-saints,New Orleans Saints,2020,93.5483870967742,11.0,38.0,2020,0.5679875150632736,2022,0.75
-NFL-minnesota-vikings,3,NFL-pittsburgh-steelers,Pittsburgh Steelers,2015,79.03225806451613,23.0,5.0,2015,0.6329530571551649,2017,0.625
-NFL-new-england-patriots,1,NFL-washington-commanders,Washington Commanders,2017,51.61290322580645,65.0,83.0,2017,0.3206021027553277,2019,0.438
-NFL-new-england-patriots,2,NFL-seattle-seahawks,Seattle Seahawks,2016,72.58064516129032,18.0,17.0,2016,0.3641019526548537,2018,0.656
-NFL-new-england-patriots,3,NFL-raiders,Las Vegas Raiders,2017,91.93548387096774,76.0,86.0,2017,0.3855205708543867,2019,0.375
-NFL-new-orleans-saints,1,NFL-new-york-jets,New York Jets,2017,17.741935483870968,86.0,89.0,2017,0.45403992662583514,2019,0.313
-NFL-new-orleans-saints,2,NFL-new-york-giants,New York Giants,2021,32.25806451612903,91.0,79.0,2021,0.4598662647893558,2023,0.235
-NFL-new-orleans-saints,3,NFL-baltimore-ravens,Baltimore Ravens,2016,16.129032258064516,56.0,34.0,2016,0.4650369677808726,2018,0.5
-NFL-new-york-giants,1,NFL-cleveland-browns,Cleveland Browns,2014,12.903225806451612,69.0,96.0,2014,0.5922029907775347,2016,0.438
-NFL-new-york-giants,2,NFL-indianapolis-colts,Indianapolis Colts,2023,9.67741935483871,48.0,56.0,2023,0.6337298802583949,2025,0.529
-NFL-new-york-giants,3,NFL-denver-broncos,Denver Broncos,2009,41.935483870967744,56.0,77.0,2009,0.673692994090461,2011,0.5
-NFL-new-york-jets,1,NFL-detroit-lions,Detroit Lions,2022,3.225806451612903,35.0,7.0,2022,0.5296686283555553,2024,0.529
-NFL-new-york-jets,2,NFL-raiders,Las Vegas Raiders,2019,6.451612903225806,63.0,42.0,2019,0.7045494342045074,2021,0.438
-NFL-new-york-jets,3,NFL-chicago-bears,Chicago Bears,2016,27.41935483870968,92.0,71.0,2016,0.7997555071305943,2018,0.188
-NFL-philadelphia-eagles,1,NFL-indianapolis-colts,Indianapolis Colts,2017,45.16129032258065,92.0,66.0,2017,0.4658052599212752,2019,0.25
-NFL-philadelphia-eagles,2,NFL-los-angeles-rams,Los Angeles Rams,2022,88.70967741935483,88.0,53.0,2022,0.486325752594729,2024,0.294
-NFL-philadelphia-eagles,3,NFL-san-francisco-49ers,San Francisco 49ers,2020,93.5483870967742,72.0,27.0,2020,0.5000987339168712,2022,0.375
-NFL-pittsburgh-steelers,1,NFL-tennessee-titans,Tennessee Titans,2019,59.67741935483871,31.0,14.0,2019,0.44365507263352405,2021,0.563
-NFL-pittsburgh-steelers,2,NFL-indianapolis-colts,Indianapolis Colts,2015,79.03225806451613,44.0,75.0,2015,0.5747747922341984,2017,0.5
-NFL-pittsburgh-steelers,3,NFL-tampa-bay-buccaneers,Tampa Bay Buccaneers,2022,98.38709677419357,56.0,44.0,2022,0.5882603928359378,2024,0.471
-NFL-san-francisco-49ers,1,NFL-los-angeles-rams,Los Angeles Rams,2021,62.903225806451616,10.0,37.0,2021,0.46238217236807844,2023,0.706
-NFL-san-francisco-49ers,2,NFL-new-england-patriots,New England Patriots,2016,90.3225806451613,5.0,2.0,2016,0.6519769730430167,2018,0.875
-NFL-san-francisco-49ers,3,NFL-new-orleans-saints,New Orleans Saints,2018,83.87096774193549,5.0,3.0,2018,0.6568461555763073,2020,0.813
-NFL-seattle-seahawks,1,NFL-detroit-lions,Detroit Lions,2017,61.29032258064516,39.0,80.0,2017,0.3513331169949489,2019,0.563
-NFL-seattle-seahawks,2,NFL-washington-commanders,Washington Commanders,2017,51.61290322580645,65.0,83.0,2017,0.37017115878706686,2019,0.438
-NFL-seattle-seahawks,3,NFL-baltimore-ravens,Baltimore Ravens,2020,100.0,21.0,27.0,2020,0.39076601816296713,2022,0.688
-NFL-tampa-bay-buccaneers,1,NFL-new-york-giants,New York Giants,2015,25.806451612903224,77.0,72.0,2015,0.41049988198703014,2017,0.375
-NFL-tampa-bay-buccaneers,2,NFL-los-angeles-chargers,Los Angeles Chargers,2016,8.064516129032258,86.0,40.0,2016,0.4748221691780452,2018,0.313
-NFL-tampa-bay-buccaneers,3,NFL-denver-broncos,Denver Broncos,2021,22.580645161290324,77.0,87.0,2021,0.5136805420062095,2023,0.412
-NFL-tennessee-titans,1,NFL-jacksonville-jaguars,Jacksonville Jaguars,2021,0.0,95.0,72.0,2021,0.4272109162499521,2023,0.176
-NFL-tennessee-titans,2,NFL-arizona-cardinals,Arizona Cardinals,2023,6.451612903225806,93.0,93.0,2023,0.539580400462923,2025,0.235
-NFL-tennessee-titans,3,NFL-cleveland-browns,Cleveland Browns,2015,35.483870967741936,95.0,99.0,2015,0.573052634552749,2017,0.188
-NFL-washington-commanders,1,NFL-los-angeles-chargers,Los Angeles Chargers,2022,51.61290322580645,20.0,42.0,2022,0.2705802729818462,2024,0.588
-NFL-washington-commanders,2,NFL-raiders,Las Vegas Raiders,2017,91.93548387096774,76.0,86.0,2017,0.5012217979697386,2019,0.375
-NFL-washington-commanders,3,NFL-new-england-patriots,New England Patriots,2023,45.16129032258065,93.0,70.0,2023,0.5755280783366346,2025,0.235
+team_id,comp_rank,comp_team_id,comp_team,comp_season,comp_standing_pct,comp_actual_score_1yr,comp_actual_score_3yr,comp_next_win_pct
+MLB-los-angeles-angels,1,MLB-philadelphia-phillies,Philadelphia Phillies,2017,10.0,53,57,0.494
+MLB-los-angeles-angels,2,MLB-san-diego-padres,San Diego Padres,2018,20.0,79,43,0.432
+MLB-los-angeles-angels,3,MLB-washington-nationals,Washington Nationals,2024,20.0,87,,0.407
+MLB-arizona-diamondbacks,1,MLB-cincinnati-reds,Cincinnati Reds,2020,58.3,44,68,0.512
+MLB-arizona-diamondbacks,2,MLB-kansas-city-royals,Kansas City Royals,2025,53.3,82,,0.426
+MLB-arizona-diamondbacks,3,MLB-houston-astros,Houston Astros,2025,65.0,50,,0.5
+MLB-baltimore-orioles,1,MLB-san-francisco-giants,San Francisco Giants,2024,38.3,50,,0.5
+MLB-baltimore-orioles,2,MLB-minnesota-twins,Minnesota Twins,2018,40.0,7,20,0.623
+MLB-baltimore-orioles,3,MLB-milwaukee-brewers,Milwaukee Brewers,2020,50.0,15,19,0.586
+MLB-boston-red-sox,1,MLB-arizona-diamondbacks,Arizona Diamondbacks,2019,60.0,84,93,0.417
+MLB-boston-red-sox,2,MLB-st-louis-cardinals,St. Louis Cardinals,2019,70.0,42,24,0.517
+MLB-boston-red-sox,3,MLB-san-diego-padres,San Diego Padres,2025,78.3,23,,0.562
+MLB-chicago-cubs,1,MLB-boston-red-sox,Boston Red Sox,2025,73.3,33,,0.537
+MLB-chicago-cubs,2,MLB-athletics,Athletics,2019,85.0,11,50,0.6
+MLB-chicago-cubs,3,MLB-arizona-diamondbacks,Arizona Diamondbacks,2017,85.0,47,60,0.506
+MLB-cincinnati-reds,1,MLB-pittsburgh-pirates,Pittsburgh Pirates,2019,23.3,99,98,0.317
+MLB-cincinnati-reds,2,MLB-kansas-city-royals,Kansas City Royals,2022,16.7,97,71,0.346
+MLB-cincinnati-reds,3,MLB-san-diego-padres,San Diego Padres,2018,20.0,79,43,0.432
+MLB-cleveland-guardians,1,MLB-minnesota-twins,Minnesota Twins,2017,66.7,59,16,0.481
+MLB-cleveland-guardians,2,MLB-san-francisco-giants,San Francisco Giants,2024,38.3,50,,0.5
+MLB-cleveland-guardians,3,MLB-cincinnati-reds,Cincinnati Reds,2025,58.3,67,,0.463
+MLB-colorado-rockies,1,MLB-texas-rangers,Texas Rangers,2021,10.0,83,58,0.42
+MLB-colorado-rockies,2,MLB-minnesota-twins,Minnesota Twins,2016,3.3,38,27,0.525
+MLB-colorado-rockies,3,MLB-arizona-diamondbacks,Arizona Diamondbacks,2016,21.7,18,31,0.574
+MLB-detroit-tigers,1,MLB-st-louis-cardinals,St. Louis Cardinals,2017,63.3,30,28,0.543
+MLB-detroit-tigers,2,MLB-seattle-mariners,Seattle Mariners,2024,56.7,25,,0.556
+MLB-detroit-tigers,3,MLB-new-york-mets,New York Mets,2016,71.7,79,62,0.432
+MLB-houston-astros,1,MLB-new-york-mets,New York Mets,2018,36.7,35,61,0.531
+MLB-houston-astros,2,MLB-toronto-blue-jays,Toronto Blue Jays,2020,66.7,23,20,0.562
+MLB-houston-astros,3,MLB-philadelphia-phillies,Philadelphia Phillies,2019,50.0,66,48,0.467
+MLB-kansas-city-royals,1,MLB-new-york-mets,New York Mets,2017,20.0,62,61,0.475
+MLB-kansas-city-royals,2,MLB-texas-rangers,Texas Rangers,2018,25.0,59,91,0.481
+MLB-kansas-city-royals,3,MLB-san-francisco-giants,San Francisco Giants,2017,5.0,73,67,0.451
+MLB-los-angeles-dodgers,1,MLB-new-york-yankees,New York Yankees,2025,91.7,17,,0.578
+MLB-los-angeles-dodgers,2,MLB-washington-nationals,Washington Nationals,2017,90.0,47,47,0.506
+MLB-los-angeles-dodgers,3,MLB-houston-astros,Houston Astros,2019,100.0,58,14,0.483
+MLB-washington-nationals,1,MLB-cleveland-guardians,Cleveland Guardians,2021,50.0,21,30,0.568
+MLB-washington-nationals,2,MLB-baltimore-orioles,Baltimore Orioles,2022,56.7,7,24,0.623
+MLB-washington-nationals,3,MLB-cincinnati-reds,Cincinnati Reds,2024,30.0,44,,0.512
+MLB-new-york-mets,1,MLB-philadelphia-phillies,Philadelphia Phillies,2020,43.3,47,32,0.506
+MLB-new-york-mets,2,MLB-seattle-mariners,Seattle Mariners,2017,48.3,27,65,0.549
+MLB-new-york-mets,3,MLB-atlanta-braves,Atlanta Braves,2025,28.3,17,,0.58
+MLB-athletics,1,MLB-colorado-rockies,Colorado Rockies,2020,30.0,69,89,0.46
+MLB-athletics,2,MLB-arizona-diamondbacks,Arizona Diamondbacks,2016,21.7,18,31,0.574
+MLB-athletics,3,MLB-minnesota-twins,Minnesota Twins,2016,3.3,38,27,0.525
+MLB-pittsburgh-pirates,1,MLB-cincinnati-reds,Cincinnati Reds,2025,58.3,67,,0.463
+MLB-pittsburgh-pirates,2,MLB-minnesota-twins,Minnesota Twins,2017,66.7,59,16,0.481
+MLB-pittsburgh-pirates,3,MLB-detroit-tigers,Detroit Tigers,2024,61.7,33,,0.537
+MLB-san-diego-padres,1,MLB-cincinnati-reds,Cincinnati Reds,2021,56.7,92,74,0.383
+MLB-san-diego-padres,2,MLB-houston-astros,Houston Astros,2025,65.0,50,,0.5
+MLB-san-diego-padres,3,MLB-toronto-blue-jays,Toronto Blue Jays,2025,91.7,56,,0.488
+MLB-seattle-mariners,1,MLB-detroit-tigers,Detroit Tigers,2021,40.0,87,65,0.407
+MLB-seattle-mariners,2,MLB-kansas-city-royals,Kansas City Royals,2020,30.0,70,92,0.457
+MLB-seattle-mariners,3,MLB-chicago-cubs,Chicago Cubs,2022,38.3,44,33,0.512
+MLB-san-francisco-giants,1,MLB-atlanta-braves,Atlanta Braves,2017,26.7,25,13,0.556
+MLB-san-francisco-giants,2,MLB-chicago-white-sox,Chicago White Sox,2019,36.7,16,23,0.583
+MLB-san-francisco-giants,3,MLB-kansas-city-royals,Kansas City Royals,2020,30.0,70,92,0.457
+MLB-st-louis-cardinals,1,MLB-cincinnati-reds,Cincinnati Reds,2023,50.0,62,59,0.475
+MLB-st-louis-cardinals,2,MLB-pittsburgh-pirates,Pittsburgh Pirates,2018,56.7,82,97,0.426
+MLB-st-louis-cardinals,3,MLB-miami-marlins,Miami Marlins,2023,61.7,92,74,0.383
+MLB-tampa-bay-rays,1,MLB-milwaukee-brewers,Milwaukee Brewers,2018,86.7,27,28,0.549
+MLB-tampa-bay-rays,2,MLB-toronto-blue-jays,Toronto Blue Jays,2025,91.7,56,,0.488
+MLB-tampa-bay-rays,3,MLB-san-diego-padres,San Diego Padres,2024,88.3,25,,0.556
+MLB-texas-rangers,1,MLB-chicago-white-sox,Chicago White Sox,2022,51.7,93,99,0.377
+MLB-texas-rangers,2,MLB-seattle-mariners,Seattle Mariners,2018,63.3,83,64,0.42
+MLB-texas-rangers,3,MLB-new-york-yankees,New York Yankees,2016,55.0,23,7,0.562
+MLB-toronto-blue-jays,1,MLB-san-francisco-giants,San Francisco Giants,2023,43.3,53,69,0.494
+MLB-toronto-blue-jays,2,MLB-milwaukee-brewers,Milwaukee Brewers,2020,50.0,15,19,0.586
+MLB-toronto-blue-jays,3,MLB-st-louis-cardinals,St. Louis Cardinals,2024,51.7,59,,0.481
+MLB-minnesota-twins,1,MLB-chicago-cubs,Chicago Cubs,2022,38.3,44,33,0.512
+MLB-minnesota-twins,2,MLB-chicago-white-sox,Chicago White Sox,2016,40.0,85,89,0.414
+MLB-minnesota-twins,3,MLB-colorado-rockies,Colorado Rockies,2021,33.3,83,95,0.42
+MLB-philadelphia-phillies,1,MLB-detroit-tigers,Detroit Tigers,2016,66.7,90,98,0.395
+MLB-philadelphia-phillies,2,MLB-seattle-mariners,Seattle Mariners,2016,61.7,59,59,0.481
+MLB-philadelphia-phillies,3,MLB-san-diego-padres,San Diego Padres,2022,70.0,47,26,0.506
+MLB-atlanta-braves,1,MLB-chicago-cubs,Chicago Cubs,2018,83.3,41,46,0.519
+MLB-atlanta-braves,2,MLB-st-louis-cardinals,St. Louis Cardinals,2022,83.3,77,63,0.438
+MLB-atlanta-braves,3,MLB-new-york-yankees,New York Yankees,2020,70.0,21,19,0.568
+MLB-chicago-white-sox,1,MLB-cincinnati-reds,Cincinnati Reds,2025,58.3,67,,0.463
+MLB-chicago-white-sox,2,MLB-detroit-tigers,Detroit Tigers,2024,61.7,33,,0.537
+MLB-chicago-white-sox,3,MLB-tampa-bay-rays,Tampa Bay Rays,2022,61.7,9,35,0.611
+MLB-miami-marlins,1,MLB-minnesota-twins,Minnesota Twins,2024,46.7,79,,0.432
+MLB-miami-marlins,2,MLB-pittsburgh-pirates,Pittsburgh Pirates,2018,56.7,82,97,0.426
+MLB-miami-marlins,3,MLB-cincinnati-reds,Cincinnati Reds,2024,30.0,44,,0.512
+MLB-new-york-yankees,1,MLB-philadelphia-phillies,Philadelphia Phillies,2024,96.7,13,,0.593
+MLB-new-york-yankees,2,MLB-chicago-white-sox,Chicago White Sox,2021,83.3,50,96,0.5
+MLB-new-york-yankees,3,MLB-atlanta-braves,Atlanta Braves,2024,73.3,65,,0.469
+MLB-milwaukee-brewers,1,MLB-tampa-bay-rays,Tampa Bay Rays,2023,90.0,53,36,0.494
+MLB-milwaukee-brewers,2,MLB-houston-astros,Houston Astros,2021,88.3,3,11,0.654
+MLB-milwaukee-brewers,3,MLB-arizona-diamondbacks,Arizona Diamondbacks,2017,85.0,47,60,0.506
+NBA-atlanta-hawks,1,NBA-denver-nuggets,Denver Nuggets,2017-18,56.7,14,10,0.659
+NBA-atlanta-hawks,2,NBA-detroit-pistons,Detroit Pistons,2024-25,56.7,6,,0.732
+NBA-atlanta-hawks,3,NBA-cleveland-cavaliers,Cleveland Cavaliers,2021-22,55.0,21,8,0.622
+NBA-boston-celtics,1,NBA-utah-jazz,Utah Jazz,2020-21,100.0,26,58,0.598
+NBA-boston-celtics,2,NBA-san-antonio-spurs,San Antonio Spurs,2016-17,96.7,31,38,0.573
+NBA-boston-celtics,3,NBA-toronto-raptors,Toronto Raptors,2019-20,96.7,80,55,0.375
+NBA-cleveland-cavaliers,1,NBA-los-angeles-lakers,Los Angeles Lakers,2023-24,58.3,23,,0.61
+NBA-cleveland-cavaliers,2,NBA-chicago-bulls,Chicago Bulls,2022-23,38.3,57,69,0.476
+NBA-cleveland-cavaliers,3,NBA-brooklyn-nets,Brooklyn Nets,2019-20,56.7,13,23,0.667
+NBA-new-orleans-pelicans,1,NBA-washington-wizards,Washington Wizards,2019-20,26.7,57,69,0.472
+NBA-new-orleans-pelicans,2,NBA-sacramento-kings,Sacramento Kings,2021-22,23.3,28,35,0.585
+NBA-new-orleans-pelicans,3,NBA-philadelphia-sixers,Philadelphia 76ers,2024-25,16.7,37,,0.549
+NBA-chicago-bulls,1,NBA-washington-wizards,Washington Wizards,2021-22,33.3,69,97,0.427
+NBA-chicago-bulls,2,NBA-sacramento-kings,Sacramento Kings,2020-21,30.0,82,49,0.366
+NBA-chicago-bulls,3,NBA-indiana-pacers,Indiana Pacers,2022-23,25.0,31,60,0.573
+NBA-dallas-mavericks,1,NBA-memphis-grizzlies,Memphis Grizzlies,2020-21,53.3,11,35,0.683
+NBA-dallas-mavericks,2,NBA-charlotte-hornets,Charlotte Hornets,2021-22,48.3,88,98,0.329
+NBA-dallas-mavericks,3,NBA-boston-celtics,Boston Celtics,2020-21,50.0,21,4,0.622
+NBA-denver-nuggets,1,NBA-milwaukee-bucks,Milwaukee Bucks,2021-22,80.0,8,13,0.707
+NBA-denver-nuggets,2,NBA-philadelphia-sixers,Philadelphia 76ers,2021-22,80.0,14,47,0.659
+NBA-denver-nuggets,3,NBA-cleveland-cavaliers,Cleveland Cavaliers,2016-17,81.7,23,86,0.61
+NBA-golden-state-warriors,1,NBA-san-antonio-spurs,San Antonio Spurs,2019-20,40.0,61,85,0.458
+NBA-golden-state-warriors,2,NBA-chicago-bulls,Chicago Bulls,2023-24,36.7,57,,0.476
+NBA-golden-state-warriors,3,NBA-memphis-grizzlies,Memphis Grizzlies,2016-17,65.0,94,85,0.268
+NBA-houston-rockets,1,NBA-philadelphia-sixers,Philadelphia 76ers,2020-21,93.3,21,15,0.622
+NBA-houston-rockets,2,NBA-los-angeles-clippers,LA Clippers,2019-20,90.0,15,28,0.653
+NBA-houston-rockets,3,NBA-denver-nuggets,Denver Nuggets,2023-24,95.0,23,,0.61
+NBA-los-angeles-clippers,1,NBA-detroit-pistons,Detroit Pistons,2019-20,16.7,93,98,0.278
+NBA-los-angeles-clippers,2,NBA-dallas-mavericks,Dallas Mavericks,2017-18,11.7,74,43,0.402
+NBA-los-angeles-clippers,3,NBA-sacramento-kings,Sacramento Kings,2016-17,26.7,88,78,0.329
+NBA-los-angeles-lakers,1,NBA-portland-trail-blazers,Portland Trail Blazers,2018-19,85.0,57,63,0.473
+NBA-los-angeles-lakers,2,NBA-denver-nuggets,Denver Nuggets,2022-23,90.0,9,9,0.695
+NBA-los-angeles-lakers,3,NBA-new-york-knicks,New York Knicks,2024-25,86.7,16,,0.646
+NBA-miami-heat,1,NBA-brooklyn-nets,Brooklyn Nets,2021-22,55.0,37,76,0.549
+NBA-miami-heat,2,NBA-sacramento-kings,Sacramento Kings,2024-25,48.3,94,,0.268
+NBA-miami-heat,3,NBA-cleveland-cavaliers,Cleveland Cavaliers,2017-18,83.3,96,97,0.232
+NBA-milwaukee-bucks,1,NBA-chicago-bulls,Chicago Bulls,2018-19,13.3,86,69,0.338
+NBA-milwaukee-bucks,2,NBA-orlando-magic,Orlando Magic,2016-17,16.7,91,75,0.305
+NBA-milwaukee-bucks,3,NBA-utah-jazz,Utah Jazz,2024-25,3.3,94,,0.268
+NBA-minnesota-timberwolves,1,NBA-utah-jazz,Utah Jazz,2016-17,81.7,28,19,0.585
+NBA-minnesota-timberwolves,2,NBA-new-york-knicks,New York Knicks,2023-24,81.7,21,,0.622
+NBA-minnesota-timberwolves,3,NBA-memphis-grizzlies,Memphis Grizzlies,2022-23,85.0,88,79,0.329
+NBA-brooklyn-nets,1,NBA-washington-wizards,Washington Wizards,2019-20,26.7,57,69,0.472
+NBA-brooklyn-nets,2,NBA-portland-trail-blazers,Portland Trail Blazers,2022-23,16.7,95,80,0.256
+NBA-brooklyn-nets,3,NBA-utah-jazz,Utah Jazz,2023-24,26.7,98,,0.207
+NBA-new-york-knicks,1,NBA-philadelphia-sixers,Philadelphia 76ers,2023-24,58.3,92,,0.293
+NBA-new-york-knicks,2,NBA-phoenix-suns,Phoenix Suns,2023-24,73.3,66,,0.439
+NBA-new-york-knicks,3,NBA-portland-trail-blazers,Portland Trail Blazers,2020-21,73.3,88,93,0.329
+NBA-orlando-magic,1,NBA-indiana-pacers,Indiana Pacers,2020-21,45.0,91,71,0.305
+NBA-orlando-magic,2,NBA-miami-heat,Miami Heat,2024-25,36.7,43,,0.524
+NBA-orlando-magic,3,NBA-washington-wizards,Washington Wizards,2017-18,46.7,77,80,0.39
+NBA-indiana-pacers,1,NBA-washington-wizards,Washington Wizards,2018-19,20.0,85,77,0.347
+NBA-indiana-pacers,2,NBA-phoenix-suns,Phoenix Suns,2024-25,31.7,37,,0.549
+NBA-indiana-pacers,3,NBA-chicago-bulls,Chicago Bulls,2023-24,36.7,57,,0.476
+NBA-philadelphia-sixers,1,NBA-chicago-bulls,Chicago Bulls,2021-22,61.7,53,57,0.488
+NBA-philadelphia-sixers,2,NBA-los-angeles-lakers,Los Angeles Lakers,2023-24,58.3,23,,0.61
+NBA-philadelphia-sixers,3,NBA-sacramento-kings,Sacramento Kings,2024-25,48.3,94,,0.268
+NBA-phoenix-suns,1,NBA-miami-heat,Miami Heat,2020-21,60.0,16,24,0.646
+NBA-phoenix-suns,2,NBA-detroit-pistons,Detroit Pistons,2018-19,50.0,91,97,0.303
+NBA-phoenix-suns,3,NBA-los-angeles-clippers,LA Clippers,2017-18,43.3,28,11,0.585
+NBA-portland-trail-blazers,1,NBA-boston-celtics,Boston Celtics,2020-21,50.0,21,4,0.622
+NBA-portland-trail-blazers,2,NBA-toronto-raptors,Toronto Raptors,2022-23,45.0,91,78,0.305
+NBA-portland-trail-blazers,3,NBA-new-orleans-pelicans,New Orleans Pelicans,2022-23,51.7,26,83,0.598
+NBA-sacramento-kings,1,NBA-cleveland-cavaliers,Cleveland Cavaliers,2018-19,8.3,92,86,0.292
+NBA-sacramento-kings,2,NBA-washington-wizards,Washington Wizards,2023-24,6.7,97,,0.22
+NBA-sacramento-kings,3,NBA-new-york-knicks,New York Knicks,2018-19,3.3,89,68,0.318
+NBA-san-antonio-spurs,1,NBA-oklahoma-city-thunder,Oklahoma City Thunder,2024-25,100.0,3,,0.78
+NBA-san-antonio-spurs,2,NBA-milwaukee-bucks,Milwaukee Bucks,2018-19,100.0,4,6,0.767
+NBA-san-antonio-spurs,3,NBA-cleveland-cavaliers,Cleveland Cavaliers,2022-23,85.0,28,7,0.585
+NBA-oklahoma-city-thunder,1,NBA-toronto-raptors,Toronto Raptors,2016-17,81.7,7,3,0.72
+NBA-oklahoma-city-thunder,2,NBA-cleveland-cavaliers,Cleveland Cavaliers,2022-23,85.0,28,7,0.585
+NBA-oklahoma-city-thunder,3,NBA-philadelphia-sixers,Philadelphia 76ers,2020-21,93.3,21,15,0.622
+NBA-toronto-raptors,1,NBA-chicago-bulls,Chicago Bulls,2016-17,50.0,88,95,0.329
+NBA-toronto-raptors,2,NBA-miami-heat,Miami Heat,2016-17,50.0,40,37,0.537
+NBA-toronto-raptors,3,NBA-charlotte-hornets,Charlotte Hornets,2017-18,36.7,57,73,0.476
+NBA-utah-jazz,1,NBA-new-york-knicks,New York Knicks,2019-20,20.0,32,39,0.569
+NBA-utah-jazz,2,NBA-phoenix-suns,Phoenix Suns,2016-17,6.7,95,94,0.256
+NBA-utah-jazz,3,NBA-san-antonio-spurs,San Antonio Spurs,2023-24,16.7,72,,0.415
+NBA-memphis-grizzlies,1,NBA-detroit-pistons,Detroit Pistons,2024-25,56.7,6,,0.732
+NBA-memphis-grizzlies,2,NBA-cleveland-cavaliers,Cleveland Cavaliers,2021-22,55.0,21,8,0.622
+NBA-memphis-grizzlies,3,NBA-orlando-magic,Orlando Magic,2023-24,58.3,50,,0.5
+NBA-washington-wizards,1,NBA-charlotte-hornets,Charlotte Hornets,2024-25,10.0,40,,0.537
+NBA-washington-wizards,2,NBA-detroit-pistons,Detroit Pistons,2021-22,10.0,98,96,0.207
+NBA-washington-wizards,3,NBA-phoenix-suns,Phoenix Suns,2016-17,6.7,95,94,0.256
+NBA-detroit-pistons,1,NBA-memphis-grizzlies,Memphis Grizzlies,2022-23,85.0,88,79,0.329
+NBA-detroit-pistons,2,NBA-utah-jazz,Utah Jazz,2017-18,71.7,23,10,0.61
+NBA-detroit-pistons,3,NBA-dallas-mavericks,Dallas Mavericks,2019-20,60.0,29,30,0.583
+NBA-charlotte-hornets,1,NBA-new-york-knicks,New York Knicks,2021-22,40.0,31,19,0.573
+NBA-charlotte-hornets,2,NBA-orlando-magic,Orlando Magic,2024-25,53.3,37,,0.549
+NBA-charlotte-hornets,3,NBA-sacramento-kings,Sacramento Kings,2018-19,43.3,68,79,0.431
+NFL-arizona-cardinals,1,NFL-houston-texans,Houston Texans,2022,6.2,32,18,0.588
+NFL-arizona-cardinals,2,NFL-san-francisco-49ers,San Francisco 49ers,2016,6.2,74,56,0.375
+NFL-arizona-cardinals,3,NFL-washington-commanders,Washington Commanders,2023,9.4,14,,0.706
+NFL-atlanta-falcons,1,NFL-philadelphia-eagles,Philadelphia Eagles,2020,17.2,44,12,0.529
+NFL-atlanta-falcons,2,NFL-denver-broncos,Denver Broncos,2017,20.3,74,81,0.375
+NFL-atlanta-falcons,3,NFL-new-york-jets,New York Jets,2017,20.3,91,95,0.25
+NFL-baltimore-ravens,1,NFL-minnesota-vikings,Minnesota Vikings,2023,29.7,4,,0.824
+NFL-baltimore-ravens,2,NFL-green-bay-packers,Green Bay Packers,2018,37.5,5,2,0.812
+NFL-baltimore-ravens,3,NFL-atlanta-falcons,Atlanta Falcons,2019,42.2,91,84,0.25
+NFL-buffalo-bills,1,NFL-green-bay-packers,Green Bay Packers,2020,95.3,8,27,0.765
+NFL-buffalo-bills,2,NFL-kansas-city-chiefs,Kansas City Chiefs,2021,89.1,4,2,0.824
+NFL-buffalo-bills,3,NFL-baltimore-ravens,Baltimore Ravens,2024,82.8,56,,0.471
+NFL-carolina-panthers,1,NFL-tennessee-titans,Tennessee Titans,2018,60.9,37,14,0.562
+NFL-carolina-panthers,2,NFL-tampa-bay-buccaneers,Tampa Bay Buccaneers,2023,53.1,32,,0.588
+NFL-carolina-panthers,3,NFL-seattle-seahawks,Seattle Seahawks,2022,62.5,44,15,0.529
+NFL-chicago-bears,1,NFL-green-bay-packers,Green Bay Packers,2019,93.8,5,10,0.812
+NFL-chicago-bears,2,NFL-seattle-seahawks,Seattle Seahawks,2018,73.4,16,21,0.688
+NFL-chicago-bears,3,NFL-tennessee-titans,Tennessee Titans,2020,75.0,14,53,0.706
+NFL-cincinnati-bengals,1,NFL-washington-commanders,Washington Commanders,2016,53.1,63,85,0.438
+NFL-cincinnati-bengals,2,NFL-atlanta-falcons,Atlanta Falcons,2017,75.0,63,81,0.438
+NFL-cincinnati-bengals,3,NFL-los-angeles-chargers,Los Angeles Chargers,2021,53.1,32,47,0.588
+NFL-cleveland-browns,1,NFL-carolina-panthers,Carolina Panthers,2022,32.8,98,93,0.118
+NFL-cleveland-browns,2,NFL-denver-broncos,Denver Broncos,2019,42.2,84,87,0.312
+NFL-cleveland-browns,3,NFL-houston-texans,Houston Texans,2016,62.5,91,44,0.25
+NFL-dallas-cowboys,1,NFL-washington-commanders,Washington Commanders,2017,40.6,63,85,0.438
+NFL-dallas-cowboys,2,NFL-pittsburgh-steelers,Pittsburgh Steelers,2019,56.2,9,21,0.75
+NFL-dallas-cowboys,3,NFL-minnesota-vikings,Minnesota Vikings,2020,45.3,56,37,0.471
+NFL-denver-broncos,1,NFL-tennessee-titans,Tennessee Titans,2021,89.1,68,91,0.412
+NFL-denver-broncos,2,NFL-arizona-cardinals,Arizona Cardinals,2021,79.7,92,91,0.235
+NFL-denver-broncos,3,NFL-san-francisco-49ers,San Francisco 49ers,2021,70.3,8,22,0.765
+NFL-detroit-lions,1,NFL-pittsburgh-steelers,Pittsburgh Steelers,2017,95.3,31,21,0.594
+NFL-detroit-lions,2,NFL-los-angeles-chargers,Los Angeles Chargers,2018,90.6,84,70,0.312
+NFL-detroit-lions,3,NFL-kansas-city-chiefs,Kansas City Chiefs,2017,75.0,9,2,0.75
+NFL-green-bay-packers,1,NFL-cincinnati-bengals,Cincinnati Bengals,2024,53.1,78,,0.353
+NFL-green-bay-packers,2,NFL-detroit-lions,Detroit Lions,2017,59.4,74,92,0.375
+NFL-green-bay-packers,3,NFL-los-angeles-rams,Los Angeles Rams,2019,65.6,26,38,0.625
+NFL-houston-texans,1,NFL-arizona-cardinals,Arizona Cardinals,2016,40.6,50,86,0.5
+NFL-houston-texans,2,NFL-seattle-seahawks,Seattle Seahawks,2017,59.4,26,9,0.625
+NFL-houston-texans,3,NFL-detroit-lions,Detroit Lions,2017,59.4,74,92,0.375
+NFL-indianapolis-colts,1,NFL-carolina-panthers,Carolina Panthers,2020,25.0,86,94,0.294
+NFL-indianapolis-colts,2,NFL-chicago-bears,Chicago Bears,2024,26.6,22,,0.647
+NFL-indianapolis-colts,3,NFL-detroit-lions,Detroit Lions,2018,29.7,93,96,0.219
+NFL-jacksonville-jaguars,1,NFL-philadelphia-eagles,Philadelphia Eagles,2017,95.3,37,59,0.562
+NFL-jacksonville-jaguars,2,NFL-buffalo-bills,Buffalo Bills,2020,95.3,22,8,0.647
+NFL-jacksonville-jaguars,3,NFL-los-angeles-rams,Los Angeles Rams,2018,98.4,37,18,0.562
+NFL-kansas-city-chiefs,1,NFL-dallas-cowboys,Dallas Cowboys,2019,56.2,74,25,0.375
+NFL-kansas-city-chiefs,2,NFL-seattle-seahawks,Seattle Seahawks,2018,73.4,16,21,0.688
+NFL-kansas-city-chiefs,3,NFL-los-angeles-chargers,Los Angeles Chargers,2017,59.4,9,50,0.75
+NFL-los-angeles-rams,1,NFL-pittsburgh-steelers,Pittsburgh Steelers,2016,84.4,5,17,0.812
+NFL-los-angeles-rams,2,NFL-indianapolis-colts,Indianapolis Colts,2020,75.0,44,66,0.529
+NFL-los-angeles-rams,3,NFL-baltimore-ravens,Baltimore Ravens,2017,59.4,26,5,0.625
+NFL-los-angeles-chargers,1,NFL-tennessee-titans,Tennessee Titans,2023,20.3,96,,0.176
+NFL-los-angeles-chargers,2,NFL-detroit-lions,Detroit Lions,2019,9.4,84,86,0.312
+NFL-los-angeles-chargers,3,NFL-cincinnati-bengals,Cincinnati Bengals,2018,29.7,98,88,0.125
+NFL-raiders,1,NFL-cincinnati-bengals,Cincinnati Bengals,2020,17.2,32,19,0.588
+NFL-raiders,2,NFL-new-york-jets,New York Jets,2018,9.4,63,95,0.438
+NFL-raiders,3,NFL-denver-broncos,Denver Broncos,2020,25.0,68,78,0.412
+NFL-miami-dolphins,1,NFL-detroit-lions,Detroit Lions,2021,6.2,44,7,0.529
+NFL-miami-dolphins,2,NFL-new-york-giants,New York Giants,2023,20.3,96,,0.176
+NFL-miami-dolphins,3,NFL-arizona-cardinals,Arizona Cardinals,2023,9.4,56,,0.471
+NFL-minnesota-vikings,1,NFL-philadelphia-eagles,Philadelphia Eagles,2019,65.6,87,38,0.281
+NFL-minnesota-vikings,2,NFL-san-francisco-49ers,San Francisco 49ers,2021,70.3,8,22,0.765
+NFL-minnesota-vikings,3,NFL-carolina-panthers,Carolina Panthers,2017,84.4,63,85,0.438
+NFL-new-england-patriots,1,NFL-tennessee-titans,Tennessee Titans,2020,75.0,14,53,0.706
+NFL-new-england-patriots,2,NFL-los-angeles-rams,Los Angeles Rams,2019,65.6,26,38,0.625
+NFL-new-england-patriots,3,NFL-raiders,Las Vegas Raiders,2016,92.2,74,85,0.375
+NFL-new-orleans-saints,1,NFL-tennessee-titans,Tennessee Titans,2023,20.3,96,,0.176
+NFL-new-orleans-saints,2,NFL-atlanta-falcons,Atlanta Falcons,2023,29.7,56,,0.471
+NFL-new-orleans-saints,3,NFL-tampa-bay-buccaneers,Tampa Bay Buccaneers,2017,20.3,84,56,0.312
+NFL-new-york-giants,1,NFL-los-angeles-chargers,Los Angeles Chargers,2020,45.3,44,58,0.529
+NFL-new-york-giants,2,NFL-new-york-jets,New York Jets,2022,32.8,68,93,0.412
+NFL-new-york-giants,3,NFL-seattle-seahawks,Seattle Seahawks,2023,53.1,32,,0.588
+NFL-new-york-jets,1,NFL-tampa-bay-buccaneers,Tampa Bay Buccaneers,2017,20.3,84,56,0.312
+NFL-new-york-jets,2,NFL-carolina-panthers,Carolina Panthers,2020,25.0,86,94,0.294
+NFL-new-york-jets,3,NFL-san-francisco-49ers,San Francisco 49ers,2017,31.2,91,56,0.25
+NFL-philadelphia-eagles,1,NFL-cincinnati-bengals,Cincinnati Bengals,2017,40.6,74,95,0.375
+NFL-philadelphia-eagles,2,NFL-indianapolis-colts,Indianapolis Colts,2024,45.3,56,,0.471
+NFL-philadelphia-eagles,3,NFL-chicago-bears,Chicago Bears,2024,26.6,22,,0.647
+NFL-pittsburgh-steelers,1,NFL-los-angeles-rams,Los Angeles Rams,2023,68.8,32,,0.588
+NFL-pittsburgh-steelers,2,NFL-green-bay-packers,Green Bay Packers,2022,46.9,44,29,0.529
+NFL-pittsburgh-steelers,3,NFL-indianapolis-colts,Indianapolis Colts,2016,46.9,91,67,0.25
+NFL-seattle-seahawks,1,NFL-minnesota-vikings,Minnesota Vikings,2017,95.3,43,41,0.531
+NFL-seattle-seahawks,2,NFL-buffalo-bills,Buffalo Bills,2020,95.3,22,8,0.647
+NFL-seattle-seahawks,3,NFL-philadelphia-eagles,Philadelphia Eagles,2017,95.3,37,59,0.562
+NFL-san-francisco-49ers,1,NFL-pittsburgh-steelers,Pittsburgh Steelers,2020,87.5,38,34,0.559
+NFL-san-francisco-49ers,2,NFL-miami-dolphins,Miami Dolphins,2023,81.2,56,,0.471
+NFL-san-francisco-49ers,3,NFL-tampa-bay-buccaneers,Tampa Bay Buccaneers,2020,75.0,8,27,0.765
+NFL-tampa-bay-buccaneers,1,NFL-raiders,Las Vegas Raiders,2023,39.1,92,,0.235
+NFL-tampa-bay-buccaneers,2,NFL-denver-broncos,Denver Broncos,2021,29.7,86,63,0.294
+NFL-tampa-bay-buccaneers,3,NFL-seattle-seahawks,Seattle Seahawks,2022,62.5,44,15,0.529
+NFL-tennessee-titans,1,NFL-chicago-bears,Chicago Bears,2016,10.9,84,44,0.312
+NFL-tennessee-titans,2,NFL-detroit-lions,Detroit Lions,2021,6.2,44,7,0.529
+NFL-tennessee-titans,3,NFL-arizona-cardinals,Arizona Cardinals,2023,9.4,56,,0.471
+NFL-washington-commanders,1,NFL-raiders,Las Vegas Raiders,2020,56.2,32,58,0.588
+NFL-washington-commanders,2,NFL-denver-broncos,Denver Broncos,2023,39.1,32,,0.588
+NFL-washington-commanders,3,NFL-carolina-panthers,Carolina Panthers,2016,25.0,16,56,0.688
+NHL-new-jersey-devils,1,NHL-winnipeg-jets,Winnipeg Jets,2022-23,64.1,10,19,0.634
+NHL-new-jersey-devils,2,NHL-vegas-golden-knights,Vegas Golden Knights,2019-20,74.2,2,10,0.714
+NHL-new-jersey-devils,3,NHL-st-louis-blues,St. Louis Blues,2018-19,64.5,19,27,0.592
+NHL-new-york-islanders,1,NHL-st-louis-blues,St. Louis Blues,2023-24,56.2,36,,0.537
+NHL-new-york-islanders,2,NHL-nashville-predators,Nashville Predators,2019-20,41.9,31,34,0.554
+NHL-new-york-islanders,3,NHL-calgary-flames,Calgary Flames,2020-21,48.4,15,45,0.61
+NHL-new-york-rangers,1,NHL-philadelphia-flyers,Philadelphia Flyers,2016-17,35.0,45,42,0.512
+NHL-new-york-rangers,2,NHL-calgary-flames,Calgary Flames,2023-24,32.8,50,,0.5
+NHL-new-york-rangers,3,NHL-vancouver-canucks,Vancouver Canucks,2024-25,35.9,97,,0.305
+NHL-philadelphia-flyers,1,NHL-utah-mammoth,Utah Mammoth,2018-19,48.4,61,86,0.471
+NHL-philadelphia-flyers,2,NHL-seattle-kraken,Seattle Kraken,2024-25,25.0,79,,0.415
+NHL-philadelphia-flyers,3,NHL-columbus-blue-jackets,Columbus Blue Jackets,2019-20,33.9,96,94,0.321
+NHL-pittsburgh-penguins,1,NHL-washington-capitals,Washington Capitals,2022-23,26.6,55,31,0.488
+NHL-pittsburgh-penguins,2,NHL-calgary-flames,Calgary Flames,2023-24,32.8,50,,0.5
+NHL-pittsburgh-penguins,3,NHL-montreal-canadiens,Montréal Canadiens,2019-20,25.8,75,94,0.429
+NHL-boston-bruins,1,NHL-los-angeles-kings,Los Angeles Kings,2022-23,75.0,36,43,0.537
+NHL-boston-bruins,2,NHL-st-louis-blues,St. Louis Blues,2016-17,70.0,36,26,0.537
+NHL-boston-bruins,3,NHL-vancouver-canucks,Vancouver Canucks,2019-20,64.5,80,69,0.411
+NHL-buffalo-sabres,1,NHL-carolina-hurricanes,Carolina Hurricanes,2018-19,71.0,29,10,0.559
+NHL-buffalo-sabres,2,NHL-winnipeg-jets,Winnipeg Jets,2018-19,80.6,42,45,0.521
+NHL-buffalo-sabres,3,NHL-columbus-blue-jackets,Columbus Blue Jackets,2018-19,80.6,61,82,0.471
+NHL-montreal-canadiens,1,NHL-tampa-bay-lightning,Tampa Bay Lightning,2016-17,53.3,7,3,0.659
+NHL-montreal-canadiens,2,NHL-winnipeg-jets,Winnipeg Jets,2019-20,59.7,37,40,0.536
+NHL-montreal-canadiens,3,NHL-new-york-rangers,New York Rangers,2019-20,67.7,57,25,0.482
+NHL-ottawa-senators,1,NHL-new-york-rangers,New York Rangers,2016-17,83.3,79,73,0.415
+NHL-ottawa-senators,2,NHL-carolina-hurricanes,Carolina Hurricanes,2019-20,77.4,9,6,0.643
+NHL-ottawa-senators,3,NHL-st-louis-blues,St. Louis Blues,2018-19,64.5,19,27,0.592
+NHL-toronto-maple-leafs,1,NHL-san-jose-sharks,San Jose Sharks,2019-20,17.7,88,95,0.375
+NHL-toronto-maple-leafs,2,NHL-pittsburgh-penguins,Pittsburgh Penguins,2024-25,18.8,50,,0.5
+NHL-toronto-maple-leafs,3,NHL-dallas-stars,Dallas Stars,2016-17,23.3,45,40,0.512
+NHL-carolina-hurricanes,1,NHL-boston-bruins,Boston Bruins,2022-23,100.0,24,46,0.573
+NHL-carolina-hurricanes,2,NHL-winnipeg-jets,Winnipeg Jets,2024-25,100.0,76,,0.427
+NHL-carolina-hurricanes,3,NHL-washington-capitals,Washington Capitals,2016-17,100.0,18,16,0.598
+NHL-florida-panthers,1,NHL-dallas-stars,Dallas Stars,2018-19,53.2,37,49,0.536
+NHL-florida-panthers,2,NHL-ottawa-senators,Ottawa Senators,2016-17,58.3,93,95,0.341
+NHL-florida-panthers,3,NHL-vegas-golden-knights,Vegas Golden Knights,2019-20,74.2,2,10,0.714
+NHL-tampa-bay-lightning,1,NHL-minnesota-wild,Minnesota Wild,2017-18,69.4,68,38,0.451
+NHL-tampa-bay-lightning,2,NHL-san-jose-sharks,San Jose Sharks,2017-18,69.4,28,71,0.561
+NHL-tampa-bay-lightning,3,NHL-vegas-golden-knights,Vegas Golden Knights,2019-20,74.2,2,10,0.714
+NHL-washington-capitals,1,NHL-anaheim-ducks,Anaheim Ducks,2016-17,70.0,36,68,0.537
+NHL-washington-capitals,2,NHL-st-louis-blues,St. Louis Blues,2018-19,64.5,19,27,0.592
+NHL-washington-capitals,3,NHL-montreal-canadiens,Montréal Canadiens,2016-17,78.3,92,73,0.354
+NHL-chicago-blackhawks,1,NHL-anaheim-ducks,Anaheim Ducks,2023-24,10.9,76,,0.427
+NHL-chicago-blackhawks,2,NHL-buffalo-sabres,Buffalo Sabres,2020-21,3.2,85,67,0.39
+NHL-chicago-blackhawks,3,NHL-columbus-blue-jackets,Columbus Blue Jackets,2022-23,9.4,95,76,0.329
+NHL-detroit-red-wings,1,NHL-ottawa-senators,Ottawa Senators,2023-24,25.0,32,,0.549
+NHL-detroit-red-wings,2,NHL-philadelphia-flyers,Philadelphia Flyers,2016-17,35.0,45,42,0.512
+NHL-detroit-red-wings,3,NHL-chicago-blackhawks,Chicago Blackhawks,2020-21,38.7,93,98,0.341
+NHL-nashville-predators,1,NHL-st-louis-blues,St. Louis Blues,2020-21,53.2,18,40,0.598
+NHL-nashville-predators,2,NHL-dallas-stars,Dallas Stars,2018-19,53.2,37,49,0.536
+NHL-nashville-predators,3,NHL-ottawa-senators,Ottawa Senators,2016-17,58.3,93,95,0.341
+NHL-st-louis-blues,1,NHL-utah-mammoth,Utah Mammoth,2024-25,35.9,41,,0.524
+NHL-st-louis-blues,2,NHL-philadelphia-flyers,Philadelphia Flyers,2016-17,35.0,45,42,0.512
+NHL-st-louis-blues,3,NHL-columbus-blue-jackets,Columbus Blue Jackets,2019-20,33.9,96,94,0.321
+NHL-calgary-flames,1,NHL-montreal-canadiens,Montréal Canadiens,2022-23,20.3,90,59,0.366
+NHL-calgary-flames,2,NHL-utah-mammoth,Utah Mammoth,2022-23,15.6,72,60,0.439
+NHL-calgary-flames,3,NHL-new-jersey-devils,New Jersey Devils,2019-20,9.7,94,76,0.339
+NHL-colorado-avalanche,1,NHL-winnipeg-jets,Winnipeg Jets,2024-25,100.0,76,,0.427
+NHL-colorado-avalanche,2,NHL-washington-capitals,Washington Capitals,2016-17,100.0,18,16,0.598
+NHL-colorado-avalanche,3,NHL-boston-bruins,Boston Bruins,2019-20,100.0,20,3,0.589
+NHL-edmonton-oilers,1,NHL-colorado-avalanche,Colorado Avalanche,2024-25,84.4,5,,0.671
+NHL-edmonton-oilers,2,NHL-toronto-maple-leafs,Toronto Maple Leafs,2021-22,92.2,15,14,0.61
+NHL-edmonton-oilers,3,NHL-pittsburgh-penguins,Pittsburgh Penguins,2016-17,93.3,24,25,0.573
+NHL-vancouver-canucks,1,NHL-chicago-blackhawks,Chicago Blackhawks,2023-24,6.2,97,,0.305
+NHL-vancouver-canucks,2,NHL-colorado-avalanche,Colorado Avalanche,2016-17,3.3,41,38,0.524
+NHL-vancouver-canucks,3,NHL-san-jose-sharks,San Jose Sharks,2024-25,3.1,59,,0.476
+NHL-anaheim-ducks,1,NHL-ottawa-senators,Ottawa Senators,2022-23,40.6,68,45,0.451
+NHL-anaheim-ducks,2,NHL-buffalo-sabres,Buffalo Sabres,2022-23,51.6,59,46,0.476
+NHL-anaheim-ducks,3,NHL-vancouver-canucks,Vancouver Canucks,2022-23,35.9,15,67,0.61
+NHL-dallas-stars,1,NHL-colorado-avalanche,Colorado Avalanche,2022-23,89.1,15,9,0.61
+NHL-dallas-stars,2,NHL-florida-panthers,Florida Panthers,2024-25,71.9,55,,0.488
+NHL-dallas-stars,3,NHL-boston-bruins,Boston Bruins,2023-24,73.4,82,,0.402
+NHL-los-angeles-kings,1,NHL-montreal-canadiens,Montréal Canadiens,2020-21,38.7,99,96,0.268
+NHL-los-angeles-kings,2,NHL-new-york-islanders,New York Islanders,2021-22,39.1,45,62,0.512
+NHL-los-angeles-kings,3,NHL-washington-capitals,Washington Capitals,2022-23,26.6,55,31,0.488
+NHL-san-jose-sharks,1,NHL-edmonton-oilers,Edmonton Oilers,2018-19,25.8,42,19,0.521
+NHL-san-jose-sharks,2,NHL-vancouver-canucks,Vancouver Canucks,2020-21,29.0,55,41,0.488
+NHL-san-jose-sharks,3,NHL-buffalo-sabres,Buffalo Sabres,2016-17,18.3,97,90,0.305
+NHL-columbus-blue-jackets,1,NHL-utah-mammoth,Utah Mammoth,2020-21,38.7,97,93,0.305
+NHL-columbus-blue-jackets,2,NHL-vancouver-canucks,Vancouver Canucks,2024-25,35.9,97,,0.305
+NHL-columbus-blue-jackets,3,NHL-philadelphia-flyers,Philadelphia Flyers,2016-17,35.0,45,42,0.512
+NHL-minnesota-wild,1,NHL-colorado-avalanche,Colorado Avalanche,2022-23,89.1,15,9,0.61
+NHL-minnesota-wild,2,NHL-toronto-maple-leafs,Toronto Maple Leafs,2022-23,82.8,28,38,0.561
+NHL-minnesota-wild,3,NHL-dallas-stars,Dallas Stars,2024-25,89.1,15,,0.61
+NHL-winnipeg-jets,1,NHL-chicago-blackhawks,Chicago Blackhawks,2018-19,33.9,66,84,0.457
+NHL-winnipeg-jets,2,NHL-philadelphia-flyers,Philadelphia Flyers,2016-17,35.0,45,42,0.512
+NHL-winnipeg-jets,3,NHL-florida-panthers,Florida Panthers,2018-19,33.9,47,9,0.507
+NHL-vegas-golden-knights,1,NHL-new-jersey-devils,New Jersey Devils,2024-25,56.2,45,,0.512
+NHL-vegas-golden-knights,2,NHL-dallas-stars,Dallas Stars,2017-18,43.5,41,54,0.524
+NHL-vegas-golden-knights,3,NHL-nashville-predators,Nashville Predators,2016-17,48.3,8,21,0.646
+NHL-seattle-kraken,1,NHL-los-angeles-kings,Los Angeles Kings,2020-21,21.0,36,30,0.537
+NHL-seattle-kraken,2,NHL-detroit-red-wings,Detroit Red Wings,2016-17,18.3,90,97,0.366
+NHL-seattle-kraken,3,NHL-anaheim-ducks,Anaheim Ducks,2021-22,21.9,98,95,0.28
+NHL-utah-mammoth,1,NHL-st-louis-blues,St. Louis Blues,2017-18,56.5,32,33,0.549
+NHL-utah-mammoth,2,NHL-florida-panthers,Florida Panthers,2017-18,56.5,72,35,0.439
+NHL-utah-mammoth,3,NHL-calgary-flames,Calgary Flames,2016-17,63.3,68,39,0.451
+WNBA-NYL,1,WNBA-SEA,Seattle Storm,2021,75.0,27,49,0.611
+WNBA-NYL,2,WNBA-LAS,Los Angeles Sparks,2019,83.3,16,57,0.682
+WNBA-NYL,3,WNBA-MIN,Minnesota Lynx,2021,83.3,73,40,0.389
+WNBA-PHO,1,WNBA-ATL,Atlanta Dream,2017,29.2,17,73,0.676
+WNBA-PHO,2,WNBA-DAL,Dallas Wings,2025,11.5,27,,0.614
+WNBA-PHO,3,WNBA-CHI,Chicago Sky,2021,58.3,12,50,0.722
+WNBA-LVA,1,WNBA-PHO,Phoenix Mercury,2021,66.7,67,81,0.417
+WNBA-LVA,2,WNBA-LAS,Los Angeles Sparks,2016,91.7,8,14,0.765
+WNBA-LVA,3,WNBA-NYL,New York Liberty,2023,91.7,5,12,0.8
+WNBA-LAS,1,WNBA-ATL,Atlanta Dream,2017,29.2,17,73,0.676
+WNBA-LAS,2,WNBA-DAL,Dallas Wings,2025,11.5,27,,0.614
+WNBA-LAS,3,WNBA-IND,Indiana Fever,2024,58.3,40,,0.545
+WNBA-DAL,1,WNBA-MIN,Minnesota Lynx,2021,83.3,73,40,0.389
+WNBA-DAL,2,WNBA-LAS,Los Angeles Sparks,2019,83.3,16,57,0.682
+WNBA-DAL,3,WNBA-CON,Connecticut Sun,2017,75.0,26,28,0.618
+WNBA-WAS,1,WNBA-ATL,Atlanta Dream,2023,58.3,75,29,0.375
+WNBA-WAS,2,WNBA-DAL,Dallas Wings,2022,58.3,39,87,0.55
+WNBA-WAS,3,WNBA-MIN,Minnesota Lynx,2020,75.0,16,45,0.688
+WNBA-CON,1,WNBA-IND,Indiana Fever,2017,16.7,96,94,0.176
+WNBA-CON,2,WNBA-LVA,Las Vegas Aces,2017,8.3,68,21,0.412
+WNBA-CON,3,WNBA-NYL,New York Liberty,2020,8.3,75,39,0.375
+WNBA-MIN,1,WNBA-NYL,New York Liberty,2025,73.1,31,,0.591
+WNBA-MIN,2,WNBA-SEA,Seattle Storm,2021,75.0,27,49,0.611
+WNBA-MIN,3,WNBA-CON,Connecticut Sun,2021,100.0,15,10,0.694
+WNBA-IND,1,WNBA-LVA,Las Vegas Aces,2019,75.0,4,3,0.818
+WNBA-IND,2,WNBA-CON,Connecticut Sun,2021,100.0,15,10,0.694
+WNBA-IND,3,WNBA-NYL,New York Liberty,2025,73.1,31,,0.591
+WNBA-POR,1,WNBA-ATL,Atlanta Dream,2020,25.0,91,81,0.25
+WNBA-POR,2,WNBA-NYL,New York Liberty,2021,33.3,62,11,0.444
+WNBA-POR,3,WNBA-DAL,Dallas Wings,2019,20.8,77,68,0.364
+WNBA-SEA,1,WNBA-DAL,Dallas Wings,2019,20.8,77,68,0.364
+WNBA-SEA,2,WNBA-CHI,Chicago Sky,2024,25.0,93,,0.227
+WNBA-SEA,3,WNBA-WAS,Washington Mystics,2025,30.8,23,,0.636
+WNBA-CHI,1,WNBA-IND,Indiana Fever,2019,33.3,89,98,0.273
+WNBA-CHI,2,WNBA-MIN,Minnesota Lynx,2023,58.3,9,4,0.75
+WNBA-CHI,3,WNBA-LAS,Los Angeles Sparks,2024,8.3,55,,0.477
+WNBA-ATL,1,WNBA-CON,Connecticut Sun,2022,83.3,17,39,0.675
+WNBA-ATL,2,WNBA-SEA,Seattle Storm,2020,95.8,20,46,0.656
+WNBA-ATL,3,WNBA-MIN,Minnesota Lynx,2021,83.3,73,40,0.389
+WNBA-GSV,1,WNBA-CON,Connecticut Sun,2018,75.0,17,15,0.676
+WNBA-GSV,2,WNBA-SEA,Seattle Storm,2022,70.8,89,57,0.275
+WNBA-GSV,3,WNBA-WAS,Washington Mystics,2022,70.8,55,76,0.475
+WNBA-TOR,1,WNBA-LVA,Las Vegas Aces,2016,8.3,92,71,0.235
+WNBA-TOR,2,WNBA-NYL,New York Liberty,2018,16.7,87,96,0.294
+WNBA-TOR,3,WNBA-ATL,Atlanta Dream,2020,25.0,91,81,0.25

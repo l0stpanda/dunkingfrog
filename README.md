@@ -74,12 +74,12 @@ models live elsewhere:
 
 | Project | Data, notebooks and models | What the site reads |
 | --- | --- | --- |
-| Doom Score | https://github.com/l0stpanda/doom-score (with Adam and Leo) | `public/doom-score/data/` |
-| Behind the Plate | https://github.com/l0stpanda/sports-analytics-portfolio, `projects/pitch_prediction` | `public/projects/behind-the-plate/model.json`, `src/projects/behind-the-plate/players.json` |
+| Doom Score | https://github.com/l0stpanda/sports-analytics-portfolio, `projects/doom_score` (first version with Adam and Leo) | `public/doom-score/data/` |
+| Behind the Plate | the same repo, `projects/pitch_prediction` | `public/projects/behind-the-plate/model.json`, `src/projects/behind-the-plate/players.json` |
 | Offensive Archetypes | the same repo, `projects/shot_archetypes` | `src/projects/offensive-archetypes/players.json` |
 | NBA Standings Pool | no model | Supabase and ESPN |
 
-To update Behind the Plate and Offensive Archetypes, run `sports refresh` in the portfolio repo. It
+To update Doom Score, Behind the Plate and Offensive Archetypes, run `sports refresh` in the portfolio repo. It
 collects new data, retrains, writes the files above and runs this site's checks. Then commit and push here.
 
 If the inputs in `projects/pitch_prediction/features.py` change, change `buildFeatureVector` in

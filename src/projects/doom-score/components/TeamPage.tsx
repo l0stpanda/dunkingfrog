@@ -59,9 +59,7 @@ function TeamColumn({ team, n, onRemove, onFocus, contributionLimit, magnified, 
   const range = model.range(team)
   const top = reasons(model, team)
   const similar = model.comparablesOf(team).slice(0, 3)
-  const sameSeasonComparables = ['NBA', 'NFL'].includes(team.league)
-  const followingSeasonComparables = ['MLB', 'NHL'].includes(team.league)
-  const comparisonStart = (season: string) => sameSeasonComparables ? season : followingSeasonComparables ? followingSeasonLabel(season) : null
+  const comparisonStart = followingSeasonLabel
   const comparisonWindow = (season: string) => {
     const start = comparisonStart(season)
     return model.horizon === '3yr' ? model.forecastWindow({...team, season:start}, '3yr') : start?.replace('-', '–')
@@ -160,15 +158,15 @@ function TeamColumn({ team, n, onRemove, onFocus, contributionLimit, magnified, 
                   <p className="muted">{copy.noSimilar}</p>
                 ) : (
                   <>
-                    <p className="muted">{model.horizon === '3yr' ? 'First-season win rate and observed three-season Doom Score. Outcome years are shown for each team.' : sameSeasonComparables ? copy.forecastSeasonSimilarCaption : followingSeasonComparables ? copy.followingSeasonSimilarCaption : copy.similarCaption}</p>
+                    <p className="muted">{model.horizon === '3yr' ? 'First-season win rate and observed three-season Doom Score. Outcome years are shown for each team.' : copy.followingSeasonSimilarCaption}</p>
                     <ul className="tp-similar">
                       {similar.map((c) => (
                         <li key={c.rank} className="sim-timeline">
                           <div className="sim-team"><strong>{c.team}</strong><span className="muted sim-profile-season">Similar team in {c.season.replace('-', '–')}</span></div>
                           <div className="sim-outcome">
                             <span className="sim-outcome-season">{comparisonWindow(c.season) ?? 'Forecast'} outcome:</span>
-                            <span className="sim-record" aria-label={(sameSeasonComparables ? copy.forecastSeasonRecordLabel : copy.nextRecordLabel)(c.nextWinPct)}>{c.nextWinPct === null ? 'Win rate unavailable' : copy.winRate(c.nextWinPct)}{model.horizon === '3yr' && <span> ({comparisonStart(c.season) ?? 'first season'} only)</span>}</span>
-                            <span className="sim-doom" aria-label={model.horizon === '3yr' ? `Observed three-season Doom Score ${c.actual ?? 'unavailable'}` : (sameSeasonComparables ? copy.forecastSeasonDoomLabel : copy.nextDoomLabel)(c.actual)}>{model.horizon === '3yr' ? 'Observed three-season Doom Score' : 'Observed Doom Score'} <strong>{c.actual ?? 'unavailable'}</strong></span>
+                            <span className="sim-record" aria-label={copy.nextRecordLabel(c.nextWinPct)}>{c.nextWinPct === null ? 'Win rate unavailable' : copy.winRate(c.nextWinPct)}{model.horizon === '3yr' && <span> ({comparisonStart(c.season) ?? 'first season'} only)</span>}</span>
+                            <span className="sim-doom" aria-label={model.horizon === '3yr' ? `Observed three-season Doom Score ${c.actual ?? 'unavailable'}` : copy.nextDoomLabel(c.actual)}>{model.horizon === '3yr' ? 'Observed three-season Doom Score' : 'Observed Doom Score'} <strong>{c.actual ?? 'unavailable'}</strong></span>
                           </div>
                         </li>
                       ))}
