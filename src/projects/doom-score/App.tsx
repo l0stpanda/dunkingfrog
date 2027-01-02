@@ -51,13 +51,20 @@ function Header({ home, expanded, onExpand }: { home: boolean; expanded?: boolea
   const { sel, dispatch } = useStore()
   const navigate = useNavigate()
   const ref = useRef<HTMLDivElement>(null)
-  // the stage fills the window under the header, whatever height the header wraps to (set before the first paint)
+  // the stage fits in the window with the header and what is above it, whatever height those wrap to (set before the first paint)
   useLayoutEffect(() => {
     const el = ref.current
     if (!el || typeof ResizeObserver === 'undefined') return
-    document.documentElement.style.setProperty('--header-h', `${el.offsetHeight}px`)
-    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--header-h', `${el.offsetHeight}px`))
+    const project = document.getElementById('project')
+    const measure = () => {
+      const { style } = document.documentElement
+      style.setProperty('--header-h', `${el.offsetHeight}px`)
+      if (project) style.setProperty('--above-h', `${Math.round(project.getBoundingClientRect().top + window.scrollY)}px`)
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
     ro.observe(el)
+    if (project?.previousElementSibling) ro.observe(project.previousElementSibling)
     return () => ro.disconnect()
   }, [])
   return (

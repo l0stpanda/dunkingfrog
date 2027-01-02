@@ -70,7 +70,7 @@
 }
 
 /* ---- the arena: header toggle, storylines row, stage, marks, card ---- */
-:root { --header-h: 57px; --row-h: 45px; }
+:root { --header-h: 57px; --row-h: 45px; --above-h: 220px; }
 @keyframes leaders-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes hint-in { from { opacity: 0; } }
 @keyframes dock-in { from { transform: translateY(100%); } }
@@ -266,8 +266,10 @@
   .forecast-context { color: var(--muted-ink); margin-top: 12px; font-size: 14px; }
   .score-help-link { font-size: 13px; color: var(--muted-ink); margin: 6px 0; }
 
-  .stage { position: relative; height: calc(100vh - var(--header-h) - var(--row-h)); height: calc(100dvh - var(--header-h) - var(--row-h));
-    min-height: 480px; overflow: hidden; background: var(--ground); }
+  /* The graph fits on the screen with the toolbar and the top of the page. On a short screen it stops shrinking at 400px,
+     and always fits with the toolbar alone. */
+  .stage { --room: calc(100dvh - var(--header-h) - var(--row-h) - 24px);
+    position: relative; height: max(min(400px, var(--room)), var(--room) - var(--above-h)); overflow: hidden; background: var(--ground); }
   .stage-layer { position: absolute; inset: 0; transition: opacity 150ms ease-out; will-change: opacity; }
   .layer-early, .layer-late { will-change: opacity; }
   .stage-layer > svg, .map-base, .map-base > svg, .map-heat { position: absolute; inset: 0; display: block; }
@@ -400,7 +402,6 @@
   /* long team names wrap: grow to fit them */
   @media (min-width: 1101px) { .dock { height: auto !important; min-height: 168px; } }
   @media (max-width: 1100px) {
-    .stage { min-height: 0; }
     .dock { flex-direction: column; gap: 12px; padding: 14px 16px max(12px, env(safe-area-inset-bottom)); border-radius: 0; }
     .dock-body { display: block; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; scrollbar-gutter: stable; }
     .dock-body:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
@@ -521,6 +522,7 @@
   .site-header .expand-chart { display: none; }
 
   @media (max-width: 950px) {
+    .stage { height: var(--room); } /* small screens: as tall as fits with the toolbar */
     .site-header .expand-chart { display: inline-flex; align-items: center; min-height: 36px; }
     .expanded-chart .site-header { gap: 4px 8px; padding-block: 6px; }
     .expanded-chart .site-header > :is(.search, .link, .view-toggle:not(.horizon-toggle)),

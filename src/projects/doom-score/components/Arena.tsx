@@ -48,7 +48,9 @@ export function Arena({ expandedChart = false }: { expandedChart?: boolean }) {
   const reduce = useReducedMotion()
   const visible = useVisibleTeams()
   const visibleIds = useMemo(() => new Set(visible.map((t) => t.id)), [visible])
-  const size = expandedChart ? (sel.leagues.size === 1 ? 30 : 20) : sel.leagues.size === 1 ? MARK.solo : MARK.chart
+  // smaller logos on a short stage, so they don't crowd
+  const fit = Math.min(1, Math.max(0.7, H / 600))
+  const size = expandedChart ? (sel.leagues.size === 1 ? 30 : 20) : Math.round((sel.leagues.size === 1 ? MARK.solo : MARK.chart) * fit)
   const panelHeight = previewHeight(W, H, previewExpanded)
   const chart = useMemo(() => chartLayout(model, visible, W, H, size), [model, visible, W, H, size])
   // the map camera: framed on the region picked, else the whole map
