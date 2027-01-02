@@ -11,6 +11,8 @@ export interface Project {
   app?: boolean // full width, with more pages of its own under that address
 }
 
+const portfolio = 'https://github.com/l0stpanda/sports-analytics-portfolio'
+
 export const projects: Project[] = [
   {
     slug: 'doom-score',
@@ -18,6 +20,7 @@ export const projects: Project[] = [
     league: 'American Sports Leagues',
     title: 'Doom Score',
     summary: 'How doomed is each team?',
+    repo: portfolio,
     page: lazy(() => import('./doom-score/Page.tsx')),
     app: true,
   },
@@ -27,7 +30,7 @@ export const projects: Project[] = [
     league: 'MLB',
     title: 'Behind the Plate',
     summary: "Predicting MLB pitchers' next pitches using machine learning.",
-    repo: 'https://github.com/l0stpanda/sports-analytics-portfolio/tree/main/projects/pitch_prediction',
+    repo: portfolio,
     page: lazy(() => import('./behind-the-plate/Page.tsx')),
   },
   {
@@ -36,7 +39,7 @@ export const projects: Project[] = [
     league: 'NBA',
     title: 'Offensive Archetypes',
     summary: "Discover NBA players' offensive archetypes.",
-    repo: 'https://github.com/l0stpanda/sports-analytics-portfolio/tree/main/projects/shot_archetypes',
+    repo: portfolio,
     page: lazy(() => import('./offensive-archetypes/Page.tsx')),
   },
   {

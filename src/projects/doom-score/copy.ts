@@ -112,5 +112,4 @@ export const copy = {
   doneComparing: 'Done',
   help: 'How it works',
   scoreMeaning: 'What does this score mean?',
-  backHome: '← Back to the teams',
 }

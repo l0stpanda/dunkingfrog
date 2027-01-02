@@ -40,7 +40,7 @@ function Verdict({ team }: { team: Team }) {
         <span className="band-word" style={{ color: `var(--band-${band.key}-ink)` }}>{band.label}</span>
       </div>
       <p className="forecast-context">{model.horizon === '1yr' ? 'One-season outlook' : 'Three-season outlook'}{model.forecastWindow(team) ? ` · ${model.forecastWindow(team)}` : ''}</p>
-      <p className="score-help-link"><Link to={`${BASE}/how-it-works#doom-score`}>{copy.scoreMeaning}</Link></p>
+      <p className="score-help-link"><Link to={`${BASE}#doom-score`}>{copy.scoreMeaning}</Link></p>
       {band.key === 'average'
         ? <p className="tp-line">{copy.nearAverageOutlook}</p>
         : q && <p className="tp-line"><strong>{model.quadrantName(team)}:</strong> {copy.quadrantLine[q]}</p>}

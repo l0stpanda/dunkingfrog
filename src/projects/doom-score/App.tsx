@@ -1,4 +1,4 @@
-import { Link, useLocation, useNavigate } from 'react-router'
+import { Navigate, useLocation, useNavigate } from 'react-router'
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Arena } from './components/Arena'
 import { MapLegend } from './components/MapBase'
@@ -47,7 +47,7 @@ function ViewToggle() {
   )
 }
 
-function Header({ home, help, expanded, onExpand }: { home: boolean; help: boolean; expanded?: boolean; onExpand?: () => void }) {
+function Header({ home, expanded, onExpand }: { home: boolean; expanded?: boolean; onExpand?: () => void }) {
   const { sel, dispatch } = useStore()
   const navigate = useNavigate()
   const ref = useRef<HTMLDivElement>(null)
@@ -62,7 +62,6 @@ function Header({ home, help, expanded, onExpand }: { home: boolean; help: boole
   }, [])
   return (
     <div className="site-header site-colors tone-2" ref={ref}>
-      {help && <Link to={BASE} className="link">{copy.backHome}</Link>}
       <Search highlight={home} onPick={(t) => {
         if (home) withTransition(() => dispatch({ type: 'select', id: t.id }))
         else navigate(`${BASE}?team=${encodeURIComponent(t.id)}`)
@@ -73,7 +72,6 @@ function Header({ home, help, expanded, onExpand }: { home: boolean; help: boole
       {home && <FilterBar />}
       <HorizonToggle />
       {home && sel.view === 'map' && <div className="map-region-picker"><RegionSelect map /><MapLegend mobile /></div>}
-      <Link to={`${BASE}/how-it-works`} className="link help-link">{copy.help}</Link>
     </div>
   )
 }
@@ -145,8 +143,7 @@ const mobileChartQuery = '(max-width: 950px)'
 
 function Routes({ path }: { path: string }) {
   const team = path.match(/^\/team\/([^/]+)\/?$/)
-  const help = /^\/(help|how-it-works)\/?$/.test(path)
-  const home = !team && !help
+  const home = !team
   const { sel, dispatch } = useStore()
   const [mobile, setMobile] = useState(() => window.matchMedia?.(mobileChartQuery)?.matches ?? false)
   const [expanded, setExpanded] = useState(true)
@@ -164,16 +161,20 @@ function Routes({ path }: { path: string }) {
     setExpanded(!chartExpanded)
   }
   return (
-    <div className={chartExpanded ? 'expanded-chart' : undefined}>
-      <Header home={home} help={help} expanded={chartExpanded} onExpand={toggle} />
-      {team ? <TeamPage id={decodeURIComponent(team[1])} /> : help ? <HowItWorks /> : <Home expanded={chartExpanded} />}
-    </div>
+    <>
+      <div className={chartExpanded ? 'expanded-chart' : undefined}>
+        <Header home={home} expanded={chartExpanded} onExpand={toggle} />
+        {team ? <TeamPage id={decodeURIComponent(team[1])} /> : <Home expanded={chartExpanded} />}
+      </div>
+      {/* outside the div above, so the toolbar doesn't follow the reader down the guide */}
+      {home && <HowItWorks />}
+    </>
   )
 }
 
 /** dataset/horizon/path props let tests render any fixture; the live site loads public/doom-score/data/. */
 export default function App({ dataset, horizon, path }: { dataset?: Dataset; horizon?: Horizon; path?: string }) {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const [selectedHorizon,setSelectedHorizon] = useState<Horizon>(() => {
     if (horizon) return horizon
     if (dataset) return HORIZON
@@ -190,6 +191,8 @@ export default function App({ dataset, horizon, path }: { dataset?: Dataset; hor
     loadDataset().then(setLoaded).catch((e: Error) => setError(e.message))
   }, [dataset])
   const model = useMemo(() => (loaded ? makeModel(loaded, selectedHorizon) : null), [loaded, selectedHorizon])
+  // the guide used to have its own page; keep old links to it working
+  if (/\/(help|how-it-works)\/?$/.test(pathname)) return <Navigate to={`${BASE}${hash || '#how-it-works'}`} replace />
   if (error) return <p role="alert">{error}</p>
   if (!model) return <p className="loading">{copy.loading}</p>
   return (
