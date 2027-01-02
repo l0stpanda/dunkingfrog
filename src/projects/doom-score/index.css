@@ -70,7 +70,7 @@
 }
 
 /* ---- the arena: header toggle, storylines row, stage, marks, card ---- */
-:root { --header-h: 57px; --row-h: 45px; --above-h: 220px; }
+:root { --header-h: 57px; --row-h: 45px; }
 @keyframes leaders-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes hint-in { from { opacity: 0; } }
 @keyframes dock-in { from { transform: translateY(100%); } }
@@ -266,10 +266,8 @@
   .forecast-context { color: var(--muted-ink); margin-top: 12px; font-size: 14px; }
   .score-help-link { font-size: 13px; color: var(--muted-ink); margin: 6px 0; }
 
-  /* The graph fits on the screen with the toolbar and the top of the page. On a short screen it stops shrinking at 400px,
-     and always fits with the toolbar alone. */
-  .stage { --room: calc(100dvh - var(--header-h) - var(--row-h) - 24px);
-    position: relative; height: max(min(400px, var(--room)), var(--room) - var(--above-h)); overflow: hidden; background: var(--ground); }
+  /* the graph and its toolbar fit on the screen with room to spare, so the scroll doesn't have to be exact */
+  .stage { --spare: 12dvh; position: relative; height: calc(100dvh - var(--header-h) - var(--row-h) - var(--spare)); overflow: hidden; background: var(--ground); }
   .stage-layer { position: absolute; inset: 0; transition: opacity 150ms ease-out; will-change: opacity; }
   .layer-early, .layer-late { will-change: opacity; }
   .stage-layer > svg, .map-base, .map-base > svg, .map-heat { position: absolute; inset: 0; display: block; }
@@ -522,7 +520,7 @@
   .site-header .expand-chart { display: none; }
 
   @media (max-width: 950px) {
-    .stage { height: var(--room); } /* small screens: as tall as fits with the toolbar */
+    .stage { --spare: 24px; }
     .site-header .expand-chart { display: inline-flex; align-items: center; min-height: 36px; }
     .expanded-chart .site-header { gap: 4px 8px; padding-block: 6px; }
     .expanded-chart .site-header > :is(.search, .link, .view-toggle:not(.horizon-toggle)),
